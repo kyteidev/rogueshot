@@ -25,6 +25,8 @@ func show_weapon_info(weapon: ItemData) -> void:
 	weapon_texture.texture = weapon.icon
 	weapon_name_label.text = weapon.name
 
+	sm.weapon_info_panel_toggled.emit(true)
+
 
 func hide_weapon_info() -> void:
 	sm.weapon_info_shown = false
@@ -32,6 +34,8 @@ func hide_weapon_info() -> void:
 	visible = false
 	equipment_layout.visible = true
 	equipment_container.visible = true
+
+	sm.weapon_info_panel_toggled.emit(false)
 
 
 func _on_back_button_pressed() -> void:

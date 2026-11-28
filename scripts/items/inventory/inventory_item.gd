@@ -68,6 +68,14 @@ var last_highlighted := false
 @onready var overlay: ColorRect = $Overlay
 
 
+func _ready() -> void:
+	sm.weapon_info_panel_toggled.connect(
+		func(on: bool) -> void:
+			if data in im.equipped_items.values():
+				visible = not on,
+	)
+
+
 func _process(_delta: float) -> void:
 	if not sm.inventory_open:
 		return
