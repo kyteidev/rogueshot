@@ -43,6 +43,10 @@ var context_menu_open := false
 
 var dragging_item := false
 var hovered_equipment := ""
+var hovered_attachment_slot: int = -1
+
+var info_panel_shown_weapon: ItemData # theres probably a shorter name for this lol
+var attachment_slot_bounds: Dictionary[AttachmentData.AttachmentType, Dictionary] = { }
 
 var drag_target: InventoryItem
 var hovering_valid_container := false

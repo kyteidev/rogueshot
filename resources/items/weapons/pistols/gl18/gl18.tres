@@ -14,6 +14,11 @@ caliber = 1
 weapon_stats = ExtResource("5_s7248")
 weapon_scene = ExtResource("5_xb7fl")
 loaded_icon = ExtResource("3_svse4")
+attachment_anchors = Dictionary[int, Vector2]({
+0: Vector2(65, 58),
+1: Vector2(119, 82),
+3: Vector2(95, 111)
+})
 metadata/_custom_type_script = "uid://fn8hix2hcrvm"
 
 [resource]

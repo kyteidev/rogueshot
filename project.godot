@@ -73,6 +73,7 @@ unique_inventory_equipment=""
 unique_inventory=""
 unique_weapon=""
 unique_tilemap_ground=""
+unique_weapon_info_panel=""
 
 [input]
 

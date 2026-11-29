@@ -1,15 +1,14 @@
 [gd_scene format=3 uid="uid://by5b6e3tr8m6g"]
 
-[ext_resource type="Texture2D" uid="uid://c7tan25e3y804" path="res://assets/sprites/weapons/guns/rifles/oz2/oz2_base.png" id="1_44hqg"]
 [ext_resource type="Script" uid="uid://fxjfilyyl0ov" path="res://scripts/items/inventory/weapon_info.gd" id="1_mjd5f"]
+[ext_resource type="Texture2D" uid="uid://7oku3sbs81nx" path="res://assets/sprites/weapons/guns/pistols/gl18/gl18_base.png" id="2_4v3wk"]
 [ext_resource type="FontFile" uid="uid://4jxi61jcsc2c" path="res://assets/fonts/groundhog.ttf" id="2_7i3xs"]
-[ext_resource type="Texture2D" uid="uid://b8o1lr4bh5wse" path="res://assets/sprites/ui/inventory/attachment-slot.png" id="4_4v3wk"]
 [ext_resource type="PackedScene" uid="uid://khqu8jrywhxq" path="res://scenes/inventory/attachment_slot.tscn" id="4_j121o"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_44hqg"]
 font = ExtResource("2_7i3xs")
 
-[node name="WeaponInfo" type="Control" unique_id=271876297]
+[node name="WeaponInfo" type="Control" unique_id=271876297 groups=["unique_weapon_info_panel"]]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 195.0
@@ -43,7 +42,7 @@ scale = Vector2(3, 3)
 pivot_offset_ratio = Vector2(0.5, 0.5)
 size_flags_horizontal = 4
 size_flags_vertical = 4
-texture = ExtResource("1_44hqg")
+texture = ExtResource("2_4v3wk")
 stretch_mode = 3
 
 [node name="WeaponNameLabel" type="Label" parent="." unique_id=1562721487]
@@ -63,6 +62,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="AttachmentContainer" type="Control" parent="." unique_id=1397050028]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -71,38 +71,33 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="StockSlot" parent="AttachmentContainer" unique_id=1545670477 instance=ExtResource("4_j121o")]
+visible = false
 layout_mode = 0
 offset_left = 3.0
-offset_top = 87.0
+offset_top = 86.0
 offset_right = 37.0
-offset_bottom = 105.0
+offset_bottom = 104.0
 
-[node name="MuzzleSlot" type="TextureRect" parent="AttachmentContainer" unique_id=1957090447]
+[node name="OpticSlot" parent="AttachmentContainer" unique_id=893033594 instance=ExtResource("4_j121o")]
 layout_mode = 0
-offset_left = 144.0
-offset_top = 90.0
-offset_right = 184.0
-offset_bottom = 112.0
-texture = ExtResource("4_4v3wk")
-stretch_mode = 4
+offset_left = 65.0
+offset_top = 58.000004
+offset_right = 99.0
+offset_bottom = 76.0
 
-[node name="OpticSlot" type="TextureRect" parent="AttachmentContainer" unique_id=421362272]
+[node name="MuzzleSlot" parent="AttachmentContainer" unique_id=1325646223 instance=ExtResource("4_j121o")]
 layout_mode = 0
-offset_left = 77.0
-offset_top = 57.0
-offset_right = 117.0
-offset_bottom = 79.0
-texture = ExtResource("4_4v3wk")
-stretch_mode = 4
+offset_left = 119.0
+offset_top = 82.0
+offset_right = 153.0
+offset_bottom = 100.0
 
-[node name="TacticalSlot" type="TextureRect" parent="AttachmentContainer" unique_id=602661311]
+[node name="TacticSlot" parent="AttachmentContainer" unique_id=1962508766 instance=ExtResource("4_j121o")]
 layout_mode = 0
-offset_left = 99.0
-offset_top = 112.0
-offset_right = 139.0
-offset_bottom = 134.0
-texture = ExtResource("4_4v3wk")
-stretch_mode = 4
+offset_left = 95.0
+offset_top = 111.0
+offset_right = 129.0
+offset_bottom = 129.0
 
 [node name="BackButton" type="Button" parent="." unique_id=1887772970]
 layout_mode = 0
