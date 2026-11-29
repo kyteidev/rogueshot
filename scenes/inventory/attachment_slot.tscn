@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://khqu8jrywhxq"]
+
+[ext_resource type="Texture2D" uid="uid://b8o1lr4bh5wse" path="res://assets/sprites/ui/inventory/attachment-slot.png" id="1_ul70n"]
+[ext_resource type="Script" uid="uid://dkqx0w8r2fbob" path="res://scripts/items/inventory/attachment_slot.gd" id="2_wukf2"]
+
+[node name="AttachmentSlot" type="TextureRect" unique_id=1545670477]
+offset_right = 34.0
+offset_bottom = 18.0
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("1_ul70n")
+script = ExtResource("2_wukf2")

@@ -4,7 +4,6 @@ extends ItemTypeData
 enum AttachmentType {
 	OPTIC,
 	MUZZLE,
-	GRIP,
 	STOCK,
 	TACTICAL,
 }

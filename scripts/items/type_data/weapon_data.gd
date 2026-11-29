@@ -20,3 +20,4 @@ enum Weapon {
 		# SET AMMO COUNT IN MAG TO BE value - 1 if round_chambered else 0
 @export var jammed := false
 @export var attachments: Dictionary[AttachmentData.AttachmentType, ItemData]
+@export var attachment_anchors: Dictionary[AttachmentData.AttachmentType, Vector2]

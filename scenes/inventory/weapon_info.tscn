@@ -3,6 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://c7tan25e3y804" path="res://assets/sprites/weapons/guns/rifles/oz2/oz2_base.png" id="1_44hqg"]
 [ext_resource type="Script" uid="uid://fxjfilyyl0ov" path="res://scripts/items/inventory/weapon_info.gd" id="1_mjd5f"]
 [ext_resource type="FontFile" uid="uid://4jxi61jcsc2c" path="res://assets/fonts/groundhog.ttf" id="2_7i3xs"]
+[ext_resource type="Texture2D" uid="uid://b8o1lr4bh5wse" path="res://assets/sprites/ui/inventory/attachment-slot.png" id="4_4v3wk"]
+[ext_resource type="PackedScene" uid="uid://khqu8jrywhxq" path="res://scenes/inventory/attachment_slot.tscn" id="4_j121o"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_44hqg"]
 font = ExtResource("2_7i3xs")
@@ -31,10 +33,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -15.5
-offset_top = -72.0
-offset_right = 16.5
-offset_bottom = -56.0
+offset_left = -16.0
+offset_top = -8.0
+offset_right = 16.0
+offset_bottom = 8.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(3, 3)
@@ -42,37 +44,74 @@ pivot_offset_ratio = Vector2(0.5, 0.5)
 size_flags_horizontal = 4
 size_flags_vertical = 4
 texture = ExtResource("1_44hqg")
-stretch_mode = 4
+stretch_mode = 3
 
 [node name="WeaponNameLabel" type="Label" parent="." unique_id=1562721487]
 unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 7
+anchors_preset = 5
 anchor_left = 0.5
-anchor_top = 1.0
 anchor_right = 0.5
-anchor_bottom = 1.0
 offset_left = -48.5
-offset_top = -147.0
+offset_top = 8.0
 offset_right = 49.5
-offset_bottom = -124.0
+offset_bottom = 31.0
 grow_horizontal = 2
-grow_vertical = 0
 text = "lorem ipsum"
 label_settings = SubResource("LabelSettings_44hqg")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Attachments" type="VBoxContainer" parent="." unique_id=1339157685]
-layout_mode = 0
-offset_top = 100.0
-offset_right = 195.0
-offset_bottom = 140.0
+[node name="AttachmentContainer" type="Control" parent="." unique_id=1397050028]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="BackButton" type="Button" parent="Attachments" unique_id=1887772970]
-layout_mode = 2
+[node name="StockSlot" parent="AttachmentContainer" unique_id=1545670477 instance=ExtResource("4_j121o")]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 87.0
+offset_right = 37.0
+offset_bottom = 105.0
+
+[node name="MuzzleSlot" type="TextureRect" parent="AttachmentContainer" unique_id=1957090447]
+layout_mode = 0
+offset_left = 144.0
+offset_top = 90.0
+offset_right = 184.0
+offset_bottom = 112.0
+texture = ExtResource("4_4v3wk")
+stretch_mode = 4
+
+[node name="OpticSlot" type="TextureRect" parent="AttachmentContainer" unique_id=421362272]
+layout_mode = 0
+offset_left = 77.0
+offset_top = 57.0
+offset_right = 117.0
+offset_bottom = 79.0
+texture = ExtResource("4_4v3wk")
+stretch_mode = 4
+
+[node name="TacticalSlot" type="TextureRect" parent="AttachmentContainer" unique_id=602661311]
+layout_mode = 0
+offset_left = 99.0
+offset_top = 112.0
+offset_right = 139.0
+offset_bottom = 134.0
+texture = ExtResource("4_4v3wk")
+stretch_mode = 4
+
+[node name="BackButton" type="Button" parent="." unique_id=1887772970]
+layout_mode = 0
+offset_left = 75.0
+offset_top = 158.0
+offset_right = 119.0
+offset_bottom = 185.0
 size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("2_7i3xs")
 text = "close"
 
-[connection signal="pressed" from="Attachments/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
