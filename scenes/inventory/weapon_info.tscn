@@ -8,7 +8,7 @@
 [sub_resource type="LabelSettings" id="LabelSettings_44hqg"]
 font = ExtResource("2_7i3xs")
 
-[node name="WeaponInfo" type="Control" unique_id=271876297]
+[node name="WeaponInfo" type="Control" unique_id=271876297 groups=["unique_weapon_info_panel"]]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 195.0

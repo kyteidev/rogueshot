@@ -272,13 +272,36 @@ func unequip_item() -> void:
 
 
 # for equipping attachments in weapon info panel
-func equip_attachment() -> void:
+func equip_attachment(to_weapon: ItemData = null) -> void:
 	var old_slot: Variant = im.equipped_items.find_key(data)
 	if old_slot != null:
 		unequip_attachment(im.info_panel_shown_weapon)
 	im.remove_item(data, false)
 
-	var attachment_slot_data: Dictionary = im.attachment_slot_bounds[im.hovered_attachment_slot]
+	var attachment_slot_data: Dictionary
+	if sm.weapon_info_shown and im.hovered_attachment_slot != -1:
+		attachment_slot_data = im.attachment_slot_bounds[im.hovered_attachment_slot]
+	else:
+		# when dragging attachment directly to weapon
+		var attachment_anchors: Dictionary[AttachmentData.AttachmentType, Vector2] = to_weapon \
+				.type_data \
+				.attachment_anchors
+		var attachment_slot_bounds: Dictionary[AttachmentData.AttachmentType, Dictionary] = { }
+		var weapon_info_panel: Control = get_tree().get_first_node_in_group(
+			"unique_weapon_info_panel"
+		)
+
+		for slot: AttachmentData.AttachmentType in to_weapon.type_data.attachment_anchors.keys():
+			# takes into account 1px border (1.5px in godot after scaling)
+			var bounds := {
+				"pos": weapon_info_panel.global_position
+				+ attachment_anchors[slot] + Vector2(1.5, 1.5),
+				"size": Vector2(im.SLOT_SIZE * 2, im.SLOT_SIZE),
+			}
+			attachment_slot_bounds[slot] = bounds
+
+		attachment_slot_data = attachment_slot_bounds[data.type_data.type]
+
 	var attachment_slot_pos: Vector2 = attachment_slot_data["pos"]
 	var attachment_slot_size: Vector2 = attachment_slot_data["size"]
 	global_position.x = attachment_slot_pos.x + (attachment_slot_size.x - size.x) / 2
@@ -287,7 +310,7 @@ func equip_attachment() -> void:
 	prev_pos = global_position
 
 	# equip attachment in state
-	var shown_weapon: ItemData = im.info_panel_shown_weapon
+	var shown_weapon: ItemData = im.info_panel_shown_weapon if sm.weapon_info_shown else to_weapon
 	shown_weapon.type_data.attachments[im.hovered_attachment_slot] = data
 
 
@@ -448,7 +471,8 @@ func _item_drag_to_self() -> void:
 
 		data.container_weight += dragged_data.weight
 
-		im.remove_item(dragged_data)
+		im.dragged_item.equip_attachment(data)
+		im.dragged_item.visible = sm.weapon_info_shown
 		im.attachment_loaded.emit()
 
 	# stacking items logic
