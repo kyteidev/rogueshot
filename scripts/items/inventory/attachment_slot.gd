@@ -35,6 +35,7 @@ func _update_hover_visuals() -> void:
 		mouse_hovered and im.dragging_item
 		and im.dragged_item.data.type == ItemData.ItemType.ATTACHMENT
 		and slot_type == im.dragged_item.data.type_data.type
+		and im.info_panel_shown_weapon.type_data.weapon in im.dragged_item.data.type_data.compatible
 	):
 		if not prev_hovered:
 			prev_hovered = true
