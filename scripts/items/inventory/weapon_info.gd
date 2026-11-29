@@ -29,6 +29,9 @@ func _ready() -> void:
 
 
 func show_weapon_info(weapon: ItemData) -> void:
+	# clear possible existing slots from another weapon
+	hide_weapon_info()
+
 	# generate slots
 	var attachment_anchors: Dictionary[AttachmentData.AttachmentType, Vector2] = weapon \
 			.type_data \
@@ -55,9 +58,9 @@ func show_weapon_info(weapon: ItemData) -> void:
 	weapon_texture.texture = weapon.icon
 	weapon_name_label.text = weapon.name
 
-	sm.weapon_info_panel_toggled.emit(true)
-
 	shown_weapon = weapon
+
+	sm.weapon_info_panel_toggled.emit(true)
 
 
 func hide_weapon_info() -> void:
