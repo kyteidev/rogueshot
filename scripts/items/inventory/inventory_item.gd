@@ -501,6 +501,14 @@ func _release_item() -> void:
 
 		if data in im.equipped_items.values():
 			im.unequip_item(im.equipped_items.find_key(data))
+
+		# only way to unequip attachment is through weapon info panel
+		# need to modify logic if another method is available
+		if (
+			im.info_panel_shown_weapon
+			and data in im.info_panel_shown_weapon.type_data.attachments.values()
+		):
+			_unequip_attachment(im.info_panel_shown_weapon, data)
 	else:
 		# dragging item to inventory but slot is not valid
 		if im.in_bounds(slot, data.size):
@@ -552,7 +560,7 @@ func _release_item() -> void:
 					im.place_item(data, prev_pos)
 					return
 
-				#im.unequip_item(im.hovered_attachment_slot)
+				_unequip_attachment(im.info_panel_shown_weapon, data)
 				im.remove_item(occupant, true)
 				im.place_item(occupant, target_slot)
 				im.new_item_placed.emit(occupant)
@@ -589,8 +597,7 @@ func _stack_items(item: ItemData) -> void:
 func _equip_attachment() -> void:
 	var old_slot: Variant = im.equipped_items.find_key(data)
 	if old_slot != null:
-		#im.unequip_item(old_slot)
-		pass
+		_unequip_attachment(im.info_panel_shown_weapon, data)
 	im.remove_item(data, false)
 
 	var attachment_slot_data: Dictionary = im.attachment_slot_bounds[im.hovered_attachment_slot]
@@ -604,6 +611,14 @@ func _equip_attachment() -> void:
 	# equip attachment in state
 	var shown_weapon: ItemData = im.info_panel_shown_weapon
 	shown_weapon.type_data.attachments[im.hovered_attachment_slot] = data
+
+
+func _unequip_attachment(weapon: ItemData, attachment: ItemData) -> void:
+	var attachments: Dictionary[AttachmentData.AttachmentType, ItemData] = weapon \
+			.type_data \
+			.attachments
+	var slot: AttachmentData.AttachmentType = attachments.find_key(attachment)
+	attachments.erase(slot)
 
 
 func _on_tooltip_timer_timeout() -> void:
