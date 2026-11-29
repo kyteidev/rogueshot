@@ -70,8 +70,23 @@ var ammo_sfx_running := false
 func _ready() -> void:
 	sm.weapon_info_panel_toggled.connect(
 		func(on: bool) -> void:
+			# has to keep this bit here because after process frame,
+			# info_panel_shown_weapon is null
+			if not on and data in im.info_panel_shown_weapon.type_data.attachments.values():
+				visible = false
+
+			await get_tree().process_frame
+
+			# for showinbg/hiding equipped weapon
 			if data in im.equipped_items.values():
-				visible = not on,
+				visible = not on
+
+			# for showing/hiding equipped attachments
+			if (
+				im.info_panel_shown_weapon
+				and data in im.info_panel_shown_weapon.type_data.attachments.values()
+			):
+				visible = true,
 	)
 
 
