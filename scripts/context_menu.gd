@@ -3,6 +3,7 @@ extends Control
 var menu_size := Vector2.ZERO
 
 var im := ItemManager
+var sm := StateManager
 
 @onready var button_scene: PackedScene = preload(
 	"res://scenes/context_menu/context_menu_button.tscn"
@@ -63,7 +64,9 @@ func _load_buttons(capabilities: int) -> void:
 
 		var button: Button = button_scene.instantiate()
 		var button_text: String = action_name.capitalize()
+		button.id = action_name.to_lower()
 
+		# matching button text here doesn't matter; button names can't have duplicates here
 		match button_text:
 			"Equip":
 				if im.context_menu_item.data in im.equipped_items.values():
@@ -80,11 +83,26 @@ func _load_buttons(capabilities: int) -> void:
 		add_child(button)
 		button.pressed.connect(
 			func() -> void:
-				_button_functions(button.text),
+				_button_functions(button.id),
 		)
 
 		button_count += 1
 		button_size = button.size
+
+	# additional buttons
+	if sm.weapon_info_shown and im.context_menu_item.data.type == ItemData.ItemType.ATTACHMENT:
+		if im.context_menu_item.data in im.info_panel_shown_weapon.type_data.attachments.values():
+			var button: Button = button_scene.instantiate()
+			button.text = "Unequip"
+			button.id = &"unequip_attachment"
+
+			add_child(button)
+			button.pressed.connect(
+				func() -> void:
+					_button_functions(button.id),
+			)
+
+			button_count += 1
 
 	# calculate size of context menu
 	menu_size.x = button_size.x
@@ -101,28 +119,31 @@ func _unload_buttons() -> void:
 	im.context_menu_open = false
 
 
-func _button_functions(button_name: String) -> void:
+func _button_functions(button_id: StringName) -> void:
 	if not im.context_menu_item:
 		return
 
-	match button_name:
+	match button_id:
 		# idk why i have a separate context_menu_item :sob:
 		# this works so im not gonna touch this
 		# hovered_item is InventoryItem and context_menu_item is ItemData
-		"Equip":
+		&"equip":
 			im.context_menu_item.equip_item()
-		"Unequip":
+		&"unequip":
 			im.context_menu_item.unequip_item()
-		"Unload":
+		&"unload":
 			im.context_menu_item.unload_items()
-		"Split":
+		&"split":
 			im.context_menu_item.split_stack()
-		"Modify":
+		&"modify":
 			var inventory: CanvasLayer = get_tree().get_first_node_in_group("unique_inventory")
 			var weapon_info: Control = inventory.get_node("./InventoryContainer/WeaponInfo")
 			weapon_info.show_weapon_info(im.context_menu_item.data)
-		"Drop":
+		&"drop":
 			im.drop_item(im.context_menu_item.data)
+		&"unequip_attachment":
+			im.context_menu_item.unequip_attachment(im.info_panel_shown_weapon)
+			im.context_menu_item.unequip_item()
 
 	# hide context menu after action is done
 	visible = false

@@ -256,6 +256,34 @@ func unequip_item() -> void:
 		im.remove_item(data)
 
 
+# for equipping attachments in weapon info panel
+func equip_attachment() -> void:
+	var old_slot: Variant = im.equipped_items.find_key(data)
+	if old_slot != null:
+		unequip_attachment(im.info_panel_shown_weapon)
+	im.remove_item(data, false)
+
+	var attachment_slot_data: Dictionary = im.attachment_slot_bounds[im.hovered_attachment_slot]
+	var attachment_slot_pos: Vector2 = attachment_slot_data["pos"]
+	var attachment_slot_size: Vector2 = attachment_slot_data["size"]
+	global_position.x = attachment_slot_pos.x + (attachment_slot_size.x - size.x) / 2
+	global_position.y = attachment_slot_pos.y
+
+	prev_pos = global_position
+
+	# equip attachment in state
+	var shown_weapon: ItemData = im.info_panel_shown_weapon
+	shown_weapon.type_data.attachments[im.hovered_attachment_slot] = data
+
+
+func unequip_attachment(weapon: ItemData) -> void:
+	var attachments: Dictionary[AttachmentData.AttachmentType, ItemData] = weapon \
+			.type_data \
+			.attachments
+	var slot: AttachmentData.AttachmentType = attachments.find_key(data)
+	attachments.erase(slot)
+
+
 func unload_items() -> void:
 	if data.container_items.size() == 0 or unloading_item:
 		return
@@ -508,7 +536,7 @@ func _release_item() -> void:
 			im.info_panel_shown_weapon
 			and data in im.info_panel_shown_weapon.type_data.attachments.values()
 		):
-			_unequip_attachment(im.info_panel_shown_weapon, data)
+			unequip_attachment(im.info_panel_shown_weapon)
 	else:
 		# dragging item to inventory but slot is not valid
 		if im.in_bounds(slot, data.size):
@@ -560,11 +588,11 @@ func _release_item() -> void:
 					im.place_item(data, prev_pos)
 					return
 
-				_unequip_attachment(im.info_panel_shown_weapon, data)
+				unequip_attachment(im.info_panel_shown_weapon)
 				im.remove_item(occupant, true)
 				im.place_item(occupant, target_slot)
 				im.new_item_placed.emit(occupant)
-			_equip_attachment()
+			equip_attachment()
 		else:
 			# if dragging e.g. mag to equipped weapon
 			if im.hovering_valid_container:
@@ -591,34 +619,6 @@ func _stack_items(item: ItemData) -> void:
 		data.count = new_count
 		im.remove_item(item)
 	sm.update_inventory_weight()
-
-
-# for equipping attachments in weapon info panel
-func _equip_attachment() -> void:
-	var old_slot: Variant = im.equipped_items.find_key(data)
-	if old_slot != null:
-		_unequip_attachment(im.info_panel_shown_weapon, data)
-	im.remove_item(data, false)
-
-	var attachment_slot_data: Dictionary = im.attachment_slot_bounds[im.hovered_attachment_slot]
-	var attachment_slot_pos: Vector2 = attachment_slot_data["pos"]
-	var attachment_slot_size: Vector2 = attachment_slot_data["size"]
-	global_position.x = attachment_slot_pos.x + (attachment_slot_size.x - size.x) / 2
-	global_position.y = attachment_slot_pos.y
-
-	prev_pos = global_position
-
-	# equip attachment in state
-	var shown_weapon: ItemData = im.info_panel_shown_weapon
-	shown_weapon.type_data.attachments[im.hovered_attachment_slot] = data
-
-
-func _unequip_attachment(weapon: ItemData, attachment: ItemData) -> void:
-	var attachments: Dictionary[AttachmentData.AttachmentType, ItemData] = weapon \
-			.type_data \
-			.attachments
-	var slot: AttachmentData.AttachmentType = attachments.find_key(attachment)
-	attachments.erase(slot)
 
 
 func _on_tooltip_timer_timeout() -> void:
