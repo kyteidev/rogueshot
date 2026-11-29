@@ -80,7 +80,7 @@ func _ready() -> void:
 				and data in im.info_panel_shown_weapon.type_data.attachments.values()
 			):
 				visible = true
-			elif data not in im.inventory_items:
+			elif data not in im.inventory_items and data not in im.equipped_items.values():
 				visible = false,
 	)
 
