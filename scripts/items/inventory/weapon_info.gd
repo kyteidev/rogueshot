@@ -3,6 +3,12 @@ extends Control
 const ATTACHMENT_SLOT_SCENE = preload("res://scenes/inventory/attachment_slot.tscn")
 
 var sm := StateManager
+var im := ItemManager
+
+var shown_weapon: ItemData:
+	set(value):
+		shown_weapon = value
+		im.info_panel_shown_weapon = value
 
 @onready var weapon_texture: TextureRect = %WeaponTexture
 @onready var weapon_name_label: Label = %WeaponNameLabel
@@ -33,6 +39,13 @@ func show_weapon_info(weapon: ItemData) -> void:
 		attachment_slot.global_position = attachment_anchors[slot]
 		attachment_container.add_child(attachment_slot)
 
+		# takes into account 1px border (1.5px in godot after scaling)
+		var bounds := {
+			"pos": attachment_slot.global_position + Vector2(1.5, 1.5),
+			"size": attachment_slot.size - Vector2.ONE * 3.0,
+		}
+		im.attachment_slot_bounds[slot] = bounds
+
 	sm.weapon_info_shown = true
 
 	visible = true
@@ -43,6 +56,8 @@ func show_weapon_info(weapon: ItemData) -> void:
 	weapon_name_label.text = weapon.name
 
 	sm.weapon_info_panel_toggled.emit(true)
+
+	shown_weapon = weapon
 
 
 func hide_weapon_info() -> void:
@@ -57,6 +72,9 @@ func hide_weapon_info() -> void:
 	equipment_container.visible = true
 
 	sm.weapon_info_panel_toggled.emit(false)
+
+	shown_weapon = null
+	im.attachment_slot_bounds = { }
 
 
 func _on_back_button_pressed() -> void:

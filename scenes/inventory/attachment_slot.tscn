@@ -2,10 +2,21 @@
 
 [ext_resource type="Texture2D" uid="uid://b8o1lr4bh5wse" path="res://assets/sprites/ui/inventory/attachment-slot.png" id="1_ul70n"]
 [ext_resource type="Script" uid="uid://dkqx0w8r2fbob" path="res://scripts/items/inventory/attachment_slot.gd" id="2_wukf2"]
+[ext_resource type="Texture2D" uid="uid://drajn1dsgnuxo" path="res://assets/sprites/ui/inventory/attachment-slot-highlight.png" id="3_hs7l6"]
 
 [node name="AttachmentSlot" type="TextureRect" unique_id=1545670477]
-offset_right = 34.0
-offset_bottom = 18.0
-scale = Vector2(1.5, 1.5)
+offset_right = 51.0
+offset_bottom = 27.0
 texture = ExtResource("1_ul70n")
 script = ExtResource("2_wukf2")
+
+[node name="Hightlight" type="TextureRect" parent="." unique_id=1602452341]
+modulate = Color(1, 1, 1, 0.21568628)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_hs7l6")
+stretch_mode = 4
