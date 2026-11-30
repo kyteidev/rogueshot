@@ -205,6 +205,7 @@ func _ready() -> void:
 
 	# attachment loading and unloading
 	im.attachment_loaded.connect(_set_attachment_stats)
+	im.attachment_unloaded.connect(_set_attachment_stats)
 
 
 func _physics_process(delta: float) -> void:

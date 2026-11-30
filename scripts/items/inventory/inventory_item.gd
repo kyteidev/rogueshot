@@ -306,7 +306,7 @@ func equip_attachment(to_weapon: ItemData = null) -> void:
 
 	# equip attachment in state
 	var shown_weapon: ItemData = im.info_panel_shown_weapon if sm.weapon_info_shown else to_weapon
-	shown_weapon.type_data.attachments[im.hovered_attachment_slot] = data
+	shown_weapon.type_data.attachments[data.type_data.type] = data
 
 
 func unequip_attachment(weapon: ItemData) -> void:
@@ -315,6 +315,8 @@ func unequip_attachment(weapon: ItemData) -> void:
 			.attachments
 	var slot: AttachmentData.AttachmentType = attachments.find_key(data)
 	attachments.erase(slot)
+
+	im.attachment_unloaded.emit()
 
 
 func unload_items() -> void:
