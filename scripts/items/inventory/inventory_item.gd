@@ -70,23 +70,18 @@ var ammo_sfx_running := false
 func _ready() -> void:
 	sm.weapon_info_panel_toggled.connect(
 		func(on: bool) -> void:
-			# has to keep this bit here because after process frame,
-			# info_panel_shown_weapon is null
-			if not on and data in im.info_panel_shown_weapon.type_data.attachments.values():
-				visible = false
-
-			await get_tree().process_frame
-
 			# for showinbg/hiding equipped weapon
 			if data in im.equipped_items.values():
 				visible = not on
 
 			# for showing/hiding equipped attachments
 			if (
-				im.info_panel_shown_weapon
+				sm.weapon_info_shown
 				and data in im.info_panel_shown_weapon.type_data.attachments.values()
 			):
-				visible = true,
+				visible = true
+			elif data not in im.inventory_items and data not in im.equipped_items.values():
+				visible = false,
 	)
 
 
@@ -311,7 +306,7 @@ func equip_attachment(to_weapon: ItemData = null) -> void:
 
 	# equip attachment in state
 	var shown_weapon: ItemData = im.info_panel_shown_weapon if sm.weapon_info_shown else to_weapon
-	shown_weapon.type_data.attachments[im.hovered_attachment_slot] = data
+	shown_weapon.type_data.attachments[data.type_data.type] = data
 
 
 func unequip_attachment(weapon: ItemData) -> void:
@@ -320,6 +315,8 @@ func unequip_attachment(weapon: ItemData) -> void:
 			.attachments
 	var slot: AttachmentData.AttachmentType = attachments.find_key(data)
 	attachments.erase(slot)
+
+	im.attachment_unloaded.emit()
 
 
 func unload_items() -> void:

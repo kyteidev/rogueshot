@@ -58,6 +58,8 @@ var base_damage: float = 0:
 	set(value):
 		base_damage = value
 		sm.damage = value
+	get():
+		return base_damage * attachment_damage_multiplier
 var fire_rate: float = 0.0
 
 var ammo: int = 0:
@@ -83,14 +85,19 @@ var mags: int = 0:
 		mags = value
 		sm.mags = value
 
+# keep real value here, set value with mult applied to state manager for global access
 var effective_range: float:
 	set(value):
 		effective_range = value
-		sm.effective_range = value
+		sm.effective_range = value * attachment_range_multiplier
+	get():
+		return effective_range * attachment_range_multiplier
 var max_range: float:
 	set(value):
 		max_range = value
-		sm.max_range = value
+		sm.max_range = value * attachment_range_multiplier
+	get():
+		return max_range * attachment_range_multiplier
 
 var kick := 0.0
 var kick_recovery := 0.0
@@ -148,6 +155,8 @@ var suppressor_attached := false
 var sound_multiplier := 1.0
 var muzzle_flash_multiplier := 1.0
 var smoke_multiplier := 1.0
+var attachment_damage_multiplier := 1.0
+var attachment_range_multiplier := 1.0
 var attachment_spread_multiplier := 1.0
 
 # format: weapon_name: { ammo, mags }
@@ -196,6 +205,7 @@ func _ready() -> void:
 
 	# attachment loading and unloading
 	im.attachment_loaded.connect(_set_attachment_stats)
+	im.attachment_unloaded.connect(_set_attachment_stats)
 
 
 func _physics_process(delta: float) -> void:
@@ -791,22 +801,17 @@ func _set_attachment_stats() -> void:
 						attachment,
 						attachment_stats.smoke_multiplier,
 					)
-					attachment_spread_multiplier = _set_attachment_stat_with_mult(
-						attachment,
-						attachment_stats.spread_multiplier,
-					)
-
-					base_damage *= _set_attachment_stat_with_mult(
+					attachment_damage_multiplier = _set_attachment_stat_with_mult(
 						attachment,
 						attachment_stats.damage_multiplier,
 					)
-					effective_range *= _set_attachment_stat_with_mult(
+					attachment_range_multiplier = _set_attachment_stat_with_mult(
 						attachment,
 						attachment_stats.range_multiplier,
 					)
-					max_range *= _set_attachment_stat_with_mult(
+					attachment_spread_multiplier = _set_attachment_stat_with_mult(
 						attachment,
-						attachment_stats.range_multiplier,
+						attachment_stats.spread_multiplier,
 					)
 
 					# states
