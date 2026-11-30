@@ -1,3 +1,25 @@
+v0.1.0-dev.8:
+- added functionality to suppressors
+- added foundations for optics
+- added foundations for reticle styles
+- added AMOG optic (not functional yet)
+- added attachment equipping and unequipping in weapon info panel
+- fixed weapon info panel unable to be closed
+- fixed crash when equipping attachment to weapon that is not used
+- fixed item sometimes being dropped when dragging to equipped item in inventory
+- fixed crash when unloading magazine from equipped weapon
+- fixed type in _restore_mag_sprite which could cause a crash
+- fixed magazine not appearing when switching to weapon mid reload/load
+- fixed equipped weapon showing on top of weapon info panel
+- fixed attachments not properly stored in weapon data
+- made opening weapon info panel not require attachment to be equipped
+- made attachment durability have an effect on its stats
+- made base damage a floating point value
+- tweaked weapon info panel close button font
+- tweaked size of Ti56M suppressor in world
+- tweaked casing drop sound effect volume
+
+
 v0.1.0-dev.7:
 - added recoil system
 - added item slot preview when dragging inventory item
