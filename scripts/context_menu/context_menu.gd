@@ -5,6 +5,8 @@ var menu_size := Vector2.ZERO
 var im := ItemManager
 var sm := StateManager
 
+var button_count: int = 0
+
 @onready var button_scene: PackedScene = preload(
 	"res://scenes/context_menu/context_menu_button.tscn"
 )
@@ -55,8 +57,9 @@ func _input(event: InputEvent) -> void:
 
 func _load_buttons(capabilities: int) -> void:
 	# load buttons for each menu type
-	var button_count: int = 0
+	button_count = 0
 	var button_size: Vector2
+
 	for action_name: String in ItemData.Capability:
 		var action: ItemData.Capability = ItemData.Capability[action_name]
 		if (capabilities & action) == 0:
@@ -92,17 +95,7 @@ func _load_buttons(capabilities: int) -> void:
 	# additional buttons
 	if sm.weapon_info_shown and im.context_menu_item.data.type == ItemData.ItemType.ATTACHMENT:
 		if im.context_menu_item.data in im.info_panel_shown_weapon.type_data.attachments.values():
-			var button: Button = button_scene.instantiate()
-			button.text = "Unequip"
-			button.id = &"unequip_attachment"
-
-			add_child(button)
-			button.pressed.connect(
-				func() -> void:
-					_button_functions(button.id),
-			)
-
-			button_count += 1
+			_add_button(&"unequip_attachment", "Unequip")
 
 	# calculate size of context menu
 	menu_size.x = button_size.x
@@ -117,6 +110,20 @@ func _unload_buttons() -> void:
 	if im.hovered_item == null:
 		im.context_menu_item = null
 	im.context_menu_open = false
+
+
+func _add_button(id: StringName, text: String) -> void:
+	var button: Button = button_scene.instantiate()
+	button.text = text
+	button.id = id
+
+	add_child(button)
+	button.pressed.connect(
+		func() -> void:
+			_button_functions(button.id),
+	)
+
+	button_count += 1
 
 
 func _button_functions(button_id: StringName) -> void:
