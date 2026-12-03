@@ -1,6 +1,4 @@
-extends Control
-
-var menu_size := Vector2.ZERO
+extends VBoxContainer
 
 var im := ItemManager
 var sm := StateManager
@@ -47,8 +45,8 @@ func _input(event: InputEvent) -> void:
 			var mouse_pos: Vector2 = get_global_mouse_position()
 			if not (
 				(mouse_pos.x >= global_position.x) and (mouse_pos.y >= global_position.y)
-				and (mouse_pos.x <= global_position.x + menu_size.x)
-				and (mouse_pos.y <= global_position.y + menu_size.y)
+				and (mouse_pos.x <= global_position.x + size.x)
+				and (mouse_pos.y <= global_position.y + size.y)
 			):
 				visible = false
 				im.context_menu_open = false
@@ -58,16 +56,14 @@ func _input(event: InputEvent) -> void:
 func _load_buttons(capabilities: int) -> void:
 	# load buttons for each menu type
 	button_count = 0
-	var button_size: Vector2
 
 	for action_name: String in ItemData.Capability:
 		var action: ItemData.Capability = ItemData.Capability[action_name]
 		if (capabilities & action) == 0:
 			continue
 
-		var button: Button = button_scene.instantiate()
 		var button_text: String = action_name.capitalize()
-		button.id = action_name.to_lower()
+		var button_disabled := false
 
 		# matching button text here doesn't matter; button names can't have duplicates here
 		match button_text:
@@ -76,30 +72,19 @@ func _load_buttons(capabilities: int) -> void:
 					button_text = "Unequip"
 			"Split":
 				if im.context_menu_item.data.count == 1:
-					button.disabled = true
+					button_disabled = true
 			"Unload":
 				if im.context_menu_item.data.container_items.size() == 0:
-					button.disabled = true
+					button_disabled = true
 
-		button.text = button_text
-
-		add_child(button)
-		button.pressed.connect(
-			func() -> void:
-				_button_functions(button.id),
-		)
-
-		button_count += 1
-		button_size = button.size
+		_add_button(action_name.to_lower(), button_text, button_disabled)
 
 	# additional buttons
 	if sm.weapon_info_shown and im.context_menu_item.data.type == ItemData.ItemType.ATTACHMENT:
 		if im.context_menu_item.data in im.info_panel_shown_weapon.type_data.attachments.values():
 			_add_button(&"unequip_attachment", "Unequip")
 
-	# calculate size of context menu
-	menu_size.x = button_size.x
-	menu_size.y = button_size.y * button_count
+	reset_size()
 
 
 func _unload_buttons() -> void:
@@ -112,10 +97,11 @@ func _unload_buttons() -> void:
 	im.context_menu_open = false
 
 
-func _add_button(id: StringName, text: String) -> void:
+func _add_button(id: StringName, text: String, disabled := false) -> void:
 	var button: Button = button_scene.instantiate()
 	button.text = text
 	button.id = id
+	button.disabled = disabled
 
 	add_child(button)
 	button.pressed.connect(
