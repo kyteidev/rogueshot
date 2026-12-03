@@ -159,6 +159,8 @@ var attachment_damage_multiplier := 1.0
 var attachment_range_multiplier := 1.0
 var attachment_spread_multiplier := 1.0
 
+var variable_zoom := false
+
 # format: weapon_name: { ammo, mags }
 var weapon_state: Dictionary = { }
 
@@ -772,12 +774,19 @@ func _set_attachment_stats() -> void:
 
 	# reset attachment states
 	suppressor_attached = false
+	sm.optic_attached = false
 
 	# reset weapon stats stuff
 	sound_multiplier = 1.0
 	muzzle_flash_multiplier = 1.0
 	smoke_multiplier = 1.0
+	attachment_damage_multiplier = 1.0
+	attachment_range_multiplier = 1.0
 	attachment_spread_multiplier = 1.0
+
+	variable_zoom = false
+	sm.magnification = 1.0
+	sm.magnification = 1.0
 
 	# do stuff for applying attachment stats
 	if type_data.attachments.size() > 0:
@@ -787,8 +796,21 @@ func _set_attachment_stats() -> void:
 			var type := AttachmentData.AttachmentType
 			match attachment_data.type:
 				type.OPTIC:
-					pass
+					sm.optic_attached = true
+
+					variable_zoom = attachment_stats.variable_zoom
+					if variable_zoom:
+						sm.min_magnification = attachment_stats.min_magnification
+						sm.max_magnification = attachment_stats.max_magnification
+					else:
+						sm.min_magnification = attachment_stats.magnification
+						sm.max_magnification = attachment_stats.magnification
+
 				type.MUZZLE:
+					# states
+					if attachment_stats is SuppressorData:
+						suppressor_attached = true
+
 					sound_multiplier = _set_attachment_stat_with_mult(
 						attachment,
 						attachment_stats.sound_multiplier,
@@ -813,10 +835,6 @@ func _set_attachment_stats() -> void:
 						attachment,
 						attachment_stats.spread_multiplier,
 					)
-
-					# states
-					if attachment_stats is SuppressorData:
-						suppressor_attached = true
 				type.GRIP:
 					pass
 				type.STOCK:

@@ -38,6 +38,11 @@ var inventory_open := false
 var weapon_info_shown := false
 var ads := false
 
+# attachment stats
+var optic_attached := false
+var min_magnification := 1.0
+var max_magnification := 1.0
+
 # misc
 var reticle_distance := 0.0
 var effective_range := 0.0
