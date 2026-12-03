@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bgre28m4eudus"]
 
-[ext_resource type="Script" uid="uid://emewgbknheyh" path="res://scripts/context_menu.gd" id="1_cq42l"]
+[ext_resource type="Script" uid="uid://emewgbknheyh" path="res://scripts/context_menu/context_menu.gd" id="1_cq42l"]
 
 [node name="ContextMenu" type="VBoxContainer" unique_id=613244392]
 z_index = 999
