@@ -3,8 +3,6 @@ extends VBoxContainer
 var im := ItemManager
 var sm := StateManager
 
-var button_count: int = 0
-
 @onready var button_scene: PackedScene = preload(
 	"res://scenes/context_menu/context_menu_button.tscn"
 )
@@ -54,9 +52,19 @@ func _input(event: InputEvent) -> void:
 
 
 func _load_buttons(capabilities: int) -> void:
-	# load buttons for each menu type
-	button_count = 0
+	# load additional buttons that would appear on above standard buttons
+	# these are buttons that would replace functionality of some standard buttons
 
+	# attachment equipping and unequipping
+	if sm.weapon_info_shown and im.context_menu_item.data.type == ItemData.ItemType.ATTACHMENT:
+		var context_menu_data: ItemData = im.context_menu_item.data
+		var weapon_data: WeaponData = im.info_panel_shown_weapon.type_data
+		if context_menu_data in weapon_data.attachments.values():
+			_add_button(&"unequip_attachment", "Unequip")
+		elif weapon_data.weapon in context_menu_data.type_data.compatible:
+			_add_button(&"equip_attachment", "Equip")
+
+	# load buttons for each menu type
 	for action_name: String in ItemData.Capability:
 		var action: ItemData.Capability = ItemData.Capability[action_name]
 		if (capabilities & action) == 0:
@@ -79,11 +87,7 @@ func _load_buttons(capabilities: int) -> void:
 
 		_add_button(action_name.to_lower(), button_text, button_disabled)
 
-	# additional buttons
-	if sm.weapon_info_shown and im.context_menu_item.data.type == ItemData.ItemType.ATTACHMENT:
-		if im.context_menu_item.data in im.info_panel_shown_weapon.type_data.attachments.values():
-			_add_button(&"unequip_attachment", "Unequip")
-
+	# the rest of the additional buttons go here
 	reset_size()
 
 
@@ -109,8 +113,6 @@ func _add_button(id: StringName, text: String, disabled := false) -> void:
 			_button_functions(button.id),
 	)
 
-	button_count += 1
-
 
 func _button_functions(button_id: StringName) -> void:
 	if not im.context_menu_item:
@@ -134,6 +136,8 @@ func _button_functions(button_id: StringName) -> void:
 			weapon_info.show_weapon_info(im.context_menu_item.data)
 		&"drop":
 			im.drop_item(im.context_menu_item.data)
+		&"equip_attachment":
+			im.context_menu_item.equip_attachment(im.info_panel_shown_weapon)
 		&"unequip_attachment":
 			im.context_menu_item.unequip_attachment(im.info_panel_shown_weapon)
 			im.context_menu_item.unequip_item()
