@@ -785,8 +785,8 @@ func _set_attachment_stats() -> void:
 	attachment_spread_multiplier = 1.0
 
 	variable_zoom = false
-	sm.magnification = 1.0
-	sm.magnification = 1.0
+	sm.min_magnification = 1.0
+	sm.max_magnification = 1.0
 
 	# do stuff for applying attachment stats
 	if type_data.attachments.size() > 0:
