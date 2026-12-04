@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c20wi64jvom1w"
-path="res://.godot/imported/amog_sprite.png-9058964e5ee2e9fa8249546adc2cfec4.ctex"
+path="res://.godot/imported/amog_overlay.png-d4ea757641a8c56e900ef48e1b3ba173.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/weapons/attachments/optics/amog_sprite.png"
-dest_files=["res://.godot/imported/amog_sprite.png-9058964e5ee2e9fa8249546adc2cfec4.ctex"]
+source_file="res://assets/sprites/weapons/attachments/optics/amog_overlay.png"
+dest_files=["res://.godot/imported/amog_overlay.png-d4ea757641a8c56e900ef48e1b3ba173.ctex"]
 
 [params]
 

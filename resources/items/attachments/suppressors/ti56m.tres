@@ -17,7 +17,7 @@ metadata/_custom_type_script = "uid://dlsl5uwhv3wjo"
 
 [sub_resource type="Resource" id="Resource_e8gd3"]
 script = ExtResource("2_kxvhs")
-texture = ExtResource("2_owk0m")
+overlay_texture = ExtResource("2_owk0m")
 type = 1
 type_data = SubResource("Resource_31g8f")
 compatible = Array[int]([2])
