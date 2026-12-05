@@ -12,3 +12,4 @@ enum AttachmentType {
 @export var type: AttachmentType
 @export var type_data: AttachmentTypeData
 @export var compatible: Array[WeaponData.Weapon]
+@export var attach_point: Dictionary[WeaponData.Weapon, Vector2i]

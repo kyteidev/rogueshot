@@ -429,7 +429,7 @@ func unload_mag_anim(reload_key := true) -> void:
 
 	var sprite: Sprite2D = weapon_node.get_child(0)
 	var mag: Sprite2D = sprite.get_node("./Magazine")
-	sprite.texture = sprite.base_texture
+	sprite.set_loaded(false)
 	mag.visible = true
 
 	if not weapon.type_data.mag_attached:
@@ -695,7 +695,8 @@ func _equip_weapon(index: int) -> void:
 	if weapon_index == -1:
 		return
 
-	var weapon_scene: PackedScene = im.equipped_weapons[index].type_data.weapon_scene
+	var weapon_data: WeaponData = im.equipped_weapons[index].type_data
+	var weapon_scene: PackedScene = weapon_data.weapon_scene
 	current_weapon = weapon_scene.instantiate()
 	weapon_node.add_child(current_weapon)
 
@@ -709,10 +710,7 @@ func _equip_weapon(index: int) -> void:
 	weapon_mag = current_weapon.get_node("./Magazine")
 	mag_orig_pos = weapon_mag.position
 
-	if im.equipped_weapons[index].type_data.mag_attached:
-		current_weapon.texture = current_weapon.loaded_texture
-	else:
-		current_weapon.texture = current_weapon.base_texture
+	current_weapon.set_loaded(weapon_data.mag_attached)
 
 	_set_weapon_stats()
 	_set_ammo_mag_data()
@@ -912,7 +910,7 @@ func _find_fullest_mag(weapon: ItemData) -> ItemData:
 func _restore_mag_sprite(attached: bool) -> void:
 	var sprite: Sprite2D = weapon_node.get_child(0)
 	var mag: Sprite2D = sprite.get_node("./Magazine")
-	sprite.texture = sprite.loaded_texture if attached else sprite.base_texture
+	sprite.set_loaded(attached)
 
 	if mag_anim_tween:
 		mag_anim_tween.kill()

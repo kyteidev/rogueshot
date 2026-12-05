@@ -27,6 +27,7 @@ var prev_slot: Vector2i
 var prev_pos: Vector2
 
 var prev_hovered_item: InventoryItem
+var prev_mag_attached := false
 
 var drop_target := false
 
@@ -225,6 +226,12 @@ func setup(item_data: ItemData) -> void:
 	load_timer.wait_time = data.container_load_time if data.container_load_time != 0.0 else 0.001
 	unload_timer.wait_time = data.container_load_time if data.container_load_time != 0.0 else 0.001
 
+	# for refreshing icon when equipping attachments
+	if data.type_data is WeaponData:
+		im.attachment_loaded.connect(_refresh_icon)
+		im.attachment_unloaded.connect(_refresh_icon)
+		_refresh_icon()
+
 
 func equip_item() -> void:
 	if data.rotated:
@@ -307,6 +314,8 @@ func equip_attachment(to_weapon: ItemData = null) -> void:
 	# equip attachment in state
 	var shown_weapon: ItemData = im.info_panel_shown_weapon if sm.weapon_info_shown else to_weapon
 	shown_weapon.type_data.attachments[data.type_data.type] = data
+
+	im.attachment_loaded.emit()
 
 
 func unequip_attachment(weapon: ItemData) -> void:
@@ -470,7 +479,6 @@ func _item_drag_to_self() -> void:
 
 		im.dragged_item.equip_attachment(data)
 		im.dragged_item.visible = sm.weapon_info_shown
-		im.attachment_loaded.emit()
 
 	# stacking items logic
 	elif data.id == im.dragged_item.data.id:
@@ -671,14 +679,11 @@ func _item_type_logic() -> void:
 	var types := ItemData.ItemType
 	match data.type:
 		types.PRIMARY_WEAPON, types.SECONDARY_WEAPON:
-			data.type_data.mag_attached = data.container_items.size() > 0
-			icon.texture = (
-				data.icon
-				if not data.type_data.mag_attached
-				else data \
-						.type_data \
-						.loaded_icon
-			)
+			var mag_attached: bool = data.container_items.size() > 0
+			data.type_data.mag_attached = mag_attached
+			if prev_mag_attached != mag_attached:
+				prev_mag_attached = mag_attached
+				_refresh_icon()
 		types.MAGAZINE:
 			# play load sounds when loading ammo
 			if (
@@ -708,6 +713,10 @@ func _finish_unload() -> void:
 	im.item_unloaded.emit(unload_item)
 
 	await get_tree().process_frame # idk why this is here but its probably important
+
+
+func _refresh_icon() -> void:
+	icon.texture = WeaponComposer.get_texture(data, data.type_data.mag_attached)
 
 
 func _ammo_load_sfx() -> void:
