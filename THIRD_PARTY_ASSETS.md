@@ -26,3 +26,4 @@
 - Heartbeat loop by .name - https://freesound.org/s/418866/ - License: Attribution 4.0
 - Rifle_Equip1 by BaggoNotes - https://freesound.org/s/784753/
 - Item Equip by mrickey13 - https://freesound.org/s/518850/
+- Inventory_Open_00.wav by LittleRobotSoundFactory - https://freesound.org/s/270393/ - License: Attribution 4.0

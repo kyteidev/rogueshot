@@ -28,6 +28,7 @@ var prev_pos: Vector2
 
 var prev_hovered_item: InventoryItem
 var prev_mag_attached := false
+var prev_drag := false
 
 var drop_target := false
 
@@ -93,11 +94,20 @@ func _process(_delta: float) -> void:
 	if overlay.visible:
 		tooltip_timer.stop()
 		mouse_hovered = false
+		prev_drag = false
 
 		if im.hovered_item and im.hovered_item.data == data:
 			im.hovered_item = null
 
 		return
+
+	# play sfx when starting drag
+	if prev_drag != mouse_dragging:
+		if mouse_dragging:
+			AudioManager.play("inventory_item_drag", null, -7.0)
+		else:
+			AudioManager.play("inventory_item_release", null, -7.0)
+	prev_drag = mouse_dragging
 
 	# update count labels
 	count_label.text = str(data.count) if data.max_stack > 1 else ""
