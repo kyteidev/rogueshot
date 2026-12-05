@@ -506,13 +506,13 @@ func _update_hover_visual() -> void:
 		bg.modulate = Color(1.5, 1.5, 1.5, 0.784)
 
 		if im.dragged_item != self:
-			im.hovering_valid_container = true
+			im.hovered_valid_container = data
 			im.drag_target = self
 	else:
 		bg.modulate = Color(1.0, 1.0, 1.0)
 
 		if im.drag_target == self:
-			im.hovering_valid_container = false
+			im.hovered_valid_container = null
 
 
 # for checking compatibility when dragging to container item
@@ -653,7 +653,7 @@ func _release_item() -> void:
 			equip_attachment()
 		else:
 			# if dragging e.g. mag to equipped weapon
-			if im.hovering_valid_container:
+			if im.hovered_valid_container != data:
 				position = im.slot_to_pos(prev_slot)
 				return
 

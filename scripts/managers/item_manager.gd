@@ -44,12 +44,12 @@ var context_menu_open := false
 var dragging_item := false
 var hovered_equipment := ""
 var hovered_attachment_slot: int = -1
+var hovered_valid_container: ItemData
 
 var info_panel_shown_weapon: ItemData # theres probably a shorter name for this lol
 var attachment_slot_bounds: Dictionary[AttachmentData.AttachmentType, Dictionary] = { }
 
 var drag_target: InventoryItem
-var hovering_valid_container := false
 
 var sm := StateManager
 var rng := Random.rng
@@ -193,7 +193,7 @@ func reset_inventory() -> void:
 	context_menu_open = false
 	dragging_item = false
 	hovered_equipment = ""
-	hovering_valid_container = false
+	hovered_valid_container = null
 
 	weapon_index = -1
 
