@@ -102,7 +102,10 @@ func _process(_delta: float) -> void:
 		return
 
 	# item is not in im.inventory_items when equipped
-	if data not in im.inventory_items and sm.weapon_info_shown:
+	if (
+		data not in im.inventory_items and sm.weapon_info_shown
+		and data.type != ItemData.ItemType.ATTACHMENT
+	):
 		return
 
 	# play sfx when starting drag
