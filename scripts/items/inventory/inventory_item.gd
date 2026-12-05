@@ -82,6 +82,7 @@ func _ready() -> void:
 				and data in im.info_panel_shown_weapon.type_data.attachments.values()
 			):
 				visible = true
+				_place_in_attachment_slot()
 			elif data not in im.inventory_items and data not in im.equipped_items.values():
 				visible = false,
 	)
@@ -89,6 +90,12 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if not sm.inventory_open:
+		return
+
+	if not visible:
+		mouse_hovered = false
+		if im.hovered_item == self:
+			im.hovered_item = null
 		return
 
 	if overlay.visible:
@@ -201,6 +208,9 @@ func _input(event: InputEvent) -> void:
 	if not sm.inventory_open or overlay.visible:
 		return
 
+	if not visible:
+		return
+
 	if mouse_hovered and not im.context_menu_open:
 		# ignore if isn't left mouse button
 		if event is InputEventMouseButton and event.button_index == 1:
@@ -292,60 +302,49 @@ func unequip_item() -> void:
 
 # for equipping attachments in weapon info panel
 func equip_attachment(to_weapon: ItemData = null) -> void:
-	var old_slot: Variant = im.equipped_items.find_key(data)
-	if old_slot != null:
-		unequip_attachment(im.info_panel_shown_weapon)
+	var weapon: ItemData = to_weapon if to_weapon else im.info_panel_shown_weapon
+	var attachment_type: AttachmentData.AttachmentType = data.type_data.type
+	var panel_weapon_shown: bool = sm.weapon_info_shown and im.info_panel_shown_weapon == weapon
+
+	# when dropping back to same slot
+	if weapon.type_data.attachments.get(attachment_type) == data:
+		if panel_weapon_shown:
+			_place_in_attachment_slot()
+		return
+
+	# when dragging attachment from another weapon
+	var holder: ItemData = im.info_panel_shown_weapon
+	if holder and holder != weapon and data in holder.type_data.attachments.values():
+		unequip_attachment(holder)
+
+	if data.rotated:
+		_rotate()
 	im.remove_item(data, false)
 
-	var attachment_slot_data: Dictionary
-	if sm.weapon_info_shown and im.hovered_attachment_slot != -1:
-		attachment_slot_data = im.attachment_slot_bounds[im.hovered_attachment_slot]
-	else:
-		# when dragging attachment directly to weapon
-		var attachment_anchors: Dictionary[AttachmentData.AttachmentType, Vector2] = to_weapon \
-				.type_data \
-				.attachment_anchors
-		var attachment_slot_bounds: Dictionary[AttachmentData.AttachmentType, Dictionary] = { }
-		var weapon_info_panel: Control = get_tree().get_first_node_in_group(
-			"unique_weapon_info_panel"
-		)
-
-		for slot: AttachmentData.AttachmentType in to_weapon.type_data.attachment_anchors.keys():
-			# takes into account 1px border (1.5px in godot after scaling)
-			var bounds := {
-				"pos": weapon_info_panel.global_position
-				+ attachment_anchors[slot] + Vector2(1.5, 1.5),
-				"size": Vector2(im.SLOT_SIZE * 2, im.SLOT_SIZE),
-			}
-			attachment_slot_bounds[slot] = bounds
-
-		attachment_slot_data = attachment_slot_bounds[data.type_data.type]
-
-	var attachment_slot_pos: Vector2 = attachment_slot_data["pos"]
-	var attachment_slot_size: Vector2 = attachment_slot_data["size"]
-	global_position.x = attachment_slot_pos.x + (attachment_slot_size.x - size.x) / 2
-	global_position.y = attachment_slot_pos.y
-
-	prev_pos = global_position
+	visible = panel_weapon_shown
+	if panel_weapon_shown:
+		_place_in_attachment_slot()
 
 	# equip attachment in state
-	var shown_weapon: ItemData = im.info_panel_shown_weapon if sm.weapon_info_shown else to_weapon
-	shown_weapon.type_data.attachments[data.type_data.type] = data
+	weapon.type_data.attachments[attachment_type] = data
+	weapon.container_weight += data.weight
+	sm.update_inventory_weight()
 
 	im.attachment_loaded.emit()
-
 	AudioManager.play("weapon_attachment_equip", null, -8.0)
 
 
-func unequip_attachment(weapon: ItemData) -> void:
+func unequip_attachment(weapon: ItemData, attachment: ItemData = data) -> void:
 	var attachments: Dictionary[AttachmentData.AttachmentType, ItemData] = weapon \
 			.type_data \
 			.attachments
-	var slot: AttachmentData.AttachmentType = attachments.find_key(data)
+	var slot: AttachmentData.AttachmentType = attachments.find_key(attachment)
 	attachments.erase(slot)
 
-	im.attachment_unloaded.emit()
+	weapon.container_weight -= attachment.weight
+	sm.update_inventory_weight()
 
+	im.attachment_unloaded.emit()
 	AudioManager.play("weapon_attachment_equip", null, -8.0)
 
 
@@ -384,6 +383,11 @@ func split_stack() -> void:
 
 	im.add_item(new_item_data, true, false)
 	sm.update_inventory_weight()
+
+
+func is_attached_to_shown_weapon() -> bool:
+	var shown_weapon: ItemData = im.info_panel_shown_weapon
+	return shown_weapon != null and data in shown_weapon.type_data.attachments.values()
 
 
 func _rotate() -> void:
@@ -492,14 +496,10 @@ func _item_drag_to_self() -> void:
 
 	# for attaching attachments to weapon
 	elif _can_load_attachment():
-		var dragged_data: ItemData = im.dragged_item.data
-		var attachment_type: AttachmentData.AttachmentType = dragged_data.type_data.type
-		data.type_data.attachments[attachment_type] = dragged_data
-
-		data.container_weight += dragged_data.weight
-
 		im.dragged_item.equip_attachment(data)
-		im.dragged_item.visible = sm.weapon_info_shown
+		im.dragged_item.mouse_dragging = false
+		im.dragged_item.saved_vars = false
+		im.dragged_item.pos_set = true
 
 	# stacking items logic
 	elif _can_stack_with(im.dragged_item.data):
@@ -605,11 +605,7 @@ func _release_item() -> void:
 	else:
 		# dragging item to inventory but slot is not valid
 		if im.in_bounds(slot, data.size):
-			# make sure item returns to correct position
-			if data in im.equipped_items.values():
-				global_position = prev_pos
-			else:
-				position = im.slot_to_pos(prev_slot)
+			_snap_back()
 		# dragging item to equipment slot
 		elif im.hovered_equipment != "":
 			var occupant: ItemData = im.equipped_items.get(im.hovered_equipment)
@@ -625,7 +621,7 @@ func _release_item() -> void:
 					target_slot = im.find_free_slot(occupant)
 
 				if target_slot == Vector2i(-1, -1):
-					im.place_item(data, prev_pos)
+					im.place_item(data, prev_slot)
 					return
 
 				im.unequip_item(im.hovered_equipment)
@@ -635,12 +631,12 @@ func _release_item() -> void:
 			equip_item()
 		# dragging item to attachment slot
 		elif im.hovered_attachment_slot != -1:
+			var weapon: ItemData = im.info_panel_shown_weapon
 			var occupant: ItemData = im.info_panel_shown_weapon.type_data.attachments.get(
 				im.hovered_attachment_slot
 			)
 
-			if occupant != null:
-				# TODO: finish this
+			if occupant != null and occupant != data:
 				im.remove_item(data, false)
 
 				var target_slot: Vector2i
@@ -650,27 +646,40 @@ func _release_item() -> void:
 					target_slot = im.find_free_slot(occupant)
 
 				if target_slot == Vector2i(-1, -1):
-					im.place_item(data, prev_pos)
+					im.place_item(data, prev_slot)
+					_snap_back()
 					return
 
-				unequip_attachment(im.info_panel_shown_weapon)
+				unequip_attachment(weapon, occupant)
 				im.remove_item(occupant, true)
 				im.place_item(occupant, target_slot)
 				im.new_item_placed.emit(occupant)
-			equip_attachment()
+			equip_attachment(weapon)
 		else:
 			# if dragging e.g. mag to equipped weapon
 			if im.hovered_valid_container != data:
-				position = im.slot_to_pos(prev_slot)
+				_snap_back()
 				return
 
 			await get_tree().process_frame
 			if exists:
-				var equipped_slot: Variant = im.equipped_items.find_key(data)
-				if equipped_slot:
-					im.unequip_item(equipped_slot)
-
 				im.drop_item(data)
+
+
+func _snap_back() -> void:
+	if data in im.equipped_items.values() or is_attached_to_shown_weapon():
+		global_position = prev_pos
+	else:
+		position = im.slot_to_pos(prev_slot)
+
+
+func _place_in_attachment_slot() -> void:
+	var slot_type: AttachmentData.AttachmentType = data.type_data.type
+	var bounds: Dictionary = im.attachment_slot_bounds[slot_type]
+	var slot_pos: Vector2 = bounds["pos"]
+	var slot_size: Vector2 = bounds["size"]
+	global_position = Vector2(slot_pos.x + (slot_size.x - size.x) / 2, slot_pos.y)
+	prev_pos = global_position
 
 
 # this is needed for stacking item to specific spot

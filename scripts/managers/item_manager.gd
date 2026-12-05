@@ -104,21 +104,27 @@ func add_item(item: ItemData, duplicate_item := true, combine_items := true) -> 
 	return false
 
 
-func remove_item(item: ItemData, destroy_item := true) -> void:
-	_clear_item(item)
+func remove_item(item_data: ItemData, destroy_item := true) -> void:
+	_clear_item(item_data)
 
 	var inventory_items_container: Control = get_tree().get_first_node_in_group(
 		"unique_inventory_items"
 	)
-	if destroy_item:
-		for child in inventory_items_container.get_children():
-			if child.data == item:
-				child.exists = false
-				child.queue_free()
+	var item: InventoryItem
+	for child in inventory_items_container.get_children():
+		if child.data == item_data:
+			item = child
 
-	var equipped_slot: Variant = equipped_items.find_key(item)
+	if destroy_item:
+		item.exists = false
+		item.queue_free()
+
+	var equipped_slot: Variant = equipped_items.find_key(item_data)
 	if equipped_slot:
 		unequip_item(equipped_slot)
+
+	if item.is_attached_to_shown_weapon():
+		item.unequip_attachment(info_panel_shown_weapon)
 
 
 func spawn_item(item_data: ItemData, position: Vector2) -> void:
