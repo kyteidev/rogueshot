@@ -495,7 +495,7 @@ func _item_drag_to_self() -> void:
 		im.dragged_item.visible = sm.weapon_info_shown
 
 	# stacking items logic
-	elif data.id == im.dragged_item.data.id:
+	elif _can_stack_with(im.dragged_item.data):
 		_stack_items(im.dragged_item.data)
 
 
@@ -538,7 +538,7 @@ func _is_valid_drop_target() -> bool:
 	if not mouse_hovered or im.dragged_item == null or im.dragged_item == self:
 		return false
 
-	var can_stack: bool = im.dragged_item.data.id == data.id
+	var can_stack: bool = _can_stack_with(im.dragged_item.data)
 	var is_valid_container: bool = (
 		data.container and im.dragged_item.data.type == data.container_item_type
 		and _check_compatibility() and not container_full
@@ -677,6 +677,10 @@ func _stack_items(item: ItemData) -> void:
 		data.count = new_count
 		im.remove_item(item)
 	sm.update_inventory_weight()
+
+
+func _can_stack_with(item: ItemData) -> bool:
+	return data.id == item.id and item.max_stack > 1
 
 
 func _on_tooltip_timer_timeout() -> void:
