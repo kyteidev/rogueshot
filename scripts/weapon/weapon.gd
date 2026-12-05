@@ -232,10 +232,13 @@ func _physics_process(delta: float) -> void:
 
 	if not input_locked:
 		current_weapon.flip_v = flipped
-		weapon_muzzle.position.y = -weapon_muzzle_orig_pos.y if flipped \
+
+		var flip_axis: float = current_weapon.offset.y * 2
+		weapon_muzzle.position.y = flip_axis - weapon_muzzle_orig_pos.y if flipped \
 				else weapon_muzzle_orig_pos.y
-		weapon_ejection.position.y = -weapon_ejection_orig_pos.y if flipped \
+		weapon_ejection.position.y = flip_axis - weapon_ejection_orig_pos.y if flipped \
 				else weapon_ejection_orig_pos.y
+
 		weapon_mag.position.y = -mag_orig_pos.y if flipped else mag_orig_pos.y
 		weapon_mag.flip_v = flipped
 
