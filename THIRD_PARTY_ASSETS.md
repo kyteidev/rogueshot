@@ -24,3 +24,5 @@
 - 080998_Bullet Hit by Freesound Community - https://pixabay.com/sound-effects/film-special-effects-080998-bullet-hit-39870/
 - Essential Series by Nox Sound Design - https://nox-sound-design.itch.io/essentials-series-sfx-nox-sound
 - Heartbeat loop by .name - https://freesound.org/s/418866/ - License: Attribution 4.0
+- Rifle_Equip1 by BaggoNotes - https://freesound.org/s/784753/
+- Item Equip by mrickey13 - https://freesound.org/s/518850/

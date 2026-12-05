@@ -317,6 +317,8 @@ func equip_attachment(to_weapon: ItemData = null) -> void:
 
 	im.attachment_loaded.emit()
 
+	AudioManager.play("weapon_attachment_equip", null, -8.0)
+
 
 func unequip_attachment(weapon: ItemData) -> void:
 	var attachments: Dictionary[AttachmentData.AttachmentType, ItemData] = weapon \
@@ -326,6 +328,8 @@ func unequip_attachment(weapon: ItemData) -> void:
 	attachments.erase(slot)
 
 	im.attachment_unloaded.emit()
+
+	AudioManager.play("weapon_attachment_equip", null, -8.0)
 
 
 func unload_items() -> void:
