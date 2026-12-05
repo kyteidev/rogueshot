@@ -656,7 +656,8 @@ func _fire_weapon() -> void:
 
 
 func _equip_weapon(index: int) -> void:
-	AudioManager.play("weapon_equip", global_position)
+	if index != weapon_index:
+		AudioManager.play("weapon_equip", global_position)
 
 	_cancel_load_mag_anim()
 	unjamming = false
