@@ -112,9 +112,9 @@ func _process(_delta: float) -> void:
 	# play sfx when starting drag
 	if prev_drag != mouse_dragging:
 		if mouse_dragging:
-			AudioManager.play("inventory_item_drag", null, -7.0)
+			AudioManager.play("inventory_item_drag", null, -10.0)
 		else:
-			AudioManager.play("inventory_item_release", null, -7.0)
+			AudioManager.play("inventory_item_release", null, -12.0)
 	prev_drag = mouse_dragging
 
 	# update count labels
