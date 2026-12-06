@@ -689,7 +689,7 @@ func _equip_weapon(index: int) -> void:
 	# reset and save weapon stats before switching
 	if current_weapon != null:
 		weapon_state[weapon_name] = { "ammo": ammo, "mags": mags }
-		heat = 0.0
+	heat = 0.0
 
 	# get weapon stuff
 	weapon_index = index
