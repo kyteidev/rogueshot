@@ -78,7 +78,7 @@ func toggle_inventory() -> void:
 	sm.set_input_lock("inventory", visible)
 
 	if visible:
-		AudioManager.play("inventory_open", null, -20.0)
+		AudioManager.play("inventory_open", null, -5.0, 0.05)
 
 
 func _new_item_placed(item_data: ItemData) -> void:
