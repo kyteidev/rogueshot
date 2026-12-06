@@ -259,7 +259,8 @@ func _physics_process(delta: float) -> void:
 		weapon_mag.position.y = -mag_orig_pos.y if flipped else mag_orig_pos.y
 		weapon_mag.flip_v = flipped
 
-		weapon_heat_light.position.y = -weapon_heat_light_orig_pos.y if flipped else weapon_heat_light_orig_pos.y
+		if weapon_heat_light:
+			weapon_heat_light.position.y = -weapon_heat_light_orig_pos.y if flipped else weapon_heat_light_orig_pos.y
 
 	var walk_spread_mult := 1.0
 	if abs(player.velocity.length()) > 0.0:
@@ -721,7 +722,9 @@ func _equip_weapon(index: int) -> void:
 
 	weapon_base_offset = current_weapon.offset
 	weapon_base_size = current_weapon.texture.get_size()
-	weapon_heat_light_orig_pos = weapon_heat_light.position
+
+	if weapon_heat_light:
+		weapon_heat_light_orig_pos = weapon_heat_light.position
 
 	weapon_mag = current_weapon.get_node("./Magazine")
 	mag_orig_pos = weapon_mag.position
