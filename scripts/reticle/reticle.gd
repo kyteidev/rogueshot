@@ -1,4 +1,11 @@
+class_name Reticle
 extends Node2D
+
+enum Style {
+	DEFAULT,
+	CROSS,
+	T_SHAPE,
+}
 
 const STEPS: int = 128
 const RECOIL_SPEED = 3.0
@@ -18,6 +25,7 @@ var im := ItemManager
 var rng := Random.rng
 var tween: Tween
 
+var style := Style.DEFAULT
 var reload_time := 0.0
 
 # spread stuff idk
@@ -83,17 +91,18 @@ func _draw() -> void:
 		elif sm.reticle_distance >= sm.effective_range:
 			line_color = INEFFECTIVE_COLOR
 
-	# top, bottom, left, right
-	draw_line(Vector2(0.0, -gap), Vector2(0.0, -gap - LINE_LENGTH), line_color, LINE_THICKNESS)
-	draw_line(Vector2(0.0, gap), Vector2(0.0, gap + LINE_LENGTH), line_color, LINE_THICKNESS)
-	draw_line(Vector2(-gap, 0.0), Vector2(-gap - LINE_LENGTH, 0.0), line_color, LINE_THICKNESS)
-	draw_line(Vector2(gap, 0.0), Vector2(gap + LINE_LENGTH, 0.0), line_color, LINE_THICKNESS)
-
-	# draw center dot if ADS
-	if sm.ads:
-		var rect_size: Vector2 = Vector2.ONE * LINE_THICKNESS
-		var rect := Rect2(Vector2.ZERO - (rect_size / 2), rect_size)
-		draw_rect(rect, Color(Color.RED))
+	if not sm.ads:
+		_draw_cross(line_color)
+	else:
+		match style:
+			Style.DEFAULT:
+				_draw_cross(line_color)
+			Style.CROSS:
+				_draw_cross(line_color)
+				_draw_center_dot(Color.RED)
+			Style.T_SHAPE:
+				_draw_t_shape(line_color)
+				_draw_center_dot(Color.RED)
 
 
 func apply_recoil(weapon_rotation: float, h_recoil_amount: float, v_recoil_amount: float) -> void:
@@ -138,3 +147,23 @@ func _set_ring(tick: float) -> void:
 func _finish_reload() -> void:
 	ring.visible = false
 	sm.reloading = false
+
+
+func _draw_center_dot(dot_color: Color) -> void:
+	var rect_size: Vector2 = Vector2.ONE * LINE_THICKNESS
+	var rect := Rect2(Vector2.ZERO - (rect_size / 2), rect_size)
+	draw_rect(rect, dot_color)
+
+
+func _draw_cross(line_color: Color) -> void:
+	# top, bottom, left, right
+	draw_line(Vector2(0.0, -gap), Vector2(0.0, -gap - LINE_LENGTH), line_color, LINE_THICKNESS)
+	draw_line(Vector2(0.0, gap), Vector2(0.0, gap + LINE_LENGTH), line_color, LINE_THICKNESS)
+	draw_line(Vector2(-gap, 0.0), Vector2(-gap - LINE_LENGTH, 0.0), line_color, LINE_THICKNESS)
+	draw_line(Vector2(gap, 0.0), Vector2(gap + LINE_LENGTH, 0.0), line_color, LINE_THICKNESS)
+
+
+func _draw_t_shape(line_color: Color) -> void:
+	draw_line(Vector2(0.0, gap), Vector2(0.0, gap + LINE_LENGTH), line_color, LINE_THICKNESS)
+	draw_line(Vector2(-gap, 0.0), Vector2(-gap - LINE_LENGTH, 0.0), line_color, LINE_THICKNESS)
+	draw_line(Vector2(gap, 0.0), Vector2(gap + LINE_LENGTH, 0.0), line_color, LINE_THICKNESS)

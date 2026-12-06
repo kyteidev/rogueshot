@@ -172,7 +172,7 @@ var weapon_state: Dictionary = { }
 @onready var player: CharacterBody2D = get_parent()
 @onready var status_label: Label = player.get_node("./StatusLabel")
 @onready var hud: CanvasLayer = player.get_node("../HUD")
-@onready var reticle: Node2D = player.reticle
+@onready var reticle: Reticle = player.reticle
 
 
 func _ready() -> void:
@@ -206,8 +206,18 @@ func _ready() -> void:
 	)
 
 	# attachment loading and unloading
-	im.attachment_loaded.connect(_set_attachment_stats)
-	im.attachment_unloaded.connect(_set_attachment_stats)
+	im.attachment_loaded.connect(
+		func() -> void:
+			_set_attachment_stats()
+			_update_reticle_style(),
+	)
+	im.attachment_unloaded.connect(
+		func() -> void:
+			_set_attachment_stats()
+			_update_reticle_style(),
+	)
+
+	_update_reticle_style()
 
 
 func _physics_process(delta: float) -> void:
@@ -698,6 +708,7 @@ func _equip_weapon(index: int) -> void:
 	speed_multiplier = 1.0
 	ads_speed_multiplier = 1.0
 
+	_update_reticle_style()
 	if weapon_index == -1:
 		return
 
@@ -874,6 +885,25 @@ func _set_ammo_mag_data() -> void:
 	# restore saved state
 	ammo = weapon_state[weapon_name].ammo
 	mags = weapon_state[weapon_name].mags
+
+
+func _update_reticle_style() -> void:
+	if weapon_index == -1:
+		reticle.style = Reticle.Style.DEFAULT
+		return
+
+	# set correct reticle style
+	var reticle_style: Reticle.Style = Reticle.Style.CROSS
+	var weapon_attachments: Dictionary[AttachmentData.AttachmentType, ItemData] = im \
+			.equipped_weapons[weapon_index] \
+			.type_data \
+			.attachments
+	for attachment: ItemData in weapon_attachments.values():
+		var attachment_data: AttachmentData = attachment.type_data
+		if attachment_data.type == AttachmentData.AttachmentType.OPTIC:
+			reticle_style = attachment_data.type_data.reticle_style.style
+			break
+	reticle.style = reticle_style
 
 
 func _schedule_load_mag_anim(delay: float, reload_key: bool) -> void:
