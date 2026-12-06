@@ -44,13 +44,18 @@ var weapon_index: int = -1:
 var current_weapon: Sprite2D = null
 var weapon_name := ""
 var weapon_muzzle: Marker2D = null
-var weapon_muzzle_orig_pos := Vector2(0.0, 0.0)
+var weapon_muzzle_orig_pos := Vector2.ZERO
 var weapon_ejection: Marker2D = null
-var weapon_ejection_orig_pos := Vector2(0.0, 0.0)
+var weapon_ejection_orig_pos := Vector2.ZERO
 var weapon_heat_light: PointLight2D = null
+var weapon_heat_light_orig_pos := Vector2.ZERO
+
+var weapon_base_offset := Vector2.ZERO
+var weapon_base_size := Vector2.ZERO
+var weapon_origin_offset := Vector2.ZERO
 
 var weapon_mag: Sprite2D
-var mag_orig_pos := Vector2(0.0, 0.0)
+var mag_orig_pos := Vector2.ZERO
 
 var smoke_amount: int
 
@@ -206,15 +211,18 @@ func _ready() -> void:
 	)
 
 	# attachment loading and unloading
+	# defer _update_weapon_offset calls to wait for textures to update properly
 	im.attachment_loaded.connect(
 		func() -> void:
 			_set_attachment_stats()
-			_update_reticle_style(),
+			_update_reticle_style()
+			_update_weapon_offset.call_deferred(),
 	)
 	im.attachment_unloaded.connect(
 		func() -> void:
 			_set_attachment_stats()
-			_update_reticle_style(),
+			_update_reticle_style()
+			_update_weapon_offset.call_deferred(),
 	)
 
 	_update_reticle_style()
@@ -240,17 +248,18 @@ func _physics_process(delta: float) -> void:
 	if not input_locked:
 		flipped = direction.x < 0
 
+	# wepaon flipping stuff
 	if not input_locked:
 		current_weapon.flip_v = flipped
+		current_weapon.offset.y = -weapon_origin_offset.y if flipped else weapon_origin_offset.y
 
-		var flip_axis: float = current_weapon.offset.y * 2
-		weapon_muzzle.position.y = flip_axis - weapon_muzzle_orig_pos.y if flipped \
-				else weapon_muzzle_orig_pos.y
-		weapon_ejection.position.y = flip_axis - weapon_ejection_orig_pos.y if flipped \
-				else weapon_ejection_orig_pos.y
+		weapon_muzzle.position.y = -weapon_muzzle_orig_pos.y if flipped else weapon_muzzle_orig_pos.y
+		weapon_ejection.position.y = -weapon_ejection_orig_pos.y if flipped else weapon_ejection_orig_pos.y
 
 		weapon_mag.position.y = -mag_orig_pos.y if flipped else mag_orig_pos.y
 		weapon_mag.flip_v = flipped
+
+		weapon_heat_light.position.y = -weapon_heat_light_orig_pos.y if flipped else weapon_heat_light_orig_pos.y
 
 	var walk_spread_mult := 1.0
 	if abs(player.velocity.length()) > 0.0:
@@ -724,6 +733,10 @@ func _equip_weapon(index: int) -> void:
 	weapon_ejection_orig_pos = weapon_ejection.position
 	weapon_heat_light = current_weapon.get_node_or_null("./BarrelHeatLight")
 
+	weapon_base_offset = current_weapon.offset
+	weapon_base_size = current_weapon.texture.get_size()
+	weapon_heat_light_orig_pos = weapon_heat_light.position
+
 	weapon_mag = current_weapon.get_node("./Magazine")
 	mag_orig_pos = weapon_mag.position
 
@@ -731,6 +744,7 @@ func _equip_weapon(index: int) -> void:
 
 	_set_weapon_stats()
 	_set_ammo_mag_data()
+	_update_weapon_offset.call_deferred()
 
 	can_fire = true
 
@@ -904,6 +918,20 @@ func _update_reticle_style() -> void:
 			reticle_style = attachment_data.type_data.reticle_style.style
 			break
 	reticle.style = reticle_style
+
+
+func _update_weapon_offset() -> void:
+	if weapon_index == -1:
+		return
+
+	var texture: Texture2D = current_weapon.texture
+	var size: Vector2 = texture.get_size()
+	var origin := Vector2.ZERO
+	if texture.has_meta("origin"):
+		origin = texture.get_meta("origin")
+
+	weapon_origin_offset = weapon_base_offset + (size - weapon_base_size) / 2.0 - origin
+	current_weapon.offset = weapon_origin_offset
 
 
 func _schedule_load_mag_anim(delay: float, reload_key: bool) -> void:
