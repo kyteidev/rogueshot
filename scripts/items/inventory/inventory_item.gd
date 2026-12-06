@@ -92,18 +92,12 @@ func _process(_delta: float) -> void:
 	if not sm.inventory_open:
 		return
 
-	if not visible:
-		mouse_hovered = false
-		if im.hovered_item == self:
-			im.hovered_item = null
-		return
-
-	if overlay.visible:
+	if not visible or overlay.visible:
 		tooltip_timer.stop()
 		mouse_hovered = false
 		prev_drag = false
 
-		if im.hovered_item and im.hovered_item.data == data:
+		if im.hovered_item and im.hovered_item == self:
 			im.hovered_item = null
 
 		return
