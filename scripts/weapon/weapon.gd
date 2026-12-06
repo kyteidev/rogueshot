@@ -669,7 +669,7 @@ func _fire_weapon() -> void:
 			)
 
 			# layer empty fire sfx
-			AudioManager.play("weapon_fire_empty", global_position, 2.0)
+			AudioManager.play("weapon_fire_empty", global_position)
 		else:
 			AudioManager.play(gunshot_sfx, weapon_muzzle.global_position, 0.0, 0.1, &"Weapon")
 	elif ammo == 0 and can_play_empty_sfx:
