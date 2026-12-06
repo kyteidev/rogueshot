@@ -687,22 +687,8 @@ func _equip_weapon(index: int) -> void:
 		mag_anim_tween.kill()
 
 	# reset and save weapon stats before switching
-	var old_mag: Sprite2D
-
-	if weapon_index != -1:
-		old_mag = current_weapon.get_node("Magazine")
-
 	if current_weapon != null:
-		current_weapon.flip_v = false
-		current_weapon.position = weapon_rest_pos
-		weapon_muzzle.position = weapon_muzzle_orig_pos
-		weapon_ejection.position = weapon_ejection_orig_pos
 		weapon_state[weapon_name] = { "ammo": ammo, "mags": mags }
-
-		if weapon_index != -1:
-			old_mag.position = mag_orig_pos
-			old_mag.visible = false
-
 		heat = 0.0
 
 	# get weapon stuff
