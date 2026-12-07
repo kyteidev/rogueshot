@@ -26,8 +26,8 @@ script = ExtResource("2_6axt7")
 overlay_texture = ExtResource("3_hg2xl")
 type_data = SubResource("Resource_ag4kr")
 compatible = Array[int]([2])
-attach_point = Dictionary[int, Vector2]({
-2: Vector2(8, -6)
+attach_point = Dictionary[int, Vector2i]({
+2: Vector2i(8, -6)
 })
 metadata/_custom_type_script = "uid://crndixljqmk8n"
 
