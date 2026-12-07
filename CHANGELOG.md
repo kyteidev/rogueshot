@@ -1,3 +1,23 @@
+v0.1.0-dev.9
+- added optic zoom backend
+- added equip context menu button to attachment when weapon info panel is open
+- added AMOG sprite texture
+- added visible attachments on weapon when equipped, both in inventory and in world
+- added weapon equip and unequip sound effects
+- added inventory open sound effects
+- added item drag and drop sound effects
+- added reticle styles
+- fixed caliber strings not showing full caliber name
+- fixed items sometimes not being able to be dropped
+- fixed item being highlighted even when it can't stack
+- fixed equipped item being able to be interacted with when weapon info panel is open
+- fixed incorrect states and crashes regarding attachment equipping and unequipping
+- fixed weapon heat not properly resetting after weapon switch
+- made inventory open default keybind tab instead of E
+- made empty click sound effect volume lower on suppressed gunshots
+- refactored context menu code generation (backend)
+
+
 v0.1.0-dev.8:
 - added functionality to suppressors
 - added foundations for optics
