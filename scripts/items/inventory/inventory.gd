@@ -54,7 +54,7 @@ func _process(_delta: float) -> void:
 	weight_label.modulate = weight_label_color
 
 
-func _input(_event: InputEvent) -> void:
+func _unhandled_input(_event: InputEvent) -> void:
 	if (
 		Input.is_action_just_pressed("ui_inventory")
 		or (visible and Input.is_action_just_pressed("ui_cancel"))

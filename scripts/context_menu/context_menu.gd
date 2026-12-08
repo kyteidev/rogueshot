@@ -35,7 +35,7 @@ func _input(event: InputEvent) -> void:
 
 				tooltip.hide_tooltip()
 			else:
-				_unload_buttons()
+				_hide_menu()
 		# hide if LMB pressed
 		elif visible and event.button_index == 1:
 			# check if mouse is not hovering over context menu
@@ -46,9 +46,16 @@ func _input(event: InputEvent) -> void:
 				and (mouse_pos.x <= global_position.x + size.x)
 				and (mouse_pos.y <= global_position.y + size.y)
 			):
-				visible = false
-				im.context_menu_open = false
-				_unload_buttons()
+				_hide_menu()
+	elif visible and Input.is_key_pressed(KEY_ESCAPE):
+		accept_event()
+		_hide_menu()
+
+
+func _hide_menu() -> void:
+	visible = false
+	im.context_menu_open = false
+	_unload_buttons()
 
 
 func _load_buttons(capabilities: int) -> void:
