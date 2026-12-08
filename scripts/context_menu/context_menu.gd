@@ -47,7 +47,7 @@ func _input(event: InputEvent) -> void:
 				and (mouse_pos.y <= global_position.y + size.y)
 			):
 				_hide_menu()
-	elif visible and Input.is_key_pressed(KEY_ESCAPE):
+	elif visible and Input.is_action_just_pressed("ui_cancel"):
 		accept_event()
 		_hide_menu()
 
