@@ -146,3 +146,8 @@ func _button_functions(button_id: StringName) -> void:
 	visible = false
 	_unload_buttons()
 	im.hovered_item = null
+
+
+func _fit_to_screen() -> void:
+	var screen_size: Vector2 = get_viewport_rect().size
+	global_position = max(min(global_position, screen_size - size), Vector2.ZERO)
