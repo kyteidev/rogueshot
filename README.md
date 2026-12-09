@@ -33,6 +33,17 @@ CONTROLS:
 - E: open inventory
   - R: rotate item (in inventory)
 
+HOW TO LOAD A WEAPON
+
+Drag compatible ammo to a magazine, and then drag the magazine to a compatible weapon.
+You can check compatibility by hovering over an item and looking at the tooltip.
+
+
+### TROUBLESHOOTING
+- If shooting is not working, check the following:
+	- Make sure that the left mouse button is bound correctly. You can check that in the controls menu of the options page. You can access it by going to main menu → options → controls.
+	- Make sure you have a magazine equipped in the active weapon with ammo loaded. There should be a small number in the top left corner of the item in the inventory showing the ammo count.
+
 
 ### SCREENSHOTS
 ![In game](./screenshots/1.png)
