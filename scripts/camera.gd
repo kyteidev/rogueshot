@@ -2,9 +2,14 @@ extends Camera2D
 
 const SMOOTHNESS = 3
 const SHAKE_FADE = 5.0
+const ZOOM_SPEED_WEIGHT = 3.0
 
 var shake_strength := 0.0
 
+var look_offset := Vector2.ZERO
+var look_target := Vector2.ZERO
+
+var sm := StateManager
 var om := OptionsManager
 var rng := Random.rng
 
@@ -14,9 +19,14 @@ var rng := Random.rng
 func _physics_process(delta: float) -> void:
 	position = position.lerp(player.global_position, delta * SMOOTHNESS)
 
+	look_offset = lerp(look_offset, look_target, 1.0 - exp(-ZOOM_SPEED_WEIGHT * delta))
+
+	var shake := Vector2.ZERO
 	if om.get_option("camera_shake") and shake_strength > 0:
 		shake_strength = lerp(shake_strength, 0.0, SHAKE_FADE * delta)
-		offset = _get_random_offset()
+		shake = _get_random_offset()
+
+	offset = shake + look_offset
 
 
 func _get_random_offset() -> Vector2:

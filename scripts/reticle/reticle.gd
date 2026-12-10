@@ -7,6 +7,9 @@ enum Style {
 	T_SHAPE,
 }
 
+const ZOOM_MARGIN = 20.0 # px from edge for zoom to activate
+const ZOOM_SPEED = 400.0
+
 const STEPS: int = 128
 const RECOIL_SPEED = 3.0
 const GAP_RECOVERY_SPEED = 10.0
@@ -19,11 +22,14 @@ const LINE_LENGTH = 5.0
 const LINE_THICKNESS = 1.5
 
 @export var player: CharacterBody2D
+@export var camera: Camera2D
 
 var sm := StateManager
 var im := ItemManager
 var rng := Random.rng
 var tween: Tween
+
+var look_target := Vector2.ZERO
 
 var style := Style.DEFAULT
 var reload_time := 0.0
@@ -54,6 +60,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if sm.is_input_locked():
 		visible = false
+		_reset_zoom()
 		return
 	visible = true
 
@@ -78,6 +85,8 @@ func _process(delta: float) -> void:
 	gap = lerp(gap, target_gap, 1.0 - exp(-GAP_RECOVERY_SPEED * delta))
 
 	queue_redraw()
+
+	_update_look_target(delta)
 
 
 func _draw() -> void:
@@ -140,6 +149,39 @@ func cancel_reload() -> void:
 		_finish_reload()
 
 
+func _update_look_target(delta: float) -> void:
+	# max magnification is 1.0 if optic doesnt have magnification
+	if not sm.ads or not sm.optic_attached or sm.max_magnification == 1.0:
+		_reset_zoom()
+		return
+
+	var viewport_size: Vector2 = get_viewport_rect().size
+	var mouse_pos: Vector2 = get_viewport().get_mouse_position()
+
+	# which edge side the reticle is on
+	var direction := Vector2.ZERO
+	if mouse_pos.x <= ZOOM_MARGIN:
+		direction.x = -1.0
+	elif mouse_pos.x >= viewport_size.x - ZOOM_MARGIN:
+		direction.x = 1.0
+	if mouse_pos.y <= ZOOM_MARGIN:
+		direction.y = -1.0
+	elif mouse_pos.y >= viewport_size.y - ZOOM_MARGIN:
+		direction.y = 1.0
+
+	if direction != Vector2.ZERO:
+		look_target += direction.normalized() * ZOOM_SPEED * delta
+
+	var max_offset: Vector2 = viewport_size / 2.0 / camera.zoom
+	look_target = look_target.clamp(-max_offset, max_offset)
+	camera.look_target = look_target
+
+
+func _strength_factor(value: float) -> float:
+	var x: float = clamp((abs(value) - ZOOM_MARGIN) / (1.0 - ZOOM_MARGIN), 0.0, 1.0)
+	return sign(value) * smoothstep(0.0, 1.0, x)
+
+
 func _set_ring(tick: float) -> void:
 	ring.value = tick * STEPS
 
@@ -147,6 +189,11 @@ func _set_ring(tick: float) -> void:
 func _finish_reload() -> void:
 	ring.visible = false
 	sm.reloading = false
+
+
+func _reset_zoom() -> void:
+	look_target = Vector2.ZERO
+	camera.look_target = Vector2.ZERO
 
 
 func _draw_center_dot(dot_color: Color) -> void:
