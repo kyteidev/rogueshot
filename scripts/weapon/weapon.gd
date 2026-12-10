@@ -164,8 +164,6 @@ var attachment_damage_multiplier := 1.0
 var attachment_range_multiplier := 1.0
 var attachment_spread_multiplier := 1.0
 
-var variable_zoom := false
-
 # format: weapon_name: { ammo, mags }
 var weapon_state: Dictionary = { }
 
@@ -802,7 +800,6 @@ func _set_attachment_stats() -> void:
 	attachment_range_multiplier = 1.0
 	attachment_spread_multiplier = 1.0
 
-	variable_zoom = false
 	sm.min_magnification = 1.0
 	sm.max_magnification = 1.0
 
@@ -815,14 +812,8 @@ func _set_attachment_stats() -> void:
 			match attachment_data.type:
 				type.OPTIC:
 					sm.optic_attached = true
-
-					variable_zoom = attachment_stats.variable_zoom
-					if variable_zoom:
-						sm.min_magnification = attachment_stats.min_magnification
-						sm.max_magnification = attachment_stats.max_magnification
-					else:
-						sm.min_magnification = attachment_stats.magnification
-						sm.max_magnification = attachment_stats.magnification
+					sm.min_magnification = attachment_stats.min_magnification
+					sm.max_magnification = attachment_stats.max_magnification
 
 				type.MUZZLE:
 					# states
