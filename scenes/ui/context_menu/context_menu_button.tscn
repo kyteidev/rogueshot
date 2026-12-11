@@ -27,4 +27,3 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_k3mor")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_e8gd3")
 text = "Text"
 script = ExtResource("2_xnec4")
-id = null
