@@ -8,7 +8,7 @@ enum Style {
 }
 
 const ZOOM_MARGIN = 20.0 # px from edge for zoom to activate
-const ZOOM_SPEED = 400.0
+const ZOOM_SPEED = 300.0
 
 const STEPS: int = 128
 const RECOIL_SPEED = 3.0
