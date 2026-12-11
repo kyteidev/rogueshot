@@ -38,6 +38,8 @@ var inventory_open := false
 var weapon_info_shown := false
 var ads := false
 
+var settings_applied := true
+
 # attachment stats
 var optic_attached := false
 var min_magnification := 1.0

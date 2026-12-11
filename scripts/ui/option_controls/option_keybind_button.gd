@@ -10,6 +10,11 @@ var listening := false
 
 func _ready() -> void:
 	pressed.connect(_start_listening)
+	om.options_applied.connect(
+		func() -> void:
+			# sync options with options manager
+			om.set_option(action_name, text),
+	)
 
 	_refresh_text()
 
@@ -70,5 +75,4 @@ func _refresh_text() -> void:
 		# only need the name itself
 		text = key.as_text_physical_keycode()
 
-	# sync options with options manager
-	om.set_option(action_name, text)
+	StateManager.settings_applied = false

@@ -32,3 +32,4 @@ func save_settings() -> void:
 			config.set_value(category, option, option_category[option])
 		index += 1
 	config.save(SETTINGS_SAVE_FILE)
+	OptionsManager.options_applied.emit()

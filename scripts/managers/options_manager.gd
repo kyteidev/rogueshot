@@ -1,6 +1,8 @@
 extends Node
 
 signal option_changed
+@warning_ignore("unused_signal")
+signal options_applied
 
 enum Category {
 	GAMEPLAY,

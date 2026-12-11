@@ -3,11 +3,14 @@ extends Control
 var current_tab_index: int = 0
 
 var om := OptionsManager
+var sm := StateManager
 
 @onready var tab_buttons_container: VBoxContainer = $TabButtonsContainer
 @onready var tabs_container: MarginContainer = $TabsContainer
 @onready var tab_buttons: Array[Node] = tab_buttons_container.get_children()
 @onready var tabs: Array[Node] = tabs_container.get_children()
+
+@onready var modal: Modal = %Modal
 
 
 func _ready() -> void:
@@ -30,6 +33,9 @@ func _ready() -> void:
 				TYPE_FLOAT:
 					control.value = value
 
+	# apply this after setting default values because setting default value also sets settings_applied
+	sm.settings_applied = true
+
 
 func _on_tab_pressed() -> void:
 	# get current tab index
@@ -42,10 +48,26 @@ func _on_tab_pressed() -> void:
 		tabs[index].visible = current_tab_index == index
 
 
-func _on_back_button_pressed() -> void:
-	SaveManager.save_settings()
+func _switch_to_main_scene() -> void:
+	sm.settings_applied = true
 	get_tree().change_scene_to_file("res://scenes/menus/main_menu.tscn")
+
+
+func _on_back_button_pressed() -> void:
+	if sm.settings_applied:
+		_switch_to_main_scene()
+	else:
+		modal.show_modal(
+			"Apply settings?",
+			func() -> void:
+				SaveManager.save_settings()
+				_switch_to_main_scene(),
+			_switch_to_main_scene,
+			"Apply",
+			"No",
+		)
 
 
 func _on_apply_button_pressed() -> void:
 	SaveManager.save_settings()
+	sm.settings_applied = true

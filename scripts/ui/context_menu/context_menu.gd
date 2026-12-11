@@ -4,7 +4,7 @@ var im := ItemManager
 var sm := StateManager
 
 @onready var button_scene: PackedScene = preload(
-	"res://scenes/context_menu/context_menu_button.tscn"
+	"res://scenes/ui/context_menu/context_menu_button.tscn"
 )
 
 @onready var tooltip: PanelContainer = get_node("../Tooltip")
