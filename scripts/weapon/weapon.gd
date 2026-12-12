@@ -550,6 +550,7 @@ func _fire_weapon() -> void:
 		if weapon_data.type_data.jammed:
 			status_label.show_status_label("JAMMED")
 			hud.update_hint_label(true, "weapon_reload", "unjam weapon")
+			AudioManager.play("weapon_jammed", current_weapon.global_position, -3.0)
 			return
 
 		# spawn bullet
