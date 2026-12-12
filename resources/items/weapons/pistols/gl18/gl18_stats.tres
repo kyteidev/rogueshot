@@ -4,12 +4,12 @@
 
 [resource]
 script = ExtResource("1_fnqhm")
-damage = 25.0
+damage = 20.0
 mag_size = 13
 reload_time = 0.9
 ads_time = 0.11
-effective_range = 200.0
-max_range = 280.0
+effective_range = 140.0
+max_range = 200.0
 kick = 5.0
 kick_recovery = 60.0
 horizontal_recoil = 80.0
@@ -24,10 +24,10 @@ spread_recovery = 6.0
 first_shot_spread_mult = 0.25
 camera_shake = 1.0
 heat = 0.16
-cooling_rate = 1.04
+cooling_rate = 0.86
 speed_multiplier = 1.0
 ads_speed_multiplier = 0.85
-jam_chance = 0.005
+jam_chance = 0.002
 jam_weight = 4.0
 unjam_time = 0.6
 compatible_attachments = Array[int]([0, 1, 3])
