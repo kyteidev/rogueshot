@@ -496,6 +496,7 @@ func _item_pickup() -> void:
 			closest_item = null
 
 			im.item_picked_up.emit()
+			AudioManager.play("item_pickup", global_position, 4.0)
 
 
 # YAY THIS WORKS NOW :D
