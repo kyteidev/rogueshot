@@ -111,10 +111,8 @@ func _draw() -> void:
 				_draw_cross(line_color)
 			Style.CROSS:
 				_draw_cross(line_color)
-				_draw_center_dot(Color.RED)
 			Style.T_SHAPE:
 				_draw_t_shape(line_color)
-				_draw_center_dot(Color.RED)
 			Style.RED_DOT:
 				_draw_dot_brackets(line_color)
 				_draw_center_dot(Color.RED)
