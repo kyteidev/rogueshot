@@ -5,6 +5,7 @@ enum Style {
 	DEFAULT,
 	CROSS,
 	T_SHAPE,
+	RED_DOT,
 }
 
 const ZOOM_MARGIN = 20.0 # px from edge for zoom to activate
@@ -18,8 +19,10 @@ const BASE_COLOR = Color("ffffff")
 const INEFFECTIVE_COLOR = Color("#ffb49e")
 const USELESS_COLOR = Color("#ff2e8a")
 
-const LINE_LENGTH = 5.0
 const LINE_THICKNESS = 1.5
+
+const LINE_LENGTH = 5.0
+const DOT_LINE_GAP = 2.0
 
 @export var player: CharacterBody2D
 @export var camera: Camera2D
@@ -111,6 +114,9 @@ func _draw() -> void:
 				_draw_center_dot(Color.RED)
 			Style.T_SHAPE:
 				_draw_t_shape(line_color)
+				_draw_center_dot(Color.RED)
+			Style.RED_DOT:
+				_draw_dot_brackets(line_color)
 				_draw_center_dot(Color.RED)
 
 
@@ -214,3 +220,41 @@ func _draw_t_shape(line_color: Color) -> void:
 	draw_line(Vector2(0.0, gap), Vector2(0.0, gap + LINE_LENGTH), line_color, LINE_THICKNESS)
 	draw_line(Vector2(-gap, 0.0), Vector2(-gap - LINE_LENGTH, 0.0), line_color, LINE_THICKNESS)
 	draw_line(Vector2(gap, 0.0), Vector2(gap + LINE_LENGTH, 0.0), line_color, LINE_THICKNESS)
+
+
+func _draw_dot_brackets(line_color: Color) -> void:
+	var origin: float = DOT_LINE_GAP + gap
+	var dest: float = max(LINE_LENGTH / 2.0, origin)
+	var tick_length := 2.0
+
+	# left bracket
+	draw_line(Vector2(-origin, -dest), Vector2(-origin, dest), line_color, LINE_THICKNESS)
+
+	draw_line(
+		Vector2(-origin, -dest),
+		Vector2(-origin + tick_length, -dest),
+		line_color,
+		LINE_THICKNESS,
+	)
+	draw_line(
+		Vector2(-origin, dest),
+		Vector2(-origin + tick_length, dest),
+		line_color,
+		LINE_THICKNESS,
+	)
+
+	# right bracket
+	draw_line(Vector2(origin, -dest), Vector2(origin, dest), line_color, LINE_THICKNESS)
+
+	draw_line(
+		Vector2(origin, -dest),
+		Vector2(origin - tick_length, -dest),
+		line_color,
+		LINE_THICKNESS,
+	)
+	draw_line(
+		Vector2(origin, dest),
+		Vector2(origin - tick_length, dest),
+		line_color,
+		LINE_THICKNESS,
+	)

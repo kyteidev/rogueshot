@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://b4vwhj6jlirvt"]
+
+[ext_resource type="Script" uid="uid://coqypqa0006b" path="res://scripts/items/item_data.gd" id="1_y4rk1"]
+[ext_resource type="Texture2D" uid="uid://cs2hkmbdhrneq" path="res://assets/sprites/weapons/attachments/optics/mrs3b.png" id="2_7vgyh"]
+[ext_resource type="Script" uid="uid://crndixljqmk8n" path="res://scripts/items/type_data/attachment_data.gd" id="2_evi02"]
+[ext_resource type="Script" uid="uid://d3m38mtmgxiiw" path="res://scripts/items/type_data/attachment_type_data/optic_data.gd" id="3_7vgyh"]
+[ext_resource type="Texture2D" uid="uid://exb2d72m4va0" path="res://assets/sprites/weapons/attachments/optics/mrs3b_overlay.png" id="3_nsnnt"]
+[ext_resource type="Script" uid="uid://wfk5qcrytsr0" path="res://scripts/reticle/reticle_style.gd" id="5_nsnnt"]
+
+[sub_resource type="Resource" id="Resource_tab0p"]
+script = ExtResource("5_nsnnt")
+style = 3
+metadata/_custom_type_script = "uid://wfk5qcrytsr0"
+
+[sub_resource type="Resource" id="Resource_kmw3g"]
+script = ExtResource("3_7vgyh")
+min_magnification = 1.0
+max_magnification = 1.0
+spread_multiplier = 0.93
+reticle_style = SubResource("Resource_tab0p")
+metadata/_custom_type_script = "uid://d3m38mtmgxiiw"
+
+[sub_resource type="Resource" id="Resource_oq0bc"]
+script = ExtResource("2_evi02")
+overlay_texture = ExtResource("3_nsnnt")
+type_data = SubResource("Resource_kmw3g")
+compatible = Array[int]([1])
+attach_point = Dictionary[int, Vector2i]({
+1: Vector2i(-2, -5)
+})
+metadata/_custom_type_script = "uid://crndixljqmk8n"
+
+[resource]
+script = ExtResource("1_y4rk1")
+id = &"mrs3b"
+name = "MRS-3B"
+tooltip_name = "MRS-3B Red Dot"
+description = "Designed and manufactured by Kestrel Optical, the MRS-3B is the go-to sight for the special forces. Maybe this one won't die mid-breach..."
+type = 11
+type_data = SubResource("Resource_oq0bc")
+icon = ExtResource("2_7vgyh")
+weight = 0.12
+size = Vector2i(2, 1)
+metadata/_custom_type_script = "uid://coqypqa0006b"
