@@ -815,6 +815,12 @@ func _set_attachment_stats() -> void:
 					sm.min_magnification = attachment_stats.min_magnification
 					sm.max_magnification = attachment_stats.max_magnification
 
+					attachment_spread_multiplier = _set_attachment_stat_with_mult(
+						attachment,
+						attachment_stats.spread_multiplier,
+						attachment_spread_multiplier,
+					)
+
 				type.MUZZLE:
 					# states
 					if attachment_stats is SuppressorData:
@@ -823,26 +829,32 @@ func _set_attachment_stats() -> void:
 					sound_multiplier = _set_attachment_stat_with_mult(
 						attachment,
 						attachment_stats.sound_multiplier,
+						sound_multiplier,
 					)
 					muzzle_flash_multiplier = _set_attachment_stat_with_mult(
 						attachment,
 						attachment_stats.muzzle_flash_multiplier,
+						muzzle_flash_multiplier,
 					)
 					smoke_multiplier = _set_attachment_stat_with_mult(
 						attachment,
 						attachment_stats.smoke_multiplier,
+						smoke_multiplier,
 					)
 					attachment_damage_multiplier = _set_attachment_stat_with_mult(
 						attachment,
 						attachment_stats.damage_multiplier,
+						attachment_damage_multiplier,
 					)
 					attachment_range_multiplier = _set_attachment_stat_with_mult(
 						attachment,
 						attachment_stats.range_multiplier,
+						attachment_range_multiplier,
 					)
 					attachment_spread_multiplier = _set_attachment_stat_with_mult(
 						attachment,
 						attachment_stats.spread_multiplier,
+						attachment_spread_multiplier,
 					)
 				type.GRIP:
 					pass
@@ -995,6 +1007,10 @@ func _start_unjam(weapon: ItemData) -> void:
 	)
 
 
-func _set_attachment_stat_with_mult(attachment: ItemData, base_mult: float) -> float:
+func _set_attachment_stat_with_mult(
+	attachment: ItemData,
+	base_mult: float,
+	orig_mult: float,
+) -> float:
 	var weight: float = clamp(attachment.durability / ATTACHMENT_DURA_THRESHOLD, 0.0, 1.0) ** 3.0
-	return lerp(1.0, base_mult, weight)
+	return lerp(1.0, base_mult, weight) * orig_mult
