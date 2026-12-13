@@ -249,8 +249,8 @@ func setup(item_data: ItemData) -> void:
 
 	# for refreshing icon when equipping attachments
 	if data.type_data is WeaponData:
-		im.attachment_loaded.connect(_refresh_icon)
-		im.attachment_unloaded.connect(_refresh_icon)
+		im.attachment_loaded.connect(_refresh_icon.unbind(1))
+		im.attachment_unloaded.connect(_refresh_icon.unbind(1))
 		_refresh_icon()
 
 

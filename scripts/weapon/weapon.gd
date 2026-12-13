@@ -211,14 +211,14 @@ func _ready() -> void:
 	# attachment loading and unloading
 	# defer _update_weapon_offset calls to wait for textures to update properly
 	im.attachment_loaded.connect(
-		func(weapon: WeaponData) -> void:
+		func(weapon: ItemData) -> void:
 			if weapon == im.equipped_weapons[im.weapon_index]:
 				_set_attachment_stats()
 				_update_reticle_style()
 				_update_weapon_offset.call_deferred(),
 	)
 	im.attachment_unloaded.connect(
-		func(weapon: WeaponData) -> void:
+		func(weapon: ItemData) -> void:
 			if weapon == im.equipped_weapons[im.weapon_index]:
 				_set_attachment_stats()
 				_update_reticle_style()

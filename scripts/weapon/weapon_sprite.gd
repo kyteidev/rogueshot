@@ -18,8 +18,8 @@ func _ready() -> void:
 	muzzle_orig_pos = muzzle.position
 
 	if player_weapon:
-		im.attachment_loaded.connect(_refresh_texture)
-		im.attachment_unloaded.connect(_refresh_texture)
+		im.attachment_loaded.connect(_refresh_texture.unbind(1))
+		im.attachment_unloaded.connect(_refresh_texture.unbind(1))
 
 
 func set_loaded(loaded: bool) -> void:
