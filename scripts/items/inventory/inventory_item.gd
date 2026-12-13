@@ -324,7 +324,7 @@ func equip_attachment(to_weapon: ItemData = null) -> void:
 	weapon.container_weight += data.weight
 	sm.update_inventory_weight()
 
-	im.attachment_loaded.emit()
+	im.attachment_loaded.emit(weapon)
 	AudioManager.play("weapon_attachment_equip", null, -8.0)
 
 

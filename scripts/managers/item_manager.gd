@@ -13,9 +13,9 @@ signal item_dropped
 @warning_ignore("unused_signal")
 signal mag_loaded # only used when dragging mag to weapon in inventory
 @warning_ignore("unused_signal")
-signal attachment_loaded
+signal attachment_loaded(weapon: WeaponData)
 @warning_ignore("unused_signal")
-signal attachment_unloaded
+signal attachment_unloaded(weapon: WeaponData)
 
 const SLOT_SIZE = 24
 const TOTAL_SLOTS = 44
