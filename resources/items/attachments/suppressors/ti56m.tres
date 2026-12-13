@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://crndixljqmk8n" path="res://scripts/items/type_data/attachment_data.gd" id="2_kxvhs"]
 [ext_resource type="Texture2D" uid="uid://cgb1okd536akm" path="res://assets/sprites/weapons/attachments/suppressors/ti56m.png" id="2_owk0m"]
 [ext_resource type="Texture2D" uid="uid://dfc01w6thuw1k" path="res://assets/sprites/weapons/attachments/suppressors/ti56m_overlay.png" id="3_dgevh"]
-[ext_resource type="Script" uid="uid://dlsl5uwhv3wjo" path="res://scripts/items/type_data/attachment_type_data/suppressor.gd" id="3_kxvhs"]
+[ext_resource type="Script" uid="uid://dlsl5uwhv3wjo" path="res://scripts/items/type_data/attachment_type_data/suppressor_data.gd" id="3_kxvhs"]
 
 [sub_resource type="Resource" id="Resource_31g8f"]
 script = ExtResource("3_kxvhs")
