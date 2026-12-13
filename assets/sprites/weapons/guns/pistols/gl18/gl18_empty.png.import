@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d0ibfba4ttyrc"
-path="res://.godot/imported/pistol-base.png-4a7a40edac05c4fbe562cb6f1fad624e.ctex"
+uid="uid://7oku3sbs81nx"
+path="res://.godot/imported/gl18_empty.png-611bb90a13a2e2ff6cf280246f420b0b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/weapons/base/pistol-base.png"
-dest_files=["res://.godot/imported/pistol-base.png-4a7a40edac05c4fbe562cb6f1fad624e.ctex"]
+source_file="res://assets/sprites/weapons/guns/pistols/gl18/gl18_empty.png"
+dest_files=["res://.godot/imported/gl18_empty.png-611bb90a13a2e2ff6cf280246f420b0b.ctex"]
 
 [params]
 
