@@ -19,7 +19,6 @@ func load_settings() -> bool:
 	for category: String in config.get_sections():
 		for option: String in config.get_section_keys(category):
 			OptionsManager.set_option(option, config.get_value(category, option))
-			print("option: ", option, " value: ", config.get_value(category, option))
 
 	return true
 
