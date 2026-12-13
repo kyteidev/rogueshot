@@ -627,7 +627,8 @@ func _shoot() -> void:
 
 		# smoke
 		heat = min(heat + weapon_heat_per_shot, MAX_HEAT)
-		smoke.global_position = weapon_muzzle.global_position
+		if om.get_option("particles"):
+			smoke.global_position = weapon_muzzle.global_position
 
 		# muzzle flash
 		muzzle_flash.fire(weapon_muzzle.global_position, weapon.global_rotation)
