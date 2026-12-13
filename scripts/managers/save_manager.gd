@@ -19,11 +19,14 @@ func load_settings() -> bool:
 	for category: String in config.get_sections():
 		for option: String in config.get_section_keys(category):
 			OptionsManager.set_option(option, config.get_value(category, option))
+			print("option: ", option, " value: ", config.get_value(category, option))
 
 	return true
 
 
 func save_settings() -> void:
+	OptionsManager.options_applied.emit()
+
 	var config := ConfigFile.new()
 	var index: int = 0
 	for option_category: Dictionary in OptionsManager.options:
@@ -32,4 +35,3 @@ func save_settings() -> void:
 			config.set_value(category, option, option_category[option])
 		index += 1
 	config.save(SETTINGS_SAVE_FILE)
-	OptionsManager.options_applied.emit()
