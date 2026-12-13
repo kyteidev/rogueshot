@@ -1,0 +1,97 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cma38c88twvu3"]
+
+[ext_resource type="Script" uid="uid://coqypqa0006b" path="res://scripts/items/item_data.gd" id="1_u3y74"]
+[ext_resource type="Script" uid="uid://fn8hix2hcrvm" path="res://scripts/items/type_data/weapon_data.gd" id="2_i773g"]
+[ext_resource type="Texture2D" uid="uid://75vdf6y17ogf" path="res://assets/sprites/weapons/guns/rifles/oz2/oz2_empty.png" id="3_xm8av"]
+[ext_resource type="Script" uid="uid://d0pixi7go812d" path="res://scripts/weapon/weapon_sprite.gd" id="4_jo0um"]
+[ext_resource type="Texture2D" uid="uid://bbd4x01xt8777" path="res://assets/sprites/weapons/guns/rifles/oz2/oz2_loaded.png" id="5_wwvok"]
+[ext_resource type="Texture2D" uid="uid://dry375adwg3wr" path="res://assets/sprites/weapons/guns/rifles/oz2/oz2_mag.png" id="6_fblgp"]
+[ext_resource type="Texture2D" uid="uid://ddjxicwud1t2c" path="res://assets/sprites/weapons/guns/rifles/oz2/oz2_barrel.png" id="7_d57h2"]
+[ext_resource type="Script" uid="uid://1wh2npoujpnn" path="res://scripts/weapon/weapon_stats.gd" id="8_jamcv"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_uo75y"]
+load_path = "res://.godot/imported/oz2_empty.png-a5eb1dbedc2831790db7a4943ae73f4a.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_wg82w"]
+load_path = "res://.godot/imported/oz2_loaded.png-26a1ad604ae99783cce161e75ffee8e0.ctex"
+
+[sub_resource type="PackedScene" id="PackedScene_ndblw"]
+_bundled = {
+"conn_count": 0,
+"conns": PackedInt32Array(),
+"editable_instances": [],
+"id_paths": [],
+"names": PackedStringArray("OZ-2", "scale", "texture", "offset", "script", "base_texture", "loaded_texture", "Sprite2D", "Muzzle", "position", "Marker2D", "Ejection", "Magazine", "visible", "BarrelHeatLight", "color", "energy", "PointLight2D"),
+"node_count": 5,
+"node_ids": PackedInt32Array(78556742, 1898682715, 746312298, 321364989, 654047028),
+"node_paths": [],
+"nodes": PackedInt32Array(-1, -1, 7, 0, -1, 6, 1, 0, 2, 1, 3, 2, 4, 3, 5, 1, 6, 4, 0, 0, 0, 10, 8, -1, 1, 9, 5, 0, 0, 0, 10, 11, -1, 1, 9, 6, 0, 0, 0, 7, 12, -1, 3, 13, 7, 9, 8, 2, 9, 0, 0, 0, 17, 14, -1, 4, 9, 10, 15, 11, 16, 12, 2, 13, 0),
+"variants": [Vector2(0.6, 0.6), ExtResource("3_xm8av"), Vector2(5, 0), ExtResource("4_jo0um"), ExtResource("5_wwvok"), Vector2(19, -1.5), Vector2(1, -1.5), false, Vector2(6.5, 3), ExtResource("6_fblgp"), Vector2(15, -2), Color(0.9999744, 0.30407184, 0.0055377316, 1), 0.0, ExtResource("7_d57h2")],
+"version": 3
+}
+
+[sub_resource type="Resource" id="Resource_avcwb"]
+script = ExtResource("8_jamcv")
+damage = 30.0
+fire_rate = 0.085
+mag_size = 25
+reload_time = 2.2
+ads_time = 0.24
+effective_range = 280.0
+max_range = 390.0
+kick = 3.0
+kick_recovery = 40.0
+horizontal_recoil = 85.0
+vertical_recoil = 155.0
+recoil_stiffness = 105.0
+recoil_damping = 10.0
+hipfire_spread = 1.6
+ads_spread = 0.9
+max_hipfire_spread = 5.5
+max_ads_spread = 3.5
+spread_recovery = 4.0
+first_shot_spread_mult = 0.5
+camera_shake = 0.5
+heat = 0.12
+cooling_rate = 0.7
+speed_multiplier = 0.9
+ads_speed_multiplier = 0.65
+jam_chance = 0.002
+jam_weight = 2.5
+unjam_time = 1.7
+compatible_attachments = Array[int]([0, 1, 3])
+metadata/_custom_type_script = "uid://1wh2npoujpnn"
+
+[sub_resource type="Resource" id="Resource_1412q"]
+script = ExtResource("2_i773g")
+weapon = 2
+caliber = 2
+weapon_stats = SubResource("Resource_avcwb")
+weapon_scene = SubResource("PackedScene_ndblw")
+loaded_icon = SubResource("CompressedTexture2D_wg82w")
+attachment_anchors = Dictionary[int, Vector2]({
+0: Vector2(72, 56),
+1: Vector2(142, 82),
+2: Vector2(3, 86),
+3: Vector2(95, 111)
+})
+metadata/_custom_type_script = "uid://fn8hix2hcrvm"
+
+[resource]
+script = ExtResource("1_u3y74")
+id = &"oz1"
+name = "OZ-1"
+description = "Specifically designed for special forces, this assault rifle is low-profile, light, and has a great fire rate. "
+type = 1
+type_data = SubResource("Resource_1412q")
+icon = SubResource("CompressedTexture2D_uo75y")
+weight = 2.9
+has_durability = true
+durability_rate = 0.07
+scale = 0.55
+size = Vector2i(5, 2)
+container = true
+container_load_time = 1.3
+container_item_type = 9
+container_max_size = 1
+metadata/_custom_type_script = "uid://coqypqa0006b"

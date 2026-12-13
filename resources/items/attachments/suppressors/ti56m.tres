@@ -22,7 +22,7 @@ type = 1
 type_data = SubResource("Resource_31g8f")
 compatible = Array[int]([2])
 attach_point = Dictionary[int, Vector2i]({
-2: Vector2i(27, 0)
+2: Vector2i(28, -1)
 })
 metadata/_custom_type_script = "uid://crndixljqmk8n"
 
