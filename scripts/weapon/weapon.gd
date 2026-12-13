@@ -157,6 +157,7 @@ var unjamming := false
 var suppressor_attached := false
 
 # some attachment stats stuff
+var ads_time_multiplier := 1.0
 var sound_multiplier := 1.0
 var muzzle_flash_multiplier := 1.0
 var smoke_multiplier := 1.0
@@ -268,7 +269,11 @@ func _physics_process(delta: float) -> void:
 
 	# recoil and kick recovery and apply kick
 	var target_ads_progress := 1.0 if ads else 0.0
-	ads_progress = move_toward(ads_progress, target_ads_progress, delta / ads_time)
+	ads_progress = move_toward(
+		ads_progress,
+		target_ads_progress,
+		delta / (ads_time * ads_time_multiplier),
+	)
 
 	var spread_per_shot: float = lerp(hipfire_spread, ads_spread, ads_progress)
 	current_spread = move_toward(
@@ -796,6 +801,7 @@ func _set_attachment_stats() -> void:
 	sm.optic_attached = false
 
 	# reset weapon stats stuff
+	ads_time_multiplier = 1.0
 	sound_multiplier = 1.0
 	muzzle_flash_multiplier = 1.0
 	smoke_multiplier = 1.0
@@ -859,11 +865,20 @@ func _set_attachment_stats() -> void:
 						attachment_stats.spread_multiplier,
 						attachment_spread_multiplier,
 					)
-				type.GRIP:
-					pass
-				type.STOCK:
-					pass
+
 				type.TACTICAL:
+					if attachment_stats is GripData:
+						attachment_spread_multiplier = _set_attachment_stat_with_mult(
+							attachment,
+							attachment_stats.spread_multiplier,
+							attachment_spread_multiplier,
+						)
+						ads_time_multiplier = _set_attachment_stat_with_mult(
+							attachment,
+							attachment_stats.ads_time_multiplier,
+							ads_time_multiplier,
+						)
+				type.STOCK:
 					pass
 
 
