@@ -11,7 +11,6 @@ var shown_weapon: ItemData:
 		im.info_panel_shown_weapon = value
 
 @onready var weapon_texture: TextureRect = %WeaponTexture
-@onready var weapon_shadow: TextureRect = %WeaponShadow
 @onready var weapon_name_label: Label = %WeaponNameLabel
 
 @onready var equipment_layout: TextureRect = %EquipmentLayout
@@ -57,7 +56,6 @@ func show_weapon_info(weapon: ItemData) -> void:
 	equipment_container.visible = false
 
 	weapon_texture.texture = weapon.icon
-	weapon_shadow.texture = weapon.icon
 	weapon_name_label.text = weapon.name
 
 	shown_weapon = weapon

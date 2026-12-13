@@ -14,6 +14,8 @@
 - 2D outline shader by Julian-Vos - https://godotengine.org/asset-library/asset/2829 - MIT license found in shaders/outline.gdshader
 - Color vignette by randomDam - https://godotshaders.com/shader/color-vignetting/ - has been modified
 - Simple Shadow Shader for 2D Sprites by Moai - https://godotshaders.com/shader/simple-shadow-shader-for-2d-sprites/ - MIT license found in shaders/shadow.gdshader
+- Outline and Shade With Alpha Threshold by JayMikeMill - https://godotshaders.com/shader/outline-and-shade-with-alpha-threshold/ - has been modified
+
 
 ## SFX
 - Weapon SFX collection (multiple authors) - https://hamsunqiu.itch.io/modern-military-weapons-sound-pack-38-wav-cc0

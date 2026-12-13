@@ -3,13 +3,16 @@
 [ext_resource type="Script" uid="uid://fxjfilyyl0ov" path="res://scripts/items/inventory/weapon_info.gd" id="1_mjd5f"]
 [ext_resource type="Texture2D" uid="uid://75vdf6y17ogf" path="res://assets/sprites/weapons/guns/rifles/oz2/oz2_empty.png" id="2_4v3wk"]
 [ext_resource type="FontFile" uid="uid://4jxi61jcsc2c" path="res://assets/fonts/groundhog.ttf" id="2_7i3xs"]
-[ext_resource type="Shader" uid="uid://b3uccs4m7akvv" path="res://shaders/shadow.gdshader" id="3_j121o"]
+[ext_resource type="Shader" uid="uid://bxjog4jufrep7" path="res://shaders/outline_2.gdshader" id="2_j121o"]
 [ext_resource type="PackedScene" uid="uid://khqu8jrywhxq" path="res://scenes/inventory/attachment_slot.tscn" id="4_j121o"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_4v3wk"]
-shader = ExtResource("3_j121o")
-shader_parameter/shadow_offset = Vector2(-0.2, 0.2)
-shader_parameter/shadow_color = Color(0, 0, 0, 0.3)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_558d4"]
+shader = ExtResource("2_j121o")
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/outline_size = 0.10000000149012
+shader_parameter/alpha_threshold = 0.0
+shader_parameter/outline_samples = 4
+shader_parameter/shade_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_44hqg"]
 font = ExtResource("2_7i3xs")
@@ -30,30 +33,9 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.3372549, 0.28627452, 0.43137255, 1)
 
-[node name="WeaponShadow" type="TextureRect" parent="." unique_id=467640248]
-unique_name_in_owner = true
-material = SubResource("ShaderMaterial_4v3wk")
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -16.0
-offset_top = -8.0
-offset_right = 16.0
-offset_bottom = 8.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(3, 3)
-pivot_offset_ratio = Vector2(0.5, 0.5)
-size_flags_horizontal = 4
-size_flags_vertical = 4
-texture = ExtResource("2_4v3wk")
-stretch_mode = 3
-
 [node name="WeaponTexture" type="TextureRect" parent="." unique_id=40233208]
 unique_name_in_owner = true
+material = SubResource("ShaderMaterial_558d4")
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5

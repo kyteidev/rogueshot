@@ -10,8 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://cw7lkbujj1r54" path="res://assets/sprites/icons/heart.png" id="6_mphia"]
 [ext_resource type="Texture2D" uid="uid://d0ibfba4ttyrc" path="res://assets/sprites/weapons/guns/pistols/gl18/gl18_base.png" id="7_hd3ao"]
 [ext_resource type="Texture2D" uid="uid://c7tan25e3y804" path="res://assets/sprites/weapons/guns/rifles/oz2/oz2_base.png" id="9_4m1a1"]
-[ext_resource type="Texture2D" uid="uid://ef44o8ucqyw" path="res://assets/sprites/weapons/guns/rifles/oz2/oz2_outline.png" id="11_iioc1"]
-[ext_resource type="Texture2D" uid="uid://7mo7g8smj1w" path="res://assets/sprites/weapons/guns/pistols/gl18/gl18-outline.png" id="12_5n1hp"]
+[ext_resource type="Shader" uid="uid://bxjog4jufrep7" path="res://shaders/outline_2.gdshader" id="9_iioc1"]
 [ext_resource type="Script" uid="uid://02t7r3actsg2" path="res://scripts/hud/status_container.gd" id="13_558d4"]
 [ext_resource type="Shader" uid="uid://d0bli36dj4n3o" path="res://shaders/vignette.gdshader" id="14_4m1a1"]
 
@@ -29,12 +28,28 @@ font_color = Color(0.99215686, 0.94509804, 1, 1)
 outline_size = 8
 outline_color = Color(0.08235294, 0.039215688, 0.20392157, 1)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jjjd2"]
+shader = ExtResource("9_iioc1")
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/outline_size = 0.30000000447036
+shader_parameter/alpha_threshold = 0.0
+shader_parameter/outline_samples = 4
+shader_parameter/shade_color = Color(1, 1, 1, 0.5)
+
 [sub_resource type="LabelSettings" id="LabelSettings_5n1hp"]
 font = ExtResource("5_047uy")
 font_size = 4
 font_color = Color(0.99215686, 0.94509804, 1, 1)
 outline_size = 2
 outline_color = Color(0.08235294, 0.039215688, 0.20392157, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8vblv"]
+shader = ExtResource("9_iioc1")
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/outline_size = 0.30000000447036
+shader_parameter/alpha_threshold = 0.0
+shader_parameter/outline_samples = 4
+shader_parameter/shade_color = Color(1, 1, 1, 0.5)
 
 [sub_resource type="LabelSettings" id="LabelSettings_eld54"]
 font = ExtResource("5_047uy")
@@ -210,6 +225,7 @@ layout_mode = 2
 alignment = 2
 
 [node name="Primary" type="TextureRect" parent="EquippedWeaponsContainer/EquippedContainer" unique_id=696587501]
+material = SubResource("ShaderMaterial_jjjd2")
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 4
@@ -233,6 +249,7 @@ horizontal_alignment = 2
 vertical_alignment = 2
 
 [node name="Secondary" type="TextureRect" parent="EquippedWeaponsContainer/EquippedContainer" unique_id=1388876543]
+material = SubResource("ShaderMaterial_8vblv")
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 4
@@ -254,22 +271,6 @@ text = "2"
 label_settings = SubResource("LabelSettings_5n1hp")
 horizontal_alignment = 2
 vertical_alignment = 2
-
-[node name="EquippedOutlineContainer" type="VBoxContainer" parent="EquippedWeaponsContainer" unique_id=734681775]
-layout_mode = 2
-alignment = 2
-
-[node name="Primary" type="TextureRect" parent="EquippedWeaponsContainer/EquippedOutlineContainer" unique_id=1786874490]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 4
-texture = ExtResource("11_iioc1")
-
-[node name="Secondary" type="TextureRect" parent="EquippedWeaponsContainer/EquippedOutlineContainer" unique_id=1452943397]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 4
-texture = ExtResource("12_5n1hp")
 
 [node name="ActionHint" type="Label" parent="." unique_id=1328463525]
 anchors_preset = 7
