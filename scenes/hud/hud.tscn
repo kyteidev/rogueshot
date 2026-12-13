@@ -8,7 +8,7 @@
 [ext_resource type="FontFile" uid="uid://4jxi61jcsc2c" path="res://assets/fonts/groundhog.ttf" id="5_047uy"]
 [ext_resource type="Texture2D" uid="uid://wyplv53mg8ky" path="res://assets/sprites/bar/bar-progress.png" id="5_uo2fv"]
 [ext_resource type="Texture2D" uid="uid://cw7lkbujj1r54" path="res://assets/sprites/icons/heart.png" id="6_mphia"]
-[ext_resource type="Texture2D" uid="uid://d0ibfba4ttyrc" path="res://assets/sprites/weapons/base/pistol-base.png" id="7_hd3ao"]
+[ext_resource type="Texture2D" uid="uid://d0ibfba4ttyrc" path="res://assets/sprites/weapons/guns/pistols/gl18/gl18_base.png" id="7_hd3ao"]
 [ext_resource type="Texture2D" uid="uid://c7tan25e3y804" path="res://assets/sprites/weapons/guns/rifles/oz2/oz2_base.png" id="9_4m1a1"]
 [ext_resource type="Texture2D" uid="uid://ef44o8ucqyw" path="res://assets/sprites/weapons/guns/rifles/oz2/oz2_outline.png" id="11_iioc1"]
 [ext_resource type="Texture2D" uid="uid://7mo7g8smj1w" path="res://assets/sprites/weapons/guns/pistols/gl18/gl18-outline.png" id="12_5n1hp"]

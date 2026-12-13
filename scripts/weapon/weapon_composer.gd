@@ -27,8 +27,9 @@ static func get_texture(weapon: ItemData, mag_attached: bool) -> Texture2D:
 	for slot in weapon_data.attachments:
 		var attachment_data: AttachmentData = weapon_data.attachments[slot].type_data
 		var attachment_image: Image = attachment_data.overlay_texture.get_image()
-		var attach_pos: Vector2i = attachment_data.attach_point[weapon_data.weapon]
 		var visible_rect: Rect2i = attachment_image.get_used_rect()
+
+		var attach_pos: Vector2i = weapon_data.attachment_mounts[slot] - attachment_data.origin_point
 		var final_pos: Vector2i = attach_pos + visible_rect.position
 
 		overlays.append([attachment_image, visible_rect, final_pos])

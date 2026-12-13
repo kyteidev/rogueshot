@@ -24,10 +24,8 @@ metadata/_custom_type_script = "uid://d3m38mtmgxiiw"
 script = ExtResource("2_evi02")
 overlay_texture = ExtResource("3_nsnnt")
 type_data = SubResource("Resource_kmw3g")
+origin_point = Vector2(0, 3)
 compatible = Array[int]([1])
-attach_point = Dictionary[int, Vector2i]({
-1: Vector2i(-2, -5)
-})
 metadata/_custom_type_script = "uid://crndixljqmk8n"
 
 [resource]

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://b5wk2d8a022vm"]
+
+[ext_resource type="Texture2D" uid="uid://7oku3sbs81nx" path="res://assets/sprites/weapons/guns/pistols/gl18/gl18_empty.png" id="1_fwdbw"]
+[ext_resource type="Texture2D" uid="uid://exb2d72m4va0" path="res://assets/sprites/weapons/attachments/optics/mrs3b_overlay.png" id="2_aik5u"]
+
+[node name="DebugTextures" type="Node2D" unique_id=915501350]
+
+[node name="Gun" type="Sprite2D" parent="." unique_id=1992607050]
+texture = ExtResource("1_fwdbw")
+centered = false
+
+[node name="Attachment" type="Sprite2D" parent="." unique_id=797158631]
+texture = ExtResource("2_aik5u")
+centered = false
+
+[node name="AttachmentMount" type="Marker2D" parent="." unique_id=1797982380]
+position = Vector2(13, 8)
+
+[node name="OriginPoint" type="Marker2D" parent="." unique_id=1115864560]
+position = Vector2(0, 3)

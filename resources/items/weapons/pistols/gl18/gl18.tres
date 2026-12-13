@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://di4vpy8p25vvs"]
 
 [ext_resource type="Script" uid="uid://coqypqa0006b" path="res://scripts/items/item_data.gd" id="1_7w85i"]
-[ext_resource type="Texture2D" uid="uid://7oku3sbs81nx" path="res://assets/sprites/weapons/guns/pistols/gl18/gl18_base.png" id="2_7w85i"]
+[ext_resource type="Texture2D" uid="uid://7oku3sbs81nx" path="res://assets/sprites/weapons/guns/pistols/gl18/gl18_empty.png" id="2_s7248"]
 [ext_resource type="Texture2D" uid="uid://l03bvdf7cx6g" path="res://assets/sprites/weapons/guns/pistols/gl18/gl18_loaded.png" id="3_svse4"]
 [ext_resource type="Script" uid="uid://fn8hix2hcrvm" path="res://scripts/items/type_data/weapon_data.gd" id="4_xb7fl"]
 [ext_resource type="Resource" uid="uid://df0s67hbc22uu" path="res://resources/items/weapons/pistols/gl18/gl18_stats.tres" id="5_s7248"]
@@ -19,6 +19,11 @@ attachment_anchors = Dictionary[int, Vector2]({
 1: Vector2(119, 82),
 3: Vector2(95, 111)
 })
+attachment_mounts = Dictionary[int, Vector2]({
+0: Vector2(3, 4),
+1: Vector2(12, 6),
+3: Vector2(13, 8)
+})
 metadata/_custom_type_script = "uid://fn8hix2hcrvm"
 
 [resource]
@@ -28,7 +33,7 @@ name = "GL18"
 description = "Manufactured by General Firearms, this pistol is a top choice for special forces operators. It is believed to bring good luck."
 type = 2
 type_data = SubResource("Resource_nqevj")
-icon = ExtResource("2_7w85i")
+icon = ExtResource("2_s7248")
 weight = 0.72
 has_durability = true
 durability_rate = 0.17
