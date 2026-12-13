@@ -37,11 +37,11 @@ func _refresh_texture() -> void:
 	offset = orig_offset - shift
 
 	# move muzzle marker2d to end of barrel if suppressor equipped
-	muzzle.position.x = muzzle_orig_pos.x + _get_muzzle_shift(weapon, base_texture)
+	muzzle.position.x = muzzle_orig_pos.x + _get_muzzle_shift(weapon)
 
 
 # calculates shift from attachment texture width
-func _get_muzzle_shift(weapon: ItemData, base: Texture2D) -> float:
+func _get_muzzle_shift(weapon: ItemData) -> float:
 	var weapon_data: WeaponData = weapon.type_data
 	var shift := 0.0
 
@@ -50,9 +50,7 @@ func _get_muzzle_shift(weapon: ItemData, base: Texture2D) -> float:
 		if data.type != AttachmentData.AttachmentType.MUZZLE:
 			continue
 
-		var right_edge: float = data.attach_point[weapon_data.weapon].x + data \
-				.overlay_texture \
-				.get_width()
-		shift = max(shift, right_edge - base.get_width())
+		var tip_distance: float = data.overlay_texture.get_width() - data.origin_point.x
+		shift = max(shift, tip_distance)
 
 	return shift
