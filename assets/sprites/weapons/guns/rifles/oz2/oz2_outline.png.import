@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://borcg0o7hn0qo"
-path="res://.godot/imported/oz2-outline.png-49a4941d199116afb7b8977c9f94ccf2.ctex"
+uid="uid://ef44o8ucqyw"
+path="res://.godot/imported/oz2_outline.png-b318e130f7e5b633e228663771f60533.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/weapons/guns/rifles/oz2/oz2-outline.png"
-dest_files=["res://.godot/imported/oz2-outline.png-49a4941d199116afb7b8977c9f94ccf2.ctex"]
+source_file="res://assets/sprites/weapons/guns/rifles/oz2/oz2_outline.png"
+dest_files=["res://.godot/imported/oz2_outline.png-b318e130f7e5b633e228663771f60533.ctex"]
 
 [params]
 

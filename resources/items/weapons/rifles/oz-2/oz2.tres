@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dnsl2swq8owc7"]
 
 [ext_resource type="Script" uid="uid://coqypqa0006b" path="res://scripts/items/item_data.gd" id="1_hyequ"]
-[ext_resource type="Texture2D" uid="uid://c7tan25e3y804" path="res://assets/sprites/weapons/guns/rifles/oz2/oz2_base.png" id="2_8xnib"]
-[ext_resource type="Texture2D" uid="uid://c4114geuy27sw" path="res://assets/sprites/weapons/guns/rifles/oz2/oz2_loaded.png" id="3_jhsau"]
+[ext_resource type="Texture2D" uid="uid://75vdf6y17ogf" path="res://assets/sprites/weapons/guns/rifles/oz2/oz2_empty.png" id="2_jhsau"]
+[ext_resource type="Texture2D" uid="uid://bbd4x01xt8777" path="res://assets/sprites/weapons/guns/rifles/oz2/oz2_loaded.png" id="3_jhsau"]
 [ext_resource type="Script" uid="uid://fn8hix2hcrvm" path="res://scripts/items/type_data/weapon_data.gd" id="4_a2v65"]
 [ext_resource type="Resource" uid="uid://bdscxydpi2ner" path="res://resources/items/weapons/rifles/oz-2/oz2_stats.tres" id="5_jhsau"]
 [ext_resource type="PackedScene" uid="uid://bpjm35k12y14k" path="res://scenes/weapons/weapon_models/rifles/oz2.tscn" id="6_me370"]
@@ -15,10 +15,10 @@ weapon_stats = ExtResource("5_jhsau")
 weapon_scene = ExtResource("6_me370")
 loaded_icon = ExtResource("3_jhsau")
 attachment_anchors = Dictionary[int, Vector2]({
-0: Vector2(72, 56),
-1: Vector2(142, 82),
-2: Vector2(3, 86),
-3: Vector2(95, 111)
+0: Vector2(68, 53),
+1: Vector2(144, 83),
+2: Vector2(1, 83),
+3: Vector2(89, 108)
 })
 metadata/_custom_type_script = "uid://fn8hix2hcrvm"
 
@@ -29,7 +29,7 @@ name = "OZ-2"
 description = "Specifically designed for special forces, this assault rifle is low-profile, light, and has a great fire rate. "
 type = 1
 type_data = SubResource("Resource_ge4p5")
-icon = ExtResource("2_8xnib")
+icon = ExtResource("2_jhsau")
 weight = 2.9
 has_durability = true
 durability_rate = 0.07

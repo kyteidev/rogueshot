@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://birxq4q0v4dpe"
-path="res://.godot/imported/rifle1-base.png-7ba85ec02394e55b8d59ba5d76ce71bd.ctex"
+uid="uid://75vdf6y17ogf"
+path="res://.godot/imported/oz2_empty.png-a5eb1dbedc2831790db7a4943ae73f4a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/weapons/base/rifle1-base.png"
-dest_files=["res://.godot/imported/rifle1-base.png-7ba85ec02394e55b8d59ba5d76ce71bd.ctex"]
+source_file="res://assets/sprites/weapons/guns/rifles/oz2/oz2_empty.png"
+dest_files=["res://.godot/imported/oz2_empty.png-a5eb1dbedc2831790db7a4943ae73f4a.ctex"]
 
 [params]
 
