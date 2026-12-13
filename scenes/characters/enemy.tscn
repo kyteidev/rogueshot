@@ -181,6 +181,7 @@ rotation = 0.2617994
 [node name="OZ-2" parent="Weapon" unique_id=78556742 instance=ExtResource("6_gpyvg")]
 unique_name_in_owner = true
 scale = Vector2(0.6000001, 0.6000001)
+player_weapon = false
 
 [node name="WeaponLOSRay" type="RayCast2D" parent="Weapon" unique_id=2114914832]
 visible = false

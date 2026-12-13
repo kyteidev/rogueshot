@@ -1,5 +1,6 @@
 extends Sprite2D
 
+@export var player_weapon := true
 @export var base_texture: Texture2D
 @export var loaded_texture: Texture2D
 
@@ -15,8 +16,10 @@ var im := ItemManager
 func _ready() -> void:
 	orig_offset = offset
 	muzzle_orig_pos = muzzle.position
-	im.attachment_loaded.connect(_refresh_texture)
-	im.attachment_unloaded.connect(_refresh_texture)
+
+	if player_weapon:
+		im.attachment_loaded.connect(_refresh_texture)
+		im.attachment_unloaded.connect(_refresh_texture)
 
 
 func set_loaded(loaded: bool) -> void:
