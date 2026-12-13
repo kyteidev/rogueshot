@@ -38,6 +38,9 @@ HOW TO LOAD A WEAPON
 Drag compatible ammo to a magazine, and then drag the magazine to a compatible weapon.
 You can check compatibility by hovering over an item and looking at the tooltip.
 
+To reload a weapon using the reload key, have at least one compatible magazine with ammo in it.
+Then, press the reload key and the reload animation should start playing.
+
 
 ### TROUBLESHOOTING
 - If shooting is not working, check the following:
