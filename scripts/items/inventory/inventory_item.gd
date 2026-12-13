@@ -338,7 +338,7 @@ func unequip_attachment(weapon: ItemData, attachment: ItemData = data) -> void:
 	weapon.container_weight -= attachment.weight
 	sm.update_inventory_weight()
 
-	im.attachment_unloaded.emit()
+	im.attachment_unloaded.emit(weapon)
 	AudioManager.play("weapon_attachment_equip", null, -8.0)
 
 
