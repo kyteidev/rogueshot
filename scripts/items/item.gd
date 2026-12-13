@@ -53,8 +53,8 @@ func setup(item_data: ItemData) -> void:
 
 
 func show_outline() -> void:
-	sprite.material.set("shader_parameter/width", OUTLINE_WIDTH)
+	sprite.material.set("shader_parameter/outline_size", OUTLINE_WIDTH)
 
 
 func hide_outline() -> void:
-	sprite.material.set("shader_parameter/width", 0.0)
+	sprite.material.set("shader_parameter/outline_size", 0.0)
