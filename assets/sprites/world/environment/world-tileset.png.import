@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://hop8m0c1ubuo"
-path="res://.godot/imported/world-tileset.png-721fcb7694d33376338314a7f309c535.ctex"
+path="res://.godot/imported/world-tileset.png-01a100e71eac5ab9ce8eafc60f6a5b50.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/environment/world-tileset.png"
-dest_files=["res://.godot/imported/world-tileset.png-721fcb7694d33376338314a7f309c535.ctex"]
+source_file="res://assets/sprites/world/environment/world-tileset.png"
+dest_files=["res://.godot/imported/world-tileset.png-01a100e71eac5ab9ce8eafc60f6a5b50.ctex"]
 
 [params]
 
