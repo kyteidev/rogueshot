@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dqhriobfowinv"]
 
-[ext_resource type="Texture2D" uid="uid://ccuhwh35w1cah" path="res://assets/sprites/weapons/bullets/556/556_casing.png" id="1_kcgrd"]
+[ext_resource type="Texture2D" uid="uid://ccuhwh35w1cah" path="res://assets/sprites/items/weapons/bullets/556/556_casing.png" id="1_kcgrd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3upmk"]
 size = Vector2(28, 10)

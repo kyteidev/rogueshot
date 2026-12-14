@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://bpjm35k12y14k"]
 
-[ext_resource type="Texture2D" uid="uid://75vdf6y17ogf" path="res://assets/sprites/weapons/guns/rifles/oz2/oz2_empty.png" id="1_rrk7j"]
+[ext_resource type="Texture2D" uid="uid://75vdf6y17ogf" path="res://assets/sprites/items/weapons/guns/rifles/oz2/oz2_empty.png" id="1_rrk7j"]
 [ext_resource type="Script" uid="uid://d0pixi7go812d" path="res://scripts/weapon/weapon_sprite.gd" id="2_3a6af"]
-[ext_resource type="Texture2D" uid="uid://bbd4x01xt8777" path="res://assets/sprites/weapons/guns/rifles/oz2/oz2_loaded.png" id="3_dq3sn"]
-[ext_resource type="Texture2D" uid="uid://dry375adwg3wr" path="res://assets/sprites/weapons/guns/rifles/oz2/oz2_mag.png" id="4_32jl1"]
-[ext_resource type="Texture2D" uid="uid://ddjxicwud1t2c" path="res://assets/sprites/weapons/guns/rifles/oz2/oz2_barrel.png" id="5_5w1e0"]
+[ext_resource type="Texture2D" uid="uid://bbd4x01xt8777" path="res://assets/sprites/items/weapons/guns/rifles/oz2/oz2_loaded.png" id="3_dq3sn"]
+[ext_resource type="Texture2D" uid="uid://dry375adwg3wr" path="res://assets/sprites/items/weapons/guns/rifles/oz2/oz2_mag.png" id="4_32jl1"]
+[ext_resource type="Texture2D" uid="uid://ddjxicwud1t2c" path="res://assets/sprites/items/weapons/guns/rifles/oz2/oz2_barrel.png" id="5_5w1e0"]
 
 [node name="OZ-2" type="Sprite2D" unique_id=78556742]
 scale = Vector2(0.6, 0.6)

@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://coqypqa0006b" path="res://scripts/items/item_data.gd" id="1_q2aab"]
 [ext_resource type="Script" uid="uid://crndixljqmk8n" path="res://scripts/items/type_data/attachment_data.gd" id="2_6axt7"]
-[ext_resource type="Texture2D" uid="uid://d0dhyhjgaj8j4" path="res://assets/sprites/weapons/attachments/optics/amog.png" id="2_p41pa"]
-[ext_resource type="Texture2D" uid="uid://c20wi64jvom1w" path="res://assets/sprites/weapons/attachments/optics/amog_overlay.png" id="3_hg2xl"]
+[ext_resource type="Texture2D" uid="uid://d0dhyhjgaj8j4" path="res://assets/sprites/items/weapons/attachments/optics/amog.png" id="2_p41pa"]
+[ext_resource type="Texture2D" uid="uid://c20wi64jvom1w" path="res://assets/sprites/items/weapons/attachments/optics/amog_overlay.png" id="3_hg2xl"]
 [ext_resource type="Script" uid="uid://d3m38mtmgxiiw" path="res://scripts/items/type_data/attachment_type_data/optic_data.gd" id="3_p41pa"]
 [ext_resource type="Script" uid="uid://wfk5qcrytsr0" path="res://scripts/reticle/reticle_style.gd" id="5_e0xg0"]
 

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b5wk2d8a022vm"]
 
-[ext_resource type="Texture2D" uid="uid://bbd4x01xt8777" path="res://assets/sprites/weapons/guns/rifles/oz2/oz2_loaded.png" id="1_fwdbw"]
-[ext_resource type="Texture2D" uid="uid://cyca7vrsnyd0d" path="res://assets/sprites/weapons/attachments/grips/ovf_overlay.png" id="2_aik5u"]
+[ext_resource type="Texture2D" uid="uid://bbd4x01xt8777" path="res://assets/sprites/items/weapons/guns/rifles/oz2/oz2_loaded.png" id="1_fwdbw"]
+[ext_resource type="Texture2D" uid="uid://cyca7vrsnyd0d" path="res://assets/sprites/items/weapons/attachments/grips/ovf_overlay.png" id="2_aik5u"]
 
 [node name="DebugTextures" type="Node2D" unique_id=915501350]
 

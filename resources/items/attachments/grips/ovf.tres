@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bnwnrbfk3vnvs"]
 
 [ext_resource type="Script" uid="uid://coqypqa0006b" path="res://scripts/items/item_data.gd" id="1_gyjp4"]
-[ext_resource type="Texture2D" uid="uid://67i88a0n0x67" path="res://assets/sprites/weapons/attachments/grips/ovf.png" id="2_m75ca"]
-[ext_resource type="Texture2D" uid="uid://cyca7vrsnyd0d" path="res://assets/sprites/weapons/attachments/grips/ovf_overlay.png" id="2_yupc2"]
+[ext_resource type="Texture2D" uid="uid://67i88a0n0x67" path="res://assets/sprites/items/weapons/attachments/grips/ovf.png" id="2_m75ca"]
+[ext_resource type="Texture2D" uid="uid://cyca7vrsnyd0d" path="res://assets/sprites/items/weapons/attachments/grips/ovf_overlay.png" id="2_yupc2"]
 [ext_resource type="Script" uid="uid://crndixljqmk8n" path="res://scripts/items/type_data/attachment_data.gd" id="3_m75ca"]
 [ext_resource type="Script" uid="uid://6luv3uorui1p" path="res://scripts/items/type_data/attachment_type_data/grip_data.gd" id="5_m75ca"]
 

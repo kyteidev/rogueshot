@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://5ipv6mc3lh64"]
 
 [ext_resource type="Script" uid="uid://cjipkip4scx4v" path="res://scripts/weapon/muzzle_flash.gd" id="1_iepi1"]
-[ext_resource type="Texture2D" uid="uid://c1yv5n3sqtw67" path="res://assets/sprites/weapons/muzzle-flash.png" id="2_xoi2e"]
+[ext_resource type="Texture2D" uid="uid://c1yv5n3sqtw67" path="res://assets/sprites/items/weapons/muzzle-flash.png" id="2_xoi2e"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_nxcxh"]
 blend_mode = 1

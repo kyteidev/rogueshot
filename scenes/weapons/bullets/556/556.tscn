@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dmdofq6ig7lik"]
 
-[ext_resource type="Texture2D" uid="uid://b8rnetctir0tb" path="res://assets/sprites/weapons/bullets/556/556.png" id="1_vu24p"]
+[ext_resource type="Texture2D" uid="uid://b8rnetctir0tb" path="res://assets/sprites/items/weapons/bullets/556/556.png" id="1_vu24p"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yu437"]
 radius = 3.0

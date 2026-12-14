@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://clbie6ews1yvb"]
 
 [ext_resource type="Script" uid="uid://coqypqa0006b" path="res://scripts/items/item_data.gd" id="1_vexds"]
-[ext_resource type="Texture2D" uid="uid://b8rnetctir0tb" path="res://assets/sprites/weapons/bullets/556/556.png" id="2_vexds"]
+[ext_resource type="Texture2D" uid="uid://b8rnetctir0tb" path="res://assets/sprites/items/weapons/bullets/556/556.png" id="2_vexds"]
 [ext_resource type="Script" uid="uid://dsupdcfcpbi3s" path="res://scripts/items/type_data/ammo_data.gd" id="3_v70ix"]
 
 [sub_resource type="Resource" id="Resource_ai2no"]
