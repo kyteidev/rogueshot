@@ -1,3 +1,26 @@
+v0.1.0-dev.10
+- added ability to close context menu by pressing escape key
+- added optic zoom functionality
+- added modal that shows when exiting options menu when settings haven't been applied
+- added MRS-3B red dot sight
+- added item pick up sound effects
+- added shooting jammed weapon sound effects
+- added OVF angled grip
+- added smooth outline shader to inventory items, equipped weapons hud, and weapon info panel
+- fixed context menu may clip outside visible viewport
+- fixed attachments' spread multiplier not being applied
+- fixed crash when enemy is shooting while particles are turned off
+- fixed enemy's weapon mimicking player's weapon's attachments
+- fixed dropped weapon not showing attachments
+- made weapon stats and offset and reticle style only apply if attachment is equipped on active weapon (backend)
+- removed unnecessary stat fields for optics (backend)
+- removed center dot from cross and t shape reticles
+- rewrote attachment attaching to weapon system (backend)
+- tweaked effective and maximum range of GL18 and OZ-2
+- tweaked some item descriptions
+- tweaked OZ-2 texture
+
+
 v0.1.0-dev.9
 - added optic zoom backend
 - added equip context menu button to attachment when weapon info panel is open
