@@ -9,16 +9,16 @@
 [node name="OZ-2" type="Sprite2D" unique_id=78556742]
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("1_rrk7j")
-offset = Vector2(5, 0)
+offset = Vector2(4, 0)
 script = ExtResource("2_3a6af")
 base_texture = ExtResource("1_rrk7j")
 loaded_texture = ExtResource("3_dq3sn")
 
 [node name="Muzzle" type="Marker2D" parent="." unique_id=1898682715]
-position = Vector2(19, -1.5)
+position = Vector2(18, -1.5)
 
 [node name="Ejection" type="Marker2D" parent="." unique_id=746312298]
-position = Vector2(1, -1.5)
+position = Vector2(0, -1.5)
 
 [node name="Magazine" type="Sprite2D" parent="." unique_id=321364989]
 visible = false
