@@ -271,11 +271,9 @@ func equip_item() -> void:
 			"unique_inventory_equipment"
 		)
 		for child in equipment_container.get_children():
-			if (
-				im.hovered_item
-				and im.hovered_item.data.type == equipment_container.SLOT_TYPES[child.name]
-			):
+			if data.type == equipment_container.SLOT_TYPES[child.name]:
 				correct_equipment_slot = child.name
+				break
 	else:
 		correct_equipment_slot = im.hovered_equipment
 	var equipment_slot_data: Dictionary = im.equipment_bounds[correct_equipment_slot]
