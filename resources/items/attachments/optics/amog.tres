@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://coqypqa0006b" path="res://scripts/items/item_data.gd" id="1_q2aab"]
 [ext_resource type="Script" uid="uid://crndixljqmk8n" path="res://scripts/items/type_data/attachment_data.gd" id="2_6axt7"]
-[ext_resource type="Texture2D" uid="uid://d0dhyhjgaj8j4" path="res://assets/sprites/items/weapons/attachments/optics/amog.png" id="2_p41pa"]
-[ext_resource type="Texture2D" uid="uid://c20wi64jvom1w" path="res://assets/sprites/items/weapons/attachments/optics/amog_overlay.png" id="3_hg2xl"]
+[ext_resource type="Texture2D" uid="uid://d0dhyhjgaj8j4" path="res://assets/sprites/items/weapons/attachments/optics/amog.png" id="2_e0xg0"]
+[ext_resource type="Texture2D" uid="uid://c20wi64jvom1w" path="res://assets/sprites/items/weapons/attachments/optics/amog_overlay.png" id="3_dlskb"]
 [ext_resource type="Script" uid="uid://d3m38mtmgxiiw" path="res://scripts/items/type_data/attachment_type_data/optic_data.gd" id="3_p41pa"]
 [ext_resource type="Script" uid="uid://wfk5qcrytsr0" path="res://scripts/reticle/reticle_style.gd" id="5_e0xg0"]
 
@@ -22,7 +22,7 @@ metadata/_custom_type_script = "uid://d3m38mtmgxiiw"
 
 [sub_resource type="Resource" id="Resource_q2aab"]
 script = ExtResource("2_6axt7")
-overlay_texture = ExtResource("3_hg2xl")
+overlay_texture = ExtResource("3_dlskb")
 type_data = SubResource("Resource_ag4kr")
 origin_point = Vector2(4, 5)
 compatible = Array[int]([2])
@@ -35,7 +35,7 @@ name = "AMOG"
 description = "A battle-tested optic with variable zoom, the AMOG is widely prefered by many armed forces. It also mogs every optic in existence."
 type = 11
 type_data = SubResource("Resource_q2aab")
-icon = ExtResource("2_p41pa")
+icon = ExtResource("2_e0xg0")
 weight = 0.41
 item_scale = 0.75
 scale = 0.25

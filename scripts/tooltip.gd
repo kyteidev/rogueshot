@@ -30,12 +30,27 @@ func show_tooltip(data: ItemData) -> void:
 		stat_text += "Durability: %.2f%%" % data.durability
 	stat_label.text = stat_text.strip_edges()
 
+	# extra labels idk yeah
 	extra_label.visible = true
+	var extra_label_text: String = ""
 	var type_data: ItemTypeData = data.type_data
 	if type_data is WeaponData or type_data is MagData:
-		extra_label.text = "Caliber: %s" % str(Helper.caliber_string[type_data.caliber])
+		extra_label_text += "Caliber: %s\n" % str(Helper.caliber_string[type_data.caliber])
+	elif type_data is AttachmentData:
+		# yeah attachment data specific stuff
+		var attachment_data: AttachmentTypeData = type_data.type_data
+		if attachment_data is OpticData:
+			if attachment_data.min_magnification != attachment_data.max_magnification:
+				extra_label_text += "Magnification: %s-%sx\n" % [
+					attachment_data.min_magnification,
+					attachment_data.max_magnification,
+				]
+			else:
+				extra_label_text += "Magnification: %sx\n" % attachment_data.max_magnification
+
 	else:
 		extra_label.visible = false
+	extra_label.text = extra_label_text.strip_edges()
 
 	visible = true
 	reset_size()
