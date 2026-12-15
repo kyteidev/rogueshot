@@ -39,7 +39,6 @@ var pos_set := false
 var load_item: InventoryItem
 var unload_item: ItemData
 
-var container_full := false
 var item_count: int = 0
 
 # maybe keep separate load and unload times for clarity
@@ -475,9 +474,7 @@ func _item_drag_to_self() -> void:
 			item_count += item.count
 
 		if item_count == data.container_max_size:
-			container_full = true
 			return
-		container_full = false
 
 		var loaded_item: InventoryItem = im.dragged_item
 
@@ -549,7 +546,7 @@ func _is_valid_drop_target() -> bool:
 	var can_stack: bool = _can_stack_with(im.dragged_item.data)
 	var is_valid_container: bool = (
 		data.container and im.dragged_item.data.type == data.container_item_type
-		and _check_compatibility() and not container_full
+		and _check_compatibility() and not _is_container_full()
 	)
 
 	var can_load_attachment: bool = _can_load_attachment()
@@ -564,6 +561,13 @@ func _is_valid_drop_target() -> bool:
 		equipped_hovered = true
 
 	return can_stack or is_valid_container or can_load_attachment or equipped_hovered
+
+
+func _is_container_full() -> bool:
+	var total: int = 0
+	for item in data.container_items:
+		total += item.count
+	return total >= data.container_max_size # shouldnt be possible to overflow but just in case lol
 
 
 func _can_load_attachment() -> bool:
