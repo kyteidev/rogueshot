@@ -412,15 +412,18 @@ func _load_item(loaded_item: InventoryItem) -> void:
 	var item_data: ItemData = loaded_item.data
 	var present := false
 	var overflow := false
+	var added_count: int = loaded_item.data.count
+
 	for item in data.container_items:
 		if item.type == loaded_item.data.type:
 			var count: int = 0
 			for item2 in data.container_items:
 				count += item2.count
 
-			if count + loaded_item.data.count > data.container_max_size:
-				loaded_item.data.count -= data.container_max_size - count
-				item.count += data.container_max_size - count
+			if count + added_count > data.container_max_size:
+				added_count = data.container_max_size - count
+				loaded_item.data.count -= added_count
+				item.count += added_count
 				overflow = true
 			else:
 				item.count += loaded_item.data.count
@@ -435,6 +438,7 @@ func _load_item(loaded_item: InventoryItem) -> void:
 			item_data.count -= data.container_max_size
 			item_data = loaded_item.data.duplicate(true)
 			item_data.count = data.container_max_size
+			added_count = item_data.count
 			overflow = true
 		data.container_items.append(item_data)
 
@@ -444,7 +448,7 @@ func _load_item(loaded_item: InventoryItem) -> void:
 	im.item_loaded.emit()
 
 	# update weight
-	data.container_weight += (item_data.weight * item_data.count + item_data.container_weight)
+	data.container_weight += (item_data.weight * added_count + item_data.container_weight)
 	sm.update_inventory_weight()
 
 	if item_data.type == ItemData.ItemType.MAGAZINE:
