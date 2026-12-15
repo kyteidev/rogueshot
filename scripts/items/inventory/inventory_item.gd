@@ -547,7 +547,16 @@ func _is_valid_drop_target() -> bool:
 
 	var can_load_attachment: bool = _can_load_attachment()
 
-	return can_stack or is_valid_container or can_load_attachment
+	# when dragging item to replace equipped item
+	var equipped_hovered := false
+	var equipment_slot: Variant = im.equipped_items.find_key(data)
+	if (
+		equipment_slot != null and im.dragged_item.data.type == data.type
+		and im.hovered_equipment == equipment_slot
+	):
+		equipped_hovered = true
+
+	return can_stack or is_valid_container or can_load_attachment or equipped_hovered
 
 
 func _can_load_attachment() -> bool:
