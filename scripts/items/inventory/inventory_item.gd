@@ -506,7 +506,7 @@ func _update_hover_visual() -> void:
 	if hovered or _is_valid_drop_target():
 		bg.modulate = Color(1.5, 1.5, 1.5, 0.784)
 
-		if im.dragged_item != self:
+		if im.dragged_item != self and not mouse_dragging:
 			im.hovered_valid_container = data
 			im.drag_target = self
 	else:
@@ -514,6 +514,7 @@ func _update_hover_visual() -> void:
 
 		if im.drag_target == self:
 			im.hovered_valid_container = null
+			im.drag_target = null
 
 
 # for checking compatibility when dragging to container item
@@ -660,9 +661,12 @@ func _release_item() -> void:
 			equip_attachment(weapon)
 		else:
 			# if dragging e.g. mag to equipped weapon
-			if im.hovered_valid_container != data:
+			if im.hovered_valid_container != null and im.hovered_valid_container != data:
 				_snap_back()
 				return
+
+			im.hovered_valid_container = null
+			im.drag_target = null
 
 			await get_tree().process_frame
 			if exists:
