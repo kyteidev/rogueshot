@@ -350,16 +350,16 @@ func unload_items() -> void:
 	unloading_item = true
 
 	unload_item = data.container_items[-1]
+	# inventory weight is updated when unloaded item is added
+	# no need to call the update function again
+	data.container_weight -= (unload_item.weight * unload_item.count + unload_item.container_weight)
+
 	if unload_timer.wait_time != 0.001:
 		unload_time = data.container_load_time * unload_item.count
 		load_bar.max_value = unload_time
 		unload_timer.start(unload_time)
 	else:
 		_finish_unload()
-
-	# inventory weight is updated when unloaded item is added
-	# no need to call the update function again
-	data.container_weight -= (unload_item.weight * unload_item.count + unload_item.container_weight)
 
 	# show unload animation if its a magazine
 	if _is_equipped_weapon() and unload_item.type == ItemData.ItemType.MAGAZINE:
