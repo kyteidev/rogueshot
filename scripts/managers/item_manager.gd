@@ -207,6 +207,10 @@ func reset_inventory() -> void:
 	hovered_equipment = ""
 	hovered_valid_container = null
 
+	info_panel_shown_weapon = null
+	hovered_attachment_slot = -1
+	drag_target = null
+
 	weapon_index = -1
 
 	var inventory_items_container: Control = get_tree().get_first_node_in_group(
