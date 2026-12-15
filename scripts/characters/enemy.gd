@@ -128,8 +128,8 @@ var mag_anim_tween: Tween
 
 # index 0: question mark, index 1: exclamation mark
 var status_icons := [
-	preload("res://assets/sprites/icons/question mark.png"),
-	preload("res://assets/sprites/icons/exclamation mark.png"),
+	preload("res://assets/sprites/ui/icons/question mark.png"),
+	preload("res://assets/sprites/ui/icons/exclamation mark.png"),
 ]
 
 var sm := StateManager
