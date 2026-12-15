@@ -284,8 +284,6 @@ func equip_item() -> void:
 	global_position.x = equipment_slot_pos.x + (equipment_slot_size.x - size.x) / 2
 	global_position.y = equipment_slot_pos.y
 
-	bg.modulate.a = 0.0
-
 	im.equip_item(correct_equipment_slot, data)
 
 	prev_pos = global_position
