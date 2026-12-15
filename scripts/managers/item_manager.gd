@@ -114,6 +114,8 @@ func remove_item(item_data: ItemData, destroy_item := true) -> void:
 	for child in inventory_items_container.get_children():
 		if child.data == item_data:
 			item = child
+	if item == null:
+		return
 
 	if destroy_item:
 		item.exists = false
