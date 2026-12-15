@@ -90,6 +90,10 @@ func add_item(item: ItemData, duplicate_item := true, combine_items := true) -> 
 				existing_item.count = existing_item.max_stack
 			else:
 				existing_item.count = new_count
+
+				# inventory weight is updated by place_item below
+				# this early return would not let that be reached so call update_inventory_weight() here
+				sm.update_inventory_weight()
 				return true
 
 	for x in TOTAL_COLUMNS:
