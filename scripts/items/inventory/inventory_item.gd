@@ -632,6 +632,7 @@ func _release_item() -> void:
 
 				if target_slot == Vector2i(-1, -1):
 					im.place_item(data, prev_slot)
+					_snap_back()
 					return
 
 				im.unequip_item(im.hovered_equipment)
