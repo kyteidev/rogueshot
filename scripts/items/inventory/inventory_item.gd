@@ -14,6 +14,9 @@ var mouse_has_entered := false
 var mouse_hovered := false
 var mouse_dragging := false:
 	set(value):
+		if mouse_dragging == value:
+			return
+
 		mouse_dragging = value
 		im.dragging_item = value
 
