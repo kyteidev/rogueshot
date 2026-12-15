@@ -290,7 +290,9 @@ func equip_item() -> void:
 
 
 func unequip_item() -> void:
-	if im.add_item(data):
+	if im.find_free_slot(data) == Vector2i(-1, -1):
+		im.drop_item(data)
+	elif im.add_item(data):
 		im.remove_item(data)
 
 
