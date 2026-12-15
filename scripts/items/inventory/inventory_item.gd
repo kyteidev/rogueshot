@@ -25,6 +25,7 @@ var mouse_dragging := false:
 var saved_vars := false
 var prev_slot: Vector2i
 var prev_pos: Vector2
+var prev_rotated := false
 
 var prev_hovered_item: InventoryItem
 var prev_mag_attached := false
@@ -215,6 +216,7 @@ func _input(event: InputEvent) -> void:
 				if event.is_pressed():
 					if not saved_vars:
 						prev_slot = im.pos_to_slot(position)
+						prev_rotated = data.rotated
 						saved_vars = true
 					mouse_dragging = true
 					mouse_offset = get_global_mouse_position() - global_position
@@ -683,6 +685,8 @@ func _snap_back() -> void:
 	if data in im.equipped_items.values() or is_attached_to_shown_weapon():
 		global_position = prev_pos
 	else:
+		if data.rotated != prev_rotated:
+			_rotate()
 		position = im.slot_to_pos(prev_slot)
 
 
