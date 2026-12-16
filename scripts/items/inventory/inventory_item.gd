@@ -245,6 +245,9 @@ func setup(item_data: ItemData) -> void:
 	item_label.text = data.name
 	position = im.slot_to_pos(data.slot)
 
+	# rotate icon if set to rotated during load
+	_update_icon_rotation()
+
 	load_timer.wait_time = data.container_load_time if data.container_load_time != 0.0 else 0.001
 	unload_timer.wait_time = data.container_load_time if data.container_load_time != 0.0 else 0.001
 
@@ -383,25 +386,22 @@ func is_attached_to_shown_weapon() -> bool:
 
 
 func _rotate() -> void:
-	var old_size: Vector2 = im.slot_to_pos(data.size)
 	data.rotated = not data.rotated
 
 	custom_minimum_size = im.slot_to_pos(data.size)
 	size = custom_minimum_size
-
-	# icon size gets changed when setting InventoryItem size,
-	# set icon size to value before rotation so it rotates properly
-	if not data.rotated:
-		icon.position = Vector2.ZERO
-		icon.size = size
-		icon.rotation = 0.0
-	else:
-		icon.size = old_size
-		icon.pivot_offset = old_size / 2
-		icon.position = (size - old_size) / 2
-		icon.rotation = PI / 2
+	_update_icon_rotation()
 
 	mouse_offset = size / 2
+
+
+func _update_icon_rotation() -> void:
+	if data.rotated:
+		var image: Image = data.icon.get_image()
+		image.rotate_90(CLOCKWISE)
+		icon.texture = ImageTexture.create_from_image(image)
+	else:
+		icon.texture = data.icon
 
 
 func _load_item(loaded_item: InventoryItem) -> void:
