@@ -162,6 +162,13 @@ func _process(_delta: float) -> void:
 	# item type specific logic
 	_item_type_logic()
 
+	# check if item rotation key pressed
+	if (
+		mouse_dragging and im.dragged_item == self
+		and Input.is_action_just_pressed("ui_rotate_item")
+	):
+		_rotate()
+
 	# check mouse hover
 	var mouse_pos: Vector2 = get_global_mouse_position()
 	if (
@@ -202,10 +209,7 @@ func _process(_delta: float) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if not sm.inventory_open or overlay.visible:
-		return
-
-	if not visible:
+	if not sm.inventory_open or overlay.visible or not visible:
 		return
 
 	if mouse_hovered and not im.context_menu_open:
@@ -229,13 +233,6 @@ func _input(event: InputEvent) -> void:
 					if not pos_set:
 						_release_item()
 						pos_set = true
-
-		# check if item rotation key pressed
-		if (
-			mouse_dragging and im.dragged_item == self
-			and Input.is_action_just_pressed("ui_rotate_item")
-		):
-			_rotate()
 
 
 func setup(item_data: ItemData) -> void:
