@@ -1,3 +1,4 @@
+class_name Item
 extends RigidBody2D
 
 const COLLISION_SIMPLIFICATION = 1.0

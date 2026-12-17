@@ -359,8 +359,8 @@ func _physics_process(delta: float) -> void:
 	manage_walk_particles(walk_particles, tilemap_ground, PARTICLE_MAX_VEL)
 
 	# item stuff
-	_highlight_items()
-	_item_pickup()
+	_highlight_objects()
+	_object_interact()
 
 	# play heartbeat sfx when low on health
 	if health <= LOW_HEALTH_THRESHOLD:
@@ -483,7 +483,7 @@ func _update_stamina_bar(delta: float) -> void:
 	stamina_loss_bar.value = displayed_stamina_loss
 
 
-func _item_pickup() -> void:
+func _object_interact() -> void:
 	if (
 		sm.is_input_locked() or items_in_range.size() == 0
 		or not Input.is_action_just_pressed("player_interact")
@@ -491,17 +491,22 @@ func _item_pickup() -> void:
 		return
 
 	if closest_item:
-		if im.add_item(closest_item.data):
-			closest_item.queue_free()
-			closest_item = null
+		if closest_item is Item:
+			if im.add_item(closest_item.data):
+				closest_item.queue_free()
+				closest_item = null
 
-			im.item_picked_up.emit()
-			AudioManager.play("item_pickup", global_position, 4.0)
+				im.item_picked_up.emit()
+				AudioManager.play("item_pickup", global_position, 4.0)
+		elif closest_item is ContainerObject:
+			closest_item.open_container()
+
+			# TODO: play sfx
 
 
 # YAY THIS WORKS NOW :D
 # there's probably a more efficient method but I'm too lazy to fix that rn
-func _highlight_items() -> void:
+func _highlight_objects() -> void:
 	if items_in_range.size() == 0:
 		if highlight_changed:
 			highlight_changed = false
@@ -527,7 +532,13 @@ func _highlight_items() -> void:
 			closest_distance = distance
 	if closest_item and closest_item in items_in_range:
 		closest_item.show_outline()
-		hud.update_hint_label(true, "player_interact", "pick up item")
+
+		var hint_text: String
+		if closest_item is Item:
+			hint_text = "pick up item"
+		elif closest_item is ContainerObject:
+			hint_text = "open container"
+		hud.update_hint_label(true, "player_interact", hint_text)
 
 
 func _play_heartbeats() -> void:

@@ -26,7 +26,7 @@ const TOTAL_ROWS = TOTAL_SLOTS / TOTAL_COLUMNS
 const DROP_OFFSET = 10.0
 const DROP_RAND_ROT = 0.6
 
-const ITEM_SCENE = preload("res://scenes/item.tscn")
+const ITEM_SCENE = preload("res://scenes/objects/item.tscn")
 
 var inventory: Dictionary[Vector2i, ItemData] = { } # { Slot pos: ItemData }
 var inventory_items: Array[ItemData] = [] # just an array of items in inventory

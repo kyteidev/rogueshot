@@ -1,6 +1,6 @@
 extends Control
 
-const ATTACHMENT_SLOT_SCENE = preload("res://scenes/inventory/attachment_slot.tscn")
+const ATTACHMENT_SLOT_SCENE = preload("res://scenes/ui/inventory/attachment_slot.tscn")
 
 var sm := StateManager
 var im := ItemManager

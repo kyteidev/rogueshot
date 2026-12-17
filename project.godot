@@ -383,7 +383,7 @@ ui_rotate_item={
 2d_physics/layer_4="Enemy"
 2d_physics/layer_5="Visual"
 2d_physics/layer_6="World"
-2d_physics/layer_7="Items"
+2d_physics/layer_7="Objects"
 
 [physics]
 

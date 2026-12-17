@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://b75s2ac1rus2"]
+
+[ext_resource type="Texture2D" uid="uid://cylbf8idg1yog" path="res://assets/sprites/world/utility/supply_crate.png" id="1_6umq5"]
+[ext_resource type="Script" uid="uid://pbiwj0hxk1hr" path="res://scripts/objects/containers/supply_crate.gd" id="1_07we7"]
+[ext_resource type="Resource" uid="uid://c32nqh66aavl3" path="res://resources/objects/containers/supply_crate.tres" id="2_s50cp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6umq5"]
+size = Vector2(12, 12)
+
+[node name="SupplyCrate" type="CharacterBody2D" unique_id=1001209663]
+collision_layer = 65
+script = ExtResource("1_07we7")
+container_data = ExtResource("2_s50cp")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1038724322]
+texture = ExtResource("1_6umq5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1036184235]
+shape = SubResource("RectangleShape2D_6umq5")

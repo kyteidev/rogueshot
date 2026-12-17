@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ContainerData" format=3 uid="uid://c32nqh66aavl3"]
+
+[ext_resource type="Script" uid="uid://dqinww2bltllb" path="res://scripts/objects/containers/container_data.gd" id="1_b87od"]
+
+[resource]
+script = ExtResource("1_b87od")
+name = "Supply Crate"
+columns = 10
+rows = 6
+metadata/_custom_type_script = "uid://dqinww2bltllb"

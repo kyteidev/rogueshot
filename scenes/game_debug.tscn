@@ -8,7 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://c6evxkovosp2y" path="res://scenes/hud/hud.tscn" id="4_1s6p4"]
 [ext_resource type="PackedScene" uid="uid://byg2oli55neme" path="res://scenes/weapons/reticle.tscn" id="4_8285f"]
 [ext_resource type="PackedScene" uid="uid://bojjbmn2cos6p" path="res://scenes/menus/pause_menu.tscn" id="5_d1y6d"]
-[ext_resource type="PackedScene" uid="uid://bv8l68anm4bn0" path="res://scenes/inventory/inventory.tscn" id="7_ylwvt"]
+[ext_resource type="PackedScene" uid="uid://bv8l68anm4bn0" path="res://scenes/ui/inventory/inventory.tscn" id="7_ylwvt"]
 [ext_resource type="Script" uid="uid://coqypqa0006b" path="res://scripts/items/item_data.gd" id="9_7exj4"]
 [ext_resource type="PackedScene" uid="uid://b7bcawpls2ixa" path="res://scenes/transitions/transition_circle.tscn" id="9_bdsyy"]
 [ext_resource type="Resource" uid="uid://di4vpy8p25vvs" path="res://resources/items/weapons/pistols/gl18/gl18.tres" id="10_sm6th"]
@@ -21,6 +21,7 @@
 [ext_resource type="Resource" uid="uid://cdw7mj7v3n4gn" path="res://resources/items/attachments/optics/amog.tres" id="17_31g8f"]
 [ext_resource type="Resource" uid="uid://b4vwhj6jlirvt" path="res://resources/items/attachments/optics/mrs3b.tres" id="18_oq0bc"]
 [ext_resource type="Resource" uid="uid://bnwnrbfk3vnvs" path="res://resources/items/attachments/grips/ovf.tres" id="19_tab0p"]
+[ext_resource type="PackedScene" uid="uid://b75s2ac1rus2" path="res://scenes/objects/supply_crate.tscn" id="22_ei5jy"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hpfpv"]
 texture = ExtResource("2_17cyv")
@@ -93,3 +94,6 @@ inventory = NodePath("../Inventory")
 player = NodePath("../Player")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1945762057]
+
+[node name="SupplyCrate" parent="." unique_id=1001209663 instance=ExtResource("22_ei5jy")]
+position = Vector2(-56, -6)
