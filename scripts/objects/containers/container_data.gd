@@ -5,7 +5,8 @@ extends Resource
 ## Number of columns. Maximum is 10.
 @export var columns: int
 @export var rows: int
+@export var starting_items: Array[ItemData]
 var total_slots: int:
 	get():
 		return columns * rows
-@export var items: Dictionary[Vector2i, ItemData]
+var items: Dictionary[Vector2i, ItemData]

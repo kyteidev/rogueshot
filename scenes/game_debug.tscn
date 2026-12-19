@@ -75,6 +75,13 @@ visible = false
 player = NodePath("../Player")
 camera = NodePath("../Camera")
 
+[node name="Objects" type="Node2D" parent="." unique_id=1768393913]
+
+[node name="Containers" type="Node2D" parent="Objects" unique_id=2023077342]
+
+[node name="SupplyCrate" parent="Objects/Containers" unique_id=1001209663 instance=ExtResource("22_ei5jy")]
+position = Vector2(-56, -6)
+
 [node name="HUD" parent="." unique_id=465990537 node_paths=PackedStringArray("player", "enemy") instance=ExtResource("4_1s6p4")]
 visible = false
 player = NodePath("../Player")
@@ -94,6 +101,3 @@ inventory = NodePath("../Inventory")
 player = NodePath("../Player")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1945762057]
-
-[node name="SupplyCrate" parent="." unique_id=1001209663 instance=ExtResource("22_ei5jy")]
-position = Vector2(-56, -6)

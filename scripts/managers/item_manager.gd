@@ -97,7 +97,7 @@ func add_item(
 		grid = player_grid
 
 	# find a free slot
-	var new_item: ItemData = item.duplicate() if duplicate_item else item
+	var new_item: ItemData = item.duplicate(true) if duplicate_item else item
 
 	if combine_items:
 		for existing_item in grid.items:

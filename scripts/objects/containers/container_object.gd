@@ -4,10 +4,21 @@ extends WorldObject
 @export var container_data: ContainerData
 var grid: ItemGrid
 
+var im := ItemManager
+
+
+func _ready() -> void:
+	super()
+
+	_create_grid()
+	# place starting items
+	for item in container_data.starting_items:
+		var slot: Vector2i = grid.find_free_slot(item)
+		if slot != Vector2i(-1, -1):
+			grid.place_item(item, slot)
+
 
 func open_container() -> void:
-	if grid == null:
-		_create_grid()
 	var inventory: Inventory = get_tree().get_first_node_in_group("unique_inventory")
 	inventory.open_container(container_data, grid)
 
