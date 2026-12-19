@@ -173,9 +173,6 @@ offset_bottom = 296.0
 theme_override_constants/h_separation = 0
 theme_override_constants/v_separation = 0
 
-[node name="ContainerItemSlotPreview" parent="InventoryContainer/ContainerView" unique_id=947481451 instance=ExtResource("5_kl7fi")]
-layout_mode = 0
-
 [node name="InventoryLayout" type="TextureRect" parent="InventoryContainer" unique_id=1367970495]
 layout_mode = 1
 anchors_preset = 8
