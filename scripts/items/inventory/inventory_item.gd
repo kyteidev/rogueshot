@@ -216,10 +216,8 @@ func _input(event: InputEvent) -> void:
 	if mouse_hovered and not im.context_menu_open:
 		# ignore if isn't left mouse button
 		if event is InputEventMouseButton and event.button_index == 1:
-			if im.dragged_item and im.dragged_item != self:
-				_item_drag_to_self()
 			# item drag and drop handling
-			elif not im.dragged_item or im.dragged_item == self:
+			if not im.dragged_item or im.dragged_item == self:
 				if event.is_pressed():
 					if not saved_vars:
 						prev_grid = im.grid_of(data)
@@ -573,7 +571,7 @@ func _is_equipped_weapon() -> bool:
 	return im.weapon_index != -1 and im.equipped_weapons[im.weapon_index] == data
 
 
-func _is_valid_drop_target() -> bool:
+func _can_accept_dragged_item() -> bool:
 	if not mouse_hovered or im.dragged_item == null or im.dragged_item == self:
 		return false
 
@@ -582,8 +580,15 @@ func _is_valid_drop_target() -> bool:
 		data.container and im.dragged_item.data.type == data.container_item_type
 		and _check_compatibility() and not _is_container_full()
 	)
+	return can_stack or is_valid_container or _can_load_attachment()
 
-	var can_load_attachment: bool = _can_load_attachment()
+
+func _is_valid_drop_target() -> bool:
+	if _can_accept_dragged_item():
+		return true
+
+	if not mouse_hovered or im.dragged_item == null or im.dragged_item == self:
+		return false
 
 	# when dragging item to replace equipped item
 	var equipped_hovered := false
@@ -594,7 +599,7 @@ func _is_valid_drop_target() -> bool:
 	):
 		equipped_hovered = true
 
-	return can_stack or is_valid_container or can_load_attachment or equipped_hovered
+	return equipped_hovered
 
 
 func _is_container_full() -> bool:
@@ -626,8 +631,17 @@ func _can_load_attachment() -> bool:
 
 # when releasing item from drag
 func _release_item() -> void:
+	pos_set = true
 	mouse_dragging = false
 	saved_vars = false
+
+	if (
+		im.drag_target != null and im.drag_target != self
+		and im.drag_target._can_accept_dragged_item()
+	):
+		im.drag_target._item_drag_to_self()
+		_snap_back()
+		return
 
 	# snap to slot
 	# converting to slot and back to pos coords automatically snaps to grid
