@@ -38,5 +38,6 @@ type = 11
 type_data = SubResource("Resource_oq0bc")
 icon = ExtResource("2_7vgyh")
 weight = 0.12
+scale = 0.5
 size = Vector2i(2, 1)
 metadata/_custom_type_script = "uid://coqypqa0006b"
