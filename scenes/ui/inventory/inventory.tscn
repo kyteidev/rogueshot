@@ -173,6 +173,9 @@ offset_bottom = 296.0
 theme_override_constants/h_separation = 0
 theme_override_constants/v_separation = 0
 
+[node name="ContainerItemSlotPreview" parent="InventoryContainer/ContainerView" unique_id=947481451 instance=ExtResource("5_kl7fi")]
+layout_mode = 0
+
 [node name="InventoryLayout" type="TextureRect" parent="InventoryContainer" unique_id=1367970495]
 layout_mode = 1
 anchors_preset = 8
@@ -217,7 +220,7 @@ offset_bottom = 55.0
 text = "[0.0/25.0kg]"
 label_settings = SubResource("LabelSettings_2kt44")
 
-[node name="ItemSlotPreview" parent="InventoryContainer" unique_id=947481451 instance=ExtResource("5_kl7fi")]
+[node name="ItemSlotPreview" parent="InventoryContainer" unique_id=1185999762 instance=ExtResource("5_kl7fi")]
 layout_mode = 0
 script = ExtResource("6_x4j3l")
 

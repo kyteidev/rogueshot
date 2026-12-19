@@ -26,6 +26,7 @@ var mouse_dragging := false:
 		update.call_deferred()
 
 var saved_vars := false
+var prev_grid: ItemGrid
 var prev_slot: Vector2i
 var prev_pos: Vector2
 var prev_rotated := false
@@ -37,7 +38,7 @@ var prev_drag := false
 var drop_target := false
 
 var exists := true
-var pos_set := false
+var pos_set := true
 
 var load_item: InventoryItem
 var unload_item: ItemData
@@ -86,7 +87,7 @@ func _ready() -> void:
 			):
 				visible = true
 				_place_in_attachment_slot()
-			elif data not in im.inventory_items and data not in im.equipped_items.values():
+			elif im.grid_of(data) == null and data not in im.equipped_items.values():
 				visible = false,
 	)
 
@@ -107,7 +108,7 @@ func _process(_delta: float) -> void:
 
 	# item is not in im.inventory_items when equipped
 	if (
-		data not in im.inventory_items and sm.weapon_info_shown
+		im.grid_of(data) == null and sm.weapon_info_shown
 		and data.type != ItemData.ItemType.ATTACHMENT
 	):
 		return
@@ -221,7 +222,10 @@ func _input(event: InputEvent) -> void:
 			elif not im.dragged_item or im.dragged_item == self:
 				if event.is_pressed():
 					if not saved_vars:
-						prev_slot = im.pos_to_slot(position)
+						prev_grid = im.grid_of(data)
+						# item manager's pos_to_slot version doesnt work because this might be located in container,
+						# and the pos_to_slot function is only for inventory
+						prev_slot = data.slot if prev_grid else Vector2i(-1, -1)
 						prev_rotated = data.rotated
 						saved_vars = true
 					mouse_dragging = true
@@ -244,6 +248,7 @@ func setup(item_data: ItemData) -> void:
 	icon.pivot_offset_ratio = Vector2.ONE * 0.5
 	item_label.text = data.name
 	position = im.slot_to_pos(data.slot)
+	snap_to_grid()
 
 	# rotate icon if set to rotated during load
 	_update_icon_rotation()
@@ -290,7 +295,7 @@ func equip_item() -> void:
 
 
 func unequip_item() -> void:
-	if im.find_free_slot(data) == Vector2i(-1, -1):
+	if im.find_free_slot(data, im.player_grid) == Vector2i(-1, -1):
 		im.drop_item(data)
 	elif im.add_item(data):
 		im.remove_item(data)
@@ -376,7 +381,39 @@ func split_stack() -> void:
 	new_item_data.count = floori(new_item_data.count / 2)
 	data.count -= new_item_data.count
 
-	im.add_item(new_item_data, true, false)
+	im.add_item(new_item_data, true, false, im.grid_of(data))
+	sm.update_inventory_weight()
+
+
+func snap_to_grid() -> void:
+	var grid: ItemGrid = im.grid_of(data)
+	if grid and grid.view != null:
+		global_position = grid.slot_to_global(data.slot)
+
+
+# cancels any e.g. mag loads
+# this is here so that loads don't break when containers are closed
+# originally they wouldnt break if loading in inventory, but they might if loading in container when its closed
+func cancel_transfer(container: ItemGrid) -> void:
+	var load_valid: bool = loading_item and load_item != null
+	var involved: bool = (
+		data in container.items or (load_valid and load_item.data in container.items)
+	)
+	if not involved:
+		return
+
+	if unloading_item:
+		data.container_weight += (
+			unload_item.weight * unload_item.count + unload_item.container_weight
+		)
+	if load_valid:
+		load_item.overlay.visible = false
+
+	loading_item = false
+	unloading_item = false
+	load_timer.stop()
+	unload_timer.stop()
+	load_bar.value = 0.0
 	sm.update_inventory_weight()
 
 
@@ -594,100 +631,97 @@ func _release_item() -> void:
 
 	# snap to slot
 	# converting to slot and back to pos coords automatically snaps to grid
-	var center_position: Vector2 = position + Vector2.ONE * im.SLOT_SIZE / 2
-	var slot: Vector2i = im.pos_to_slot(center_position)
+	var center_position: Vector2 = global_position + Vector2.ONE * im.SLOT_SIZE / 2
+	var grid: ItemGrid = im.grid_at(center_position)
 
-	var new_position: Vector2 = im.slot_to_pos(slot)
+	# dragging item to invalid slot or unequipping from equipped items/attachments
+	if grid:
+		var slot: Vector2i = grid.global_to_slot(center_position)
+		if not im.place_item(data, slot, grid):
+			_snap_back()
+			return
 
-	# update inventory
-	if im.place_item(data, slot):
-		position = new_position
-
+		global_position = grid.slot_to_global(slot)
 		if data in im.equipped_items.values():
 			im.unequip_item(im.equipped_items.find_key(data))
-
-		# only way to unequip attachment is through weapon info panel
-		# need to modify logic if another method is available
-		if (
-			im.info_panel_shown_weapon
-			and data in im.info_panel_shown_weapon.type_data.attachments.values()
-		):
+		if is_attached_to_shown_weapon():
 			unequip_attachment(im.info_panel_shown_weapon)
-	else:
-		# dragging item to inventory but slot is not valid
-		if im.in_bounds(slot, data.size):
-			_snap_back()
-		# dragging item to equipment slot
-		elif im.hovered_equipment != "":
-			var occupant: ItemData = im.equipped_items.get(im.hovered_equipment)
 
-			# replacing item in equipment slot with dragged item
-			if occupant != null and occupant != data:
-				im.remove_item(data, false)
+	# dragging item to equipment slot
+	elif im.hovered_equipment != "" and im.container_grid == null:
+		var occupant: ItemData = im.equipped_items.get(im.hovered_equipment)
 
-				var target_slot: Vector2i
-				if im.can_place(occupant, prev_slot):
-					target_slot = prev_slot
-				else:
-					target_slot = im.find_free_slot(occupant)
-
-				if target_slot == Vector2i(-1, -1):
-					im.place_item(data, prev_slot)
-					_snap_back()
-					return
-
-				im.unequip_item(im.hovered_equipment)
-				im.remove_item(occupant, true)
-				im.place_item(occupant, target_slot)
-				im.new_item_placed.emit(occupant)
-			equip_item()
-		# dragging item to attachment slot
-		elif im.hovered_attachment_slot != -1:
-			var weapon: ItemData = im.info_panel_shown_weapon
-			var occupant: ItemData = im.info_panel_shown_weapon.type_data.attachments.get(
-				im.hovered_attachment_slot
-			)
-
-			if occupant != null and occupant != data:
-				im.remove_item(data, false)
-
-				var target_slot: Vector2i
-				if im.can_place(occupant, prev_slot):
-					target_slot = prev_slot
-				else:
-					target_slot = im.find_free_slot(occupant)
-
-				if target_slot == Vector2i(-1, -1):
-					im.place_item(data, prev_slot)
-					_snap_back()
-					return
-
-				unequip_attachment(weapon, occupant)
-				im.remove_item(occupant, true)
-				im.place_item(occupant, target_slot)
-				im.new_item_placed.emit(occupant)
-			equip_attachment(weapon)
-		else:
-			# if dragging e.g. mag to equipped weapon
-			if im.hovered_valid_container != null and im.hovered_valid_container != data:
-				_snap_back()
+		# replacing item in equipment slot with dragged item
+		if occupant != null and occupant != data:
+			if not _check_valid_swap(occupant):
 				return
 
-			im.hovered_valid_container = null
-			im.drag_target = null
+			im.unequip_item(im.hovered_equipment)
+			_swap_item(occupant)
+		equip_item()
 
-			await get_tree().process_frame
-			if exists:
-				im.drop_item(data)
+	# dragging item to attachment slot
+	elif im.hovered_attachment_slot != -1:
+		var weapon: ItemData = im.info_panel_shown_weapon
+		var occupant: ItemData = weapon.type_data.attachments.get(im.hovered_attachment_slot)
+
+		if occupant != null and occupant != data:
+			if not _check_valid_swap(occupant):
+				return
+
+			unequip_attachment(weapon, occupant)
+			_swap_item(occupant)
+		equip_attachment(weapon)
+
+	else:
+		# if dragging e.g. mag to equipped weapon
+		if im.hovered_valid_container != null and im.hovered_valid_container != data:
+			_snap_back()
+			return
+
+		im.hovered_valid_container = null
+		im.drag_target = null
+
+		await get_tree().process_frame
+		if exists:
+			im.drop_item(data)
+
+
+# checks if the item swap can happen
+func _check_valid_swap(item: ItemData) -> bool:
+	var grid: ItemGrid = prev_grid if prev_grid else im.player_grid
+	if prev_grid:
+		im.remove_item(data, false)
+
+	if im.can_place(item, prev_slot, grid) or im.find_free_slot(item, grid) != Vector2i(-1, -1):
+		return true
+
+	if prev_grid:
+		if data.rotated != prev_rotated:
+			_rotate()
+		im.place_item(data, prev_slot, prev_grid)
+	_snap_back()
+	return false
+
+
+func _swap_item(item: ItemData) -> void:
+	var grid: ItemGrid = prev_grid if prev_grid else im.player_grid
+	var slot: Vector2i = prev_slot
+	if not im.can_place(item, slot, grid):
+		slot = im.find_free_slot(item, grid)
+
+	im.remove_item(item, true)
+	im.place_item(item, slot, grid)
+	im.new_item_placed.emit(item)
 
 
 func _snap_back() -> void:
 	if data in im.equipped_items.values() or is_attached_to_shown_weapon():
 		global_position = prev_pos
-	else:
+	elif prev_grid:
 		if data.rotated != prev_rotated:
 			_rotate()
-		position = im.slot_to_pos(prev_slot)
+		global_position = prev_grid.slot_to_global(prev_slot)
 
 
 func _place_in_attachment_slot() -> void:
@@ -756,7 +790,7 @@ func _finish_unload() -> void:
 			)
 
 	data.container_items.pop_back()
-	im.add_item(unload_item, false)
+	im.add_item(unload_item, false, true, im.grid_of(data))
 
 	if unload_item.type == ItemData.ItemType.MAGAZINE:
 		unload_item.durability -= unload_item.durability_rate

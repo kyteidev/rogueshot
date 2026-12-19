@@ -8,3 +8,4 @@ extends Resource
 var total_slots: int:
 	get():
 		return columns * rows
+@export var items: Dictionary[Vector2i, ItemData]

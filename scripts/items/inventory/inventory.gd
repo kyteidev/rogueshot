@@ -32,6 +32,7 @@ var showing_container := false
 
 func _ready() -> void:
 	visible = false
+	im.player_grid.view = slots_container
 
 	# set up inventory slots rendering
 	render_slots(im.TOTAL_SLOTS, im.TOTAL_COLUMNS, slots_container)
@@ -58,6 +59,22 @@ func _process(_delta: float) -> void:
 	else:
 		weight_label_color = Color("#3cffae")
 	weight_label.modulate = weight_label_color
+
+	# check for hovers
+	var inv_pos: Vector2 = items_container.global_position
+	var inv_size: Vector2 = items_container.size
+	var cont_pos: Vector2 = container_items.global_position
+	var cont_size: Vector2 = container_items.size
+	var mouse_pos: Vector2 = get_viewport().get_mouse_position()
+
+	im.hovered_inventory = (
+		mouse_pos.x > inv_pos.x and mouse_pos.x < inv_pos.x + inv_size.x
+		and mouse_pos.y > inv_pos.y and mouse_pos.y < inv_pos.y + inv_size.y
+	)
+	im.hovered_container = (
+		mouse_pos.x > cont_pos.x and mouse_pos.x < cont_pos.x + cont_size.x
+		and mouse_pos.y > cont_pos.y and mouse_pos.y < cont_pos.y + cont_size.y
+	)
 
 
 func _unhandled_input(_event: InputEvent) -> void:
@@ -91,6 +108,55 @@ func toggle_inventory(standard_view := true) -> void:
 	if visible:
 		AudioManager.play("inventory_open", null, -5.0, 0.05)
 
+		# in case layout moves since last render
+		# maybe useful when implementing body looting for enemies,
+		# i'll add this here in case i forget and spend hours trying to fix bugs lmao
+		_snap_all_items.call_deferred()
+	else:
+		close_container()
+
+	showing_container = false
+
+
+func open_container(container_data: ContainerData, grid: ItemGrid) -> void:
+	update_container_label(container_data.name)
+	render_slots(container_data.total_slots, container_data.columns, container_slots)
+	toggle_inventory(false)
+	showing_container = true
+
+	grid.view = container_slots
+	im.container_grid = grid
+	im.container_size = Vector2(grid.columns, grid.rows)
+
+	_set_equipped_items_visible(false)
+
+	for item in grid.items:
+		_new_item_placed(item)
+
+
+func close_container() -> void:
+	var grid: ItemGrid = im.container_grid
+	if grid == null:
+		return
+
+	for child: InventoryItem in items_container.get_children():
+		child.cancel_transfer(grid)
+
+		if child.data in grid.items:
+			child.mouse_dragging = false
+			child.exists = false
+			child.visible = false
+			child.queue_free()
+
+	_set_equipped_items_visible(true)
+
+	im.hovered_item = null
+	im.context_menu_item = null
+	im.hovered_valid_container = null
+	im.drag_target = null
+	im.container_grid = null
+	im.container_size = Vector2.ZERO
+	grid.view = null
 	showing_container = false
 
 
@@ -99,6 +165,10 @@ func update_container_label(text: String) -> void:
 
 
 func render_slots(amount: int, columns: int, container: GridContainer) -> void:
+	for child in container.get_children():
+		container.remove_child(child)
+		child.queue_free()
+
 	container.columns = columns
 
 	for index in range(amount):
@@ -106,6 +176,19 @@ func render_slots(amount: int, columns: int, container: GridContainer) -> void:
 		slot.texture = SLOT_TEXTURE
 		slot.custom_minimum_size = Vector2.ONE * SLOT_SIZE
 		container.add_child(slot)
+
+
+func _snap_all_items() -> void:
+	for child in items_container.get_children():
+		if child is InventoryItem:
+			child.snap_to_grid()
+
+
+func _set_equipped_items_visible(on: bool) -> void:
+	var equipped_items: Array = im.equipped_items.values()
+	for child in items_container.get_children():
+		if child is InventoryItem and child.data in equipped_items:
+			child.visible = on and not sm.weapon_info_shown
 
 
 func _new_item_placed(item_data: ItemData) -> void:
