@@ -66,12 +66,14 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -360.0
-offset_top = -192.0
-offset_right = 360.0
-offset_bottom = 192.0
+offset_left = -240.0
+offset_top = -128.0
+offset_right = 240.0
+offset_bottom = 128.0
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(1.5, 1.5)
+pivot_offset_ratio = Vector2(0.5, 0.5)
 texture = ExtResource("5_acgyo")
 
 [node name="EquipmentContainer" type="Control" parent="InventoryContainer" unique_id=872702172 groups=["unique_inventory_equipment"]]
@@ -180,7 +182,7 @@ layout_mode = 2
 theme_override_constants/margin_left = 4
 theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 4
-theme_override_constants/margin_bottom = 4
+theme_override_constants/margin_bottom = 3
 
 [node name="HBoxContainer" type="HBoxContainer" parent="InventoryContainer/ContainerView/MarginContainer" unique_id=392588861]
 layout_mode = 2
@@ -234,7 +236,7 @@ layout_mode = 2
 theme_override_constants/margin_left = 4
 theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 4
-theme_override_constants/margin_bottom = 4
+theme_override_constants/margin_bottom = 3
 
 [node name="HBoxContainer" type="HBoxContainer" parent="InventoryContainer/InventoryView/MarginContainer" unique_id=1423686388]
 layout_mode = 2
