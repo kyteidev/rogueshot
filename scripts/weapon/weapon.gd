@@ -118,6 +118,8 @@ var first_shot_spread_mult := 1.0
 
 var h_recoil: float
 var v_recoil: float
+var h_recoil_multiplier := 1.0
+var v_recoil_multiplier := 1.0
 
 var reload_time := 0.0
 var ads_time := 0.0
@@ -607,7 +609,11 @@ func _fire_weapon() -> void:
 		kick_offset = min(kick_offset + kick * kick_multiplier, kick * 2.0)
 
 		# apply recoil
-		reticle.apply_recoil(current_weapon.global_rotation, h_recoil, v_recoil)
+		reticle.apply_recoil(
+			current_weapon.global_rotation,
+			h_recoil * h_recoil_multiplier,
+			v_recoil * v_recoil_multiplier,
+		)
 
 		# eject casing
 		var casing_instance: RigidBody2D = CASING.instantiate()
@@ -807,6 +813,8 @@ func _set_attachment_stats() -> void:
 	muzzle_flash_multiplier = 1.0
 	smoke_multiplier = 1.0
 	kick_multiplier = 1.0
+	h_recoil_multiplier = 1.0
+	v_recoil_multiplier = 1.0
 	attachment_damage_multiplier = 1.0
 	attachment_range_multiplier = 1.0
 	attachment_spread_multiplier = 1.0
@@ -846,6 +854,10 @@ func _set_attachment_stats() -> void:
 						_apply_ads_time_mult(attachment)
 
 				type.STOCK:
+					_apply_spread_mult(attachment)
+					_apply_h_recoil_mult(attachment)
+					_apply_v_recoil_mult(attachment)
+					_apply_kick_mult(attachment)
 					_apply_ads_time_mult(attachment)
 
 
@@ -909,6 +921,33 @@ func _apply_ads_time_mult(attachment: ItemData) -> void:
 		attachment,
 		attachment_stats.ads_time_multiplier,
 		ads_time_multiplier,
+	)
+
+
+func _apply_kick_mult(attachment: ItemData) -> void:
+	var attachment_stats: AttachmentTypeData = attachment.type_data.type_data
+	kick_multiplier = _set_attachment_stat_with_mult(
+		attachment,
+		attachment_stats.kick_multiplier,
+		kick_multiplier,
+	)
+
+
+func _apply_h_recoil_mult(attachment: ItemData) -> void:
+	var attachment_stats: AttachmentTypeData = attachment.type_data.type_data
+	h_recoil_multiplier = _set_attachment_stat_with_mult(
+		attachment,
+		attachment_stats.h_recoil_mutliplier,
+		h_recoil_multiplier,
+	)
+
+
+func _apply_v_recoil_mult(attachment: ItemData) -> void:
+	var attachment_stats: AttachmentTypeData = attachment.type_data.type_data
+	v_recoil_multiplier = _set_attachment_stat_with_mult(
+		attachment,
+		attachment_stats.v_recoil_mutliplier,
+		v_recoil_multiplier,
 	)
 
 

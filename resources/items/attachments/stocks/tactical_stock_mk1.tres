@@ -9,7 +9,8 @@
 [sub_resource type="Resource" id="Resource_g363x"]
 script = ExtResource("5_yyi5d")
 spread_recovery_multiplier = 1.04
-recoil_multiplier = 0.92
+h_recoil_multiplier = 0.9
+v_recoil_multiplier = 0.9
 kick_multiplier = 0.88
 ads_time_multiplier = 0.94
 metadata/_custom_type_script = "uid://bpnjxo1rli6uu"
