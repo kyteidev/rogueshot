@@ -72,8 +72,8 @@ const CAPABILITIES = {
 @export var size := Vector2i.ONE:
 	get():
 		return Vector2i(size.y, size.x) if rotated else size
-@export var slot := Vector2i(-1, -1)
-@export var rotated := false
+var slot := Vector2i(-1, -1)
+var rotated := false
 
 # container
 @export var container := false
