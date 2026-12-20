@@ -20,7 +20,7 @@ script = ExtResource("3_wmoty")
 overlay_texture = ExtResource("3_d64it")
 type = 2
 type_data = SubResource("Resource_d64it")
-origin_point = Vector2(9, 2.5)
+origin_point = Vector2(8, 1.5)
 compatible = Array[int]([2])
 metadata/_custom_type_script = "uid://crndixljqmk8n"
 
