@@ -264,6 +264,31 @@ func setup(item_data: ItemData) -> void:
 		im.attachment_unloaded.connect(_refresh_icon.unbind(1))
 		_refresh_icon()
 
+	if not data.default_weight_applied:
+		data.default_weight_applied = true
+
+		# update container weight if item comes with default items in container
+		if data.container:
+			data.container_weight += _calc_default_weight(data)
+
+		# also include weapon attachment weights
+		var weight := 0.0
+		if data.type_data is WeaponData:
+			for attachment: ItemData in data.type_data.attachments.values():
+				weight += attachment.weight # can only have one per stack, no need to multiply by count
+		data.container_weight += weight
+		sm.update_inventory_weight()
+
+
+func _calc_default_weight(item: ItemData) -> float:
+	var total_weight := 0.0
+	for child in item.container_items:
+		if child.container and not child.default_weight_applied:
+			child.default_weight_applied = true
+			child.container_weight += _calc_default_weight(child)
+		total_weight += child.weight * child.count + child.container_weight
+	return total_weight
+
 
 func equip_item() -> void:
 	if data.rotated:

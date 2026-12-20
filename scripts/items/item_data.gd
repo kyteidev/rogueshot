@@ -82,3 +82,6 @@ var rotated := false
 @export var container_max_size: int = 0
 @export var container_items: Array[ItemData]
 @export var container_weight := 0.0
+
+# states
+var default_weight_applied := false

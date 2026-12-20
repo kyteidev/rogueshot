@@ -49,5 +49,4 @@ container = true
 container_load_time = 1.1
 container_item_type = 9
 container_max_size = 1
-container_weight = 0.6
 metadata/_custom_type_script = "uid://coqypqa0006b"
