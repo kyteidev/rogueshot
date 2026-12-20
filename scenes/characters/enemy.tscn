@@ -175,7 +175,7 @@ position = Vector2(0, -7)
 shape = SubResource("CapsuleShape2D_nxcxh")
 
 [node name="Weapon" type="Node2D" parent="." unique_id=619093705]
-position = Vector2(0, -5)
+position = Vector2(0, -4)
 rotation = 0.2617994
 
 [node name="OZ-2" parent="Weapon" unique_id=78556742 instance=ExtResource("6_gpyvg")]
