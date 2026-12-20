@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b5wk2d8a022vm"]
 
-[ext_resource type="Texture2D" uid="uid://bbd4x01xt8777" path="res://assets/sprites/items/weapons/guns/rifles/oz2/oz2_loaded.png" id="1_fwdbw"]
+[ext_resource type="Texture2D" uid="uid://clylqfsr7usoq" path="res://assets/sprites/items/weapons/guns/rifles/oz1/oz1_loaded.png" id="1_fwdbw"]
 [ext_resource type="Texture2D" uid="uid://cyca7vrsnyd0d" path="res://assets/sprites/items/weapons/attachments/grips/ovf_overlay.png" id="2_aik5u"]
 
 [node name="DebugTextures" type="Node2D" unique_id=915501350]
@@ -14,7 +14,7 @@ texture = ExtResource("2_aik5u")
 centered = false
 
 [node name="AttachmentMount" type="Marker2D" parent="." unique_id=1797982380]
-position = Vector2(28, 8)
+position = Vector2(7, 8)
 
 [node name="OriginPoint" type="Marker2D" parent="." unique_id=1115864560]
 position = Vector2(7, 0)
