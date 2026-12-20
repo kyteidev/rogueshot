@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://coqypqa0006b" path="res://scripts/items/item_data.gd" id="1_hyequ"]
 [ext_resource type="Texture2D" uid="uid://75vdf6y17ogf" path="res://assets/sprites/items/weapons/guns/rifles/oz2/oz2_empty.png" id="2_jhsau"]
+[ext_resource type="Resource" uid="uid://bhqs1g8tg0jpo" path="res://resources/items/attachments/stocks/oz2_stock.tres" id="3_a2v65"]
 [ext_resource type="Texture2D" uid="uid://bbd4x01xt8777" path="res://assets/sprites/items/weapons/guns/rifles/oz2/oz2_loaded.png" id="3_jhsau"]
 [ext_resource type="Script" uid="uid://fn8hix2hcrvm" path="res://scripts/items/type_data/weapon_data.gd" id="4_a2v65"]
 [ext_resource type="Resource" uid="uid://bdscxydpi2ner" path="res://resources/items/weapons/rifles/oz-2/oz2_stats.tres" id="5_jhsau"]
@@ -14,6 +15,9 @@ caliber = 2
 weapon_stats = ExtResource("5_jhsau")
 weapon_scene = ExtResource("6_me370")
 loaded_icon = ExtResource("3_jhsau")
+attachments = Dictionary[int, ExtResource("1_hyequ")]({
+2: ExtResource("3_a2v65")
+})
 attachment_anchors = Dictionary[int, Vector2]({
 0: Vector2(68, 53),
 1: Vector2(144, 83),
@@ -45,4 +49,5 @@ container = true
 container_load_time = 1.1
 container_item_type = 9
 container_max_size = 1
+container_weight = 0.6
 metadata/_custom_type_script = "uid://coqypqa0006b"

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b5wk2d8a022vm"]
 
 [ext_resource type="Texture2D" uid="uid://75vdf6y17ogf" path="res://assets/sprites/items/weapons/guns/rifles/oz2/oz2_empty.png" id="1_fwdbw"]
-[ext_resource type="Texture2D" uid="uid://b1clkf0w7wmog" path="res://assets/sprites/items/weapons/attachments/stocks/tactical_stock_mk1_overlay.png" id="2_fwdbw"]
+[ext_resource type="Texture2D" uid="uid://ccivgyty4ea8j" path="res://assets/sprites/items/weapons/attachments/stocks/oz2_stock_overlay.png" id="2_fwdbw"]
 
 [node name="DebugTextures" type="Node2D" unique_id=915501350]
 
@@ -18,4 +18,4 @@ centered = false
 position = Vector2(26, 6.5)
 
 [node name="OriginPoint" type="Marker2D" parent="." unique_id=1115864560]
-position = Vector2(9, 2.5)
+position = Vector2(8, 1.5)
