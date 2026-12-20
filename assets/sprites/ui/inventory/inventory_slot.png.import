@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dr2sxme7xr7qj"
-path="res://.godot/imported/first_grenade_slot.png-8a9617f588c9e80d57976ac316da3f35.ctex"
+uid="uid://cpf8b3vdoveuw"
+path="res://.godot/imported/inventory_slot.png-7762031d06ab5f28aa0eb9a15d020968.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/ui/inventory/equipment_slots/first_grenade_slot.png"
-dest_files=["res://.godot/imported/first_grenade_slot.png-8a9617f588c9e80d57976ac316da3f35.ctex"]
+source_file="res://assets/sprites/ui/inventory/inventory_slot.png"
+dest_files=["res://.godot/imported/inventory_slot.png-7762031d06ab5f28aa0eb9a15d020968.ctex"]
 
 [params]
 

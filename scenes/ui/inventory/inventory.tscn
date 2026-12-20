@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://dn1rkoh0f3xdn" path="res://scripts/items/inventory/equipment_container.gd" id="3_tvok8"]
 [ext_resource type="PackedScene" uid="uid://by5b6e3tr8m6g" path="res://scenes/ui/inventory/weapon_info.tscn" id="4_efxst"]
 [ext_resource type="FontFile" uid="uid://4jxi61jcsc2c" path="res://assets/fonts/groundhog.ttf" id="4_v8e04"]
-[ext_resource type="Texture2D" uid="uid://drrs3honm26m1" path="res://assets/sprites/ui/inventory/equipment_view2.png" id="5_acgyo"]
+[ext_resource type="Texture2D" uid="uid://drrs3honm26m1" path="res://assets/sprites/ui/inventory/equipment_slots.png" id="5_acgyo"]
 [ext_resource type="PackedScene" uid="uid://cgauox53l6t2p" path="res://scenes/ui/inventory/tooltip.tscn" id="5_bxceu"]
 [ext_resource type="PackedScene" uid="uid://ma3gt31a8guf" path="res://scenes/ui/inventory/item_slot_preview.tscn" id="5_kl7fi"]
 [ext_resource type="Script" uid="uid://d0ynvvjcm37kr" path="res://scripts/items/inventory/item_slot_preview.gd" id="6_x4j3l"]

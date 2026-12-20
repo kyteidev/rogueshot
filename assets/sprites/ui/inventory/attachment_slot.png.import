@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bl7uhngeediwy"
-path="res://.godot/imported/backpack_slot.png-072a8fee2ad0c5492adb01ee9512e15a.ctex"
+uid="uid://b8o1lr4bh5wse"
+path="res://.godot/imported/attachment_slot.png-ffe8fe8b7c1c8de746157741080b5dee.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/ui/inventory/equipment_slots/backpack_slot.png"
-dest_files=["res://.godot/imported/backpack_slot.png-072a8fee2ad0c5492adb01ee9512e15a.ctex"]
+source_file="res://assets/sprites/ui/inventory/attachment_slot.png"
+dest_files=["res://.godot/imported/attachment_slot.png-ffe8fe8b7c1c8de746157741080b5dee.ctex"]
 
 [params]
 

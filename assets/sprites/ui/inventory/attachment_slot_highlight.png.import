@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bevugtvvxsqx3"
-path="res://.godot/imported/primary_slot.png-4b71baeddf4a0e0b05e29bce413cf8b2.ctex"
+uid="uid://drajn1dsgnuxo"
+path="res://.godot/imported/attachment_slot_highlight.png-d3bb3ea67ac0249231df15806f304520.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/ui/inventory/equipment_slots/primary_slot.png"
-dest_files=["res://.godot/imported/primary_slot.png-4b71baeddf4a0e0b05e29bce413cf8b2.ctex"]
+source_file="res://assets/sprites/ui/inventory/attachment_slot_highlight.png"
+dest_files=["res://.godot/imported/attachment_slot_highlight.png-d3bb3ea67ac0249231df15806f304520.ctex"]
 
 [params]
 

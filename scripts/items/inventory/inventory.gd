@@ -2,7 +2,7 @@ class_name Inventory
 extends CanvasLayer
 
 const ITEM_SCENE = preload("res://scenes/ui/inventory/inventory_item.tscn")
-const SLOT_TEXTURE = preload("res://assets/sprites/ui/inventory/inventory-slot.png")
+const SLOT_TEXTURE = preload("res://assets/sprites/ui/inventory/inventory_slot.png")
 
 const SLOT_SIZE = 24.0
 
