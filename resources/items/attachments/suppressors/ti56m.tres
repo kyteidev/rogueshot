@@ -22,7 +22,7 @@ overlay_texture = ExtResource("3_dgevh")
 type = 1
 type_data = SubResource("Resource_31g8f")
 origin_point = Vector2(0, 2.5)
-compatible = Array[int]([2])
+compatible = Array[int]([2, 3])
 metadata/_custom_type_script = "uid://crndixljqmk8n"
 
 [resource]
