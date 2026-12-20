@@ -2,12 +2,13 @@
 
 [ext_resource type="Script" uid="uid://dqinww2bltllb" path="res://scripts/objects/containers/container_data.gd" id="1_b87od"]
 [ext_resource type="Script" uid="uid://coqypqa0006b" path="res://scripts/items/item_data.gd" id="2_g83s2"]
-[ext_resource type="Resource" uid="uid://di4vpy8p25vvs" path="res://resources/items/weapons/pistols/gl18/gl18.tres" id="3_nnt77"]
+[ext_resource type="Resource" uid="uid://cma38c88twvu3" path="res://resources/items/weapons/rifles/oz-1/oz1.tres" id="3_nnt77"]
+[ext_resource type="Resource" uid="uid://du8g04im1wplv" path="res://resources/items/weapons/rifles/oz-1/oz1_mag.tres" id="4_kskhe"]
 
 [resource]
 script = ExtResource("1_b87od")
 name = "Supply Crate"
 columns = 10
 rows = 6
-starting_items = Array[ExtResource("2_g83s2")]([ExtResource("3_nnt77")])
+starting_items = Array[ExtResource("2_g83s2")]([ExtResource("3_nnt77"), ExtResource("4_kskhe")])
 metadata/_custom_type_script = "uid://dqinww2bltllb"

@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="WeaponStats" format=3 uid="uid://vbd6heuc2ojv"]
+
+[ext_resource type="Script" uid="uid://1wh2npoujpnn" path="res://scripts/weapon/weapon_stats.gd" id="1_fb6hm"]
+
+[resource]
+script = ExtResource("1_fb6hm")
+damage = 25.0
+fire_rate = 0.1
+mag_size = 25
+reload_time = 2.0
+ads_time = 0.24
+effective_range = 230.0
+max_range = 340.0
+kick = 3.0
+kick_recovery = 40.0
+horizontal_recoil = 95.0
+vertical_recoil = 170.0
+recoil_stiffness = 98.0
+recoil_damping = 10.0
+hipfire_spread = 1.7
+ads_spread = 1.05
+max_hipfire_spread = 5.6
+max_ads_spread = 3.7
+spread_recovery = 4.5
+first_shot_spread_mult = 0.5
+camera_shake = 0.5
+heat = 0.15
+cooling_rate = 0.8
+speed_multiplier = 0.92
+ads_speed_multiplier = 0.65
+jam_chance = 0.003
+jam_weight = 2.0
+unjam_time = 1.25
+compatible_attachments = Array[int]([0, 1, 3])
+metadata/_custom_type_script = "uid://1wh2npoujpnn"

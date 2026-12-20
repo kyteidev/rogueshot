@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://du8g04im1wplv"]
+
+[ext_resource type="Script" uid="uid://coqypqa0006b" path="res://scripts/items/item_data.gd" id="1_oo3hy"]
+[ext_resource type="Script" uid="uid://bljf4ckjb0kgb" path="res://scripts/items/type_data/mag_data.gd" id="2_gf1nx"]
+[ext_resource type="Texture2D" uid="uid://brtc6f6comy0k" path="res://assets/sprites/items/weapons/guns/rifles/oz1/oz1_mag.png" id="2_qec5y"]
+
+[sub_resource type="Resource" id="Resource_n7y6h"]
+script = ExtResource("2_gf1nx")
+caliber = 2
+compatible = 3
+metadata/_custom_type_script = "uid://bljf4ckjb0kgb"
+
+[resource]
+script = ExtResource("1_oo3hy")
+id = &"oz1_mag"
+name = "Mag."
+tooltip_name = "OZ-1 Magazine"
+description = "This magazine holds a sufficient amount of ammunition while being relatively low-profile."
+type = 9
+type_data = SubResource("Resource_n7y6h")
+icon = ExtResource("2_qec5y")
+weight = 0.14
+has_durability = true
+durability_rate = 1.8
+scale = 0.75
+size = Vector2i(1, 2)
+container = true
+container_load_time = 0.145
+container_item_type = 10
+container_max_size = 25
+metadata/_custom_type_script = "uid://coqypqa0006b"
