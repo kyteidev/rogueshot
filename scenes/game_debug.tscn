@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://byg2oli55neme" path="res://scenes/weapons/reticle.tscn" id="4_8285f"]
 [ext_resource type="PackedScene" uid="uid://bojjbmn2cos6p" path="res://scenes/menus/pause_menu.tscn" id="5_d1y6d"]
 [ext_resource type="PackedScene" uid="uid://bv8l68anm4bn0" path="res://scenes/ui/inventory/inventory.tscn" id="7_ylwvt"]
+[ext_resource type="FontFile" uid="uid://4jxi61jcsc2c" path="res://assets/fonts/groundhog.ttf" id="8_vhi7h"]
 [ext_resource type="PackedScene" uid="uid://b7bcawpls2ixa" path="res://scenes/transitions/transition_circle.tscn" id="9_bdsyy"]
 [ext_resource type="PackedScene" uid="uid://b75s2ac1rus2" path="res://scenes/objects/supply_crate.tscn" id="22_ei5jy"]
 
@@ -35,6 +36,13 @@ physics_layer_0/collision_layer = 33
 custom_data_layer_0/name = "particle_color"
 custom_data_layer_0/type = 20
 sources/0 = SubResource("TileSetAtlasSource_hpfpv")
+
+[sub_resource type="LabelSettings" id="LabelSettings_7exj4"]
+line_spacing = 0.0
+font = ExtResource("8_vhi7h")
+font_size = 12
+outline_size = 6
+outline_color = Color(0.08235294, 0.039215688, 0.20392157, 1)
 
 [node name="Game Debug" type="Node2D" unique_id=1078131783]
 
@@ -70,6 +78,18 @@ camera = NodePath("../Camera")
 
 [node name="SupplyCrate" parent="Objects/Containers" unique_id=1001209663 instance=ExtResource("22_ei5jy")]
 position = Vector2(-56, -6)
+
+[node name="TutorialText" type="Node2D" parent="." unique_id=1192906602]
+
+[node name="Label" type="Label" parent="TutorialText" unique_id=1757529170]
+offset_left = -106.0
+offset_top = -45.0
+offset_right = -3.0
+offset_bottom = -4.0
+text = "WEAPONS HERE
+⬇ "
+label_settings = SubResource("LabelSettings_7exj4")
+horizontal_alignment = 1
 
 [node name="HUD" parent="." unique_id=465990537 node_paths=PackedStringArray("player", "enemy") instance=ExtResource("4_1s6p4")]
 visible = false
