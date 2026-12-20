@@ -246,6 +246,16 @@ func slot_to_pos(slot: Vector2) -> Vector2:
 	return slot * SLOT_SIZE
 
 
+func get_container_weight() -> float:
+	if container_grid == null:
+		return 0.0
+
+	var weight := 0.0
+	for item in container_grid.items:
+		weight += item.weight * item.count
+	return weight
+
+
 func reset_inventory() -> void:
 	player_grid.clear()
 	container_grid = null

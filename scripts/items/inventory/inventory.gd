@@ -14,20 +14,22 @@ var im := ItemManager
 
 var showing_container := false
 
-@onready var slots_container: GridContainer = $InventoryContainer/SlotsContainer
-@onready var items_container: Control = $InventoryContainer/ItemsContainer
+@onready var slots_container: GridContainer = %SlotsContainer
+@onready var items_container: Control = %ItemsContainer
 
 @onready var equipment_layout: TextureRect = %EquipmentLayout
 @onready var equipment_container: Control = %EquipmentContainer
+@onready var equipment_label: Label = %EquipmentLabel
 
 @onready var container_view: Control = %ContainerView
 @onready var container_label: Label = %ContainerLabel
 @onready var container_items: Control = %ContainerItemsContainer
-@onready var container_slots: GridContainer = $InventoryContainer/ContainerView/ContainerSlots
+@onready var container_slots: GridContainer = %ContainerSlots
 
 @onready var context_menu: Control = $ContextMenu
 
-@onready var weight_label: Label = $InventoryContainer/WeightLabel
+@onready var weight_label: Label = %WeightLabel
+@onready var container_weight_label: Label = %ContainerWeightLabel
 
 
 func _ready() -> void:
@@ -49,6 +51,7 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
+	# player inventory weight label
 	weight_label.text = "[%s/%skg]" % [sm.inventory_weight, sm.max_weight]
 	var weight_percent: float = sm.inventory_weight / sm.max_weight
 	var weight_label_color: Color
@@ -59,6 +62,9 @@ func _process(_delta: float) -> void:
 	else:
 		weight_label_color = Color("#3cffae")
 	weight_label.modulate = weight_label_color
+
+	# container weight label
+	container_weight_label.text = "[%skg]" % im.get_container_weight()
 
 	# check for hovers
 	var inv_pos: Vector2 = items_container.global_position
@@ -94,6 +100,7 @@ func toggle_inventory(standard_view := true) -> void:
 
 	equipment_layout.visible = standard_view and visible
 	equipment_container.visible = standard_view and visible
+	equipment_label.visible = standard_view and visible
 
 	container_view.visible = not standard_view and visible
 

@@ -53,7 +53,7 @@ var unload_time := 0.0
 
 var ammo_sfx_running := false
 
-@onready var inventory: CanvasLayer = get_node("../../../")
+@onready var inventory: CanvasLayer = get_tree().get_first_node_in_group("unique_inventory")
 @onready var tooltip: PanelContainer = inventory.get_node("./Tooltip")
 @onready var slot_preview: ColorRect = inventory.get_node("./InventoryContainer/ItemSlotPreview")
 

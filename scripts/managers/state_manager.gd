@@ -10,6 +10,8 @@ enum PlayerStatus {
 	OVERWEIGHT,
 }
 
+var im := ItemManager
+
 # player stats
 var health := 100.0
 var max_health := 100.0
