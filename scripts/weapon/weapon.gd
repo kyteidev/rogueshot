@@ -850,7 +850,8 @@ func _set_attachment_stats() -> void:
 
 				type.TACTICAL:
 					if attachment_stats is GripData:
-						_apply_spread_mult(attachment)
+						_apply_h_recoil_mult(attachment)
+						_apply_v_recoil_mult(attachment)
 						_apply_ads_time_mult(attachment)
 
 				type.STOCK:
