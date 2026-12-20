@@ -938,7 +938,7 @@ func _apply_h_recoil_mult(attachment: ItemData) -> void:
 	var attachment_stats: AttachmentTypeData = attachment.type_data.type_data
 	h_recoil_multiplier = _set_attachment_stat_with_mult(
 		attachment,
-		attachment_stats.h_recoil_mutliplier,
+		attachment_stats.h_recoil_multiplier,
 		h_recoil_multiplier,
 	)
 
@@ -947,7 +947,7 @@ func _apply_v_recoil_mult(attachment: ItemData) -> void:
 	var attachment_stats: AttachmentTypeData = attachment.type_data.type_data
 	v_recoil_multiplier = _set_attachment_stat_with_mult(
 		attachment,
-		attachment_stats.v_recoil_mutliplier,
+		attachment_stats.v_recoil_multiplier,
 		v_recoil_multiplier,
 	)
 
