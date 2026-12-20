@@ -21,8 +21,7 @@ position = Vector2(18, -1.5)
 position = Vector2(0, -1.5)
 
 [node name="Magazine" type="Sprite2D" parent="." unique_id=321364989]
-visible = false
-position = Vector2(6.5, 3)
+position = Vector2(6.5, 2.5)
 texture = ExtResource("4_32jl1")
 
 [node name="BarrelHeatLight" type="PointLight2D" parent="." unique_id=654047028]
