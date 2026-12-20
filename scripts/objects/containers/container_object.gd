@@ -12,10 +12,13 @@ func _ready() -> void:
 
 	_create_grid()
 	# place starting items
-	for item in container_data.starting_items:
-		var slot: Vector2i = grid.find_free_slot(item)
-		if slot != Vector2i(-1, -1):
-			grid.place_item(item, slot)
+	for slot: Vector2i in container_data.starting_items.keys():
+		var item: ItemData = container_data.starting_items.get(slot)
+		item = item.duplicate(true)
+		if not grid.place_item(item, slot):
+			slot = grid.find_free_slot(item)
+			if slot != Vector2i(-1, -1):
+				grid.place_item(item, slot)
 
 
 func open_container() -> void:
