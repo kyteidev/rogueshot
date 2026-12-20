@@ -31,7 +31,6 @@ var prev_slot: Vector2i
 var prev_pos: Vector2
 var prev_rotated := false
 
-var prev_hovered_item: InventoryItem
 var prev_mag_attached := false
 var prev_drag := false
 
@@ -52,6 +51,8 @@ var load_time := 0.0
 var unload_time := 0.0
 
 var ammo_sfx_running := false
+
+var showing_tooltip := false
 
 @onready var inventory: CanvasLayer = get_tree().get_first_node_in_group("unique_inventory")
 @onready var tooltip: PanelContainer = inventory.get_node("./Tooltip")
@@ -94,9 +95,11 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if not sm.inventory_open:
+		_hide_tooltip()
 		return
 
 	if not visible or overlay.visible:
+		_hide_tooltip()
 		tooltip_timer.stop()
 		mouse_hovered = false
 		prev_drag = false
@@ -184,7 +187,10 @@ func _process(_delta: float) -> void:
 				im.context_menu_item = self
 
 		# tooltip timer stuff idk
-		if tooltip_timer.time_left == 0.0:
+		if (
+			tooltip_timer.time_left == 0.0 and not mouse_dragging
+			and not im.context_menu_open and not showing_tooltip
+		):
 			tooltip_timer.start()
 	else:
 		mouse_hovered = false
@@ -193,10 +199,7 @@ func _process(_delta: float) -> void:
 			im.hovered_item = null
 
 		tooltip_timer.stop()
-		if im.hovered_item != prev_hovered_item:
-			tooltip.hide_tooltip()
-
-			prev_hovered_item = im.hovered_item
+		_hide_tooltip()
 
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and mouse_dragging:
 		pos_set = false
@@ -230,7 +233,8 @@ func _input(event: InputEvent) -> void:
 					mouse_offset = get_global_mouse_position() - global_position
 					move_to_front()
 
-					tooltip.hide_tooltip()
+					tooltip_timer.stop()
+					_hide_tooltip()
 				elif event.is_released():
 					if not pos_set:
 						_release_item()
@@ -765,13 +769,14 @@ func _can_stack_with(item: ItemData) -> bool:
 
 
 func _on_tooltip_timer_timeout() -> void:
-	if tooltip.visible:
+	if tooltip.visible or not mouse_hovered or mouse_dragging or im.context_menu_open:
 		return
 
 	var mouse_pos: Vector2 = get_global_mouse_position()
 	tooltip.global_position = mouse_pos
 	tooltip.move_to_front()
 	tooltip.show_tooltip(data)
+	showing_tooltip = true
 
 
 func _item_type_logic() -> void:
@@ -816,6 +821,12 @@ func _finish_unload() -> void:
 
 func _refresh_icon() -> void:
 	icon.texture = WeaponComposer.get_texture(data, data.type_data.mag_attached)
+
+
+func _hide_tooltip() -> void:
+	if showing_tooltip:
+		showing_tooltip = false
+		tooltip.hide_tooltip()
 
 
 func _ammo_load_sfx() -> void:
