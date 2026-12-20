@@ -106,6 +106,7 @@ var max_range: float:
 
 var kick := 0.0
 var kick_recovery := 0.0
+var kick_multiplier := 1.0
 
 var hipfire_spread := 0.0
 var ads_spread := 0.0
@@ -603,7 +604,7 @@ func _fire_weapon() -> void:
 		var spread_per_shot: float = ads_spread if ads else hipfire_spread
 		var max_spread: float = max_ads_spread if ads else max_hipfire_spread
 		current_spread = min(current_spread + spread_per_shot, max_spread)
-		kick_offset = min(kick_offset + kick, kick * 2.0)
+		kick_offset = min(kick_offset + kick * kick_multiplier, kick * 2.0)
 
 		# apply recoil
 		reticle.apply_recoil(current_weapon.global_rotation, h_recoil, v_recoil)
@@ -805,6 +806,7 @@ func _set_attachment_stats() -> void:
 	sound_multiplier = 1.0
 	muzzle_flash_multiplier = 1.0
 	smoke_multiplier = 1.0
+	kick_multiplier = 1.0
 	attachment_damage_multiplier = 1.0
 	attachment_range_multiplier = 1.0
 	attachment_spread_multiplier = 1.0
@@ -824,62 +826,99 @@ func _set_attachment_stats() -> void:
 					sm.min_magnification = attachment_stats.min_magnification
 					sm.max_magnification = attachment_stats.max_magnification
 
-					attachment_spread_multiplier = _set_attachment_stat_with_mult(
-						attachment,
-						attachment_stats.spread_multiplier,
-						attachment_spread_multiplier,
-					)
+					_apply_spread_mult(attachment)
 
 				type.MUZZLE:
 					# states
 					if attachment_stats is SuppressorData:
 						suppressor_attached = true
 
-					sound_multiplier = _set_attachment_stat_with_mult(
-						attachment,
-						attachment_stats.sound_multiplier,
-						sound_multiplier,
-					)
-					muzzle_flash_multiplier = _set_attachment_stat_with_mult(
-						attachment,
-						attachment_stats.muzzle_flash_multiplier,
-						muzzle_flash_multiplier,
-					)
-					smoke_multiplier = _set_attachment_stat_with_mult(
-						attachment,
-						attachment_stats.smoke_multiplier,
-						smoke_multiplier,
-					)
-					attachment_damage_multiplier = _set_attachment_stat_with_mult(
-						attachment,
-						attachment_stats.damage_multiplier,
-						attachment_damage_multiplier,
-					)
-					attachment_range_multiplier = _set_attachment_stat_with_mult(
-						attachment,
-						attachment_stats.range_multiplier,
-						attachment_range_multiplier,
-					)
-					attachment_spread_multiplier = _set_attachment_stat_with_mult(
-						attachment,
-						attachment_stats.spread_multiplier,
-						attachment_spread_multiplier,
-					)
+					_apply_sound_mult(attachment)
+					_apply_muzzle_flash_mult(attachment)
+					_apply_smoke_mult(attachment)
+					_apply_damage_mult(attachment)
+					_apply_range_mult(attachment)
+					_apply_spread_mult(attachment)
 
 				type.TACTICAL:
 					if attachment_stats is GripData:
-						attachment_spread_multiplier = _set_attachment_stat_with_mult(
-							attachment,
-							attachment_stats.spread_multiplier,
-							attachment_spread_multiplier,
-						)
-						ads_time_multiplier = _set_attachment_stat_with_mult(
-							attachment,
-							attachment_stats.ads_time_multiplier,
-							ads_time_multiplier,
-						)
+						_apply_spread_mult(attachment)
+						_apply_ads_time_mult(attachment)
+
 				type.STOCK:
-					pass
+					_apply_ads_time_mult(attachment)
+
+
+func _apply_sound_mult(attachment: ItemData) -> void:
+	var attachment_stats: AttachmentTypeData = attachment.type_data.type_data
+	sound_multiplier = _set_attachment_stat_with_mult(
+		attachment,
+		attachment_stats.sound_multiplier,
+		sound_multiplier,
+	)
+
+
+func _apply_muzzle_flash_mult(attachment: ItemData) -> void:
+	var attachment_stats: AttachmentTypeData = attachment.type_data.type_data
+	muzzle_flash_multiplier = _set_attachment_stat_with_mult(
+		attachment,
+		attachment_stats.muzzle_flash_multiplier,
+		muzzle_flash_multiplier,
+	)
+
+
+func _apply_smoke_mult(attachment: ItemData) -> void:
+	var attachment_stats: AttachmentTypeData = attachment.type_data.type_data
+	smoke_multiplier = _set_attachment_stat_with_mult(
+		attachment,
+		attachment_stats.smoke_multiplier,
+		smoke_multiplier,
+	)
+
+
+func _apply_damage_mult(attachment: ItemData) -> void:
+	var attachment_stats: AttachmentTypeData = attachment.type_data.type_data
+	attachment_damage_multiplier = _set_attachment_stat_with_mult(
+		attachment,
+		attachment_stats.damage_multiplier,
+		attachment_damage_multiplier,
+	)
+
+
+func _apply_range_mult(attachment: ItemData) -> void:
+	var attachment_stats: AttachmentTypeData = attachment.type_data.type_data
+	attachment_range_multiplier = _set_attachment_stat_with_mult(
+		attachment,
+		attachment_stats.range_multiplier,
+		attachment_range_multiplier,
+	)
+
+
+func _apply_spread_mult(attachment: ItemData) -> void:
+	var attachment_stats: AttachmentTypeData = attachment.type_data.type_data
+	attachment_spread_multiplier = _set_attachment_stat_with_mult(
+		attachment,
+		attachment_stats.spread_multiplier,
+		attachment_spread_multiplier,
+	)
+
+
+func _apply_ads_time_mult(attachment: ItemData) -> void:
+	var attachment_stats: AttachmentTypeData = attachment.type_data.type_data
+	ads_time_multiplier = _set_attachment_stat_with_mult(
+		attachment,
+		attachment_stats.ads_time_multiplier,
+		ads_time_multiplier,
+	)
+
+
+func _set_attachment_stat_with_mult(
+	attachment: ItemData,
+	base_mult: float,
+	orig_mult: float,
+) -> float:
+	var weight: float = clamp(attachment.durability / ATTACHMENT_DURA_THRESHOLD, 0.0, 1.0) ** 3.0
+	return lerp(1.0, base_mult, weight) * orig_mult
 
 
 func _set_ammo_mag_data() -> void:
@@ -1023,12 +1062,3 @@ func _start_unjam(weapon: ItemData) -> void:
 			status_label.hide_status_label(),
 		CONNECT_ONE_SHOT,
 	)
-
-
-func _set_attachment_stat_with_mult(
-	attachment: ItemData,
-	base_mult: float,
-	orig_mult: float,
-) -> float:
-	var weight: float = clamp(attachment.durability / ATTACHMENT_DURA_THRESHOLD, 0.0, 1.0) ** 3.0
-	return lerp(1.0, base_mult, weight) * orig_mult
