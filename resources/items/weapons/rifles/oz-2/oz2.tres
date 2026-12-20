@@ -21,10 +21,10 @@ attachment_anchors = Dictionary[int, Vector2]({
 3: Vector2(89, 108)
 })
 attachment_mounts = Dictionary[int, Vector2]({
-0: Vector2(15, 3),
-1: Vector2(29, 6.5),
-2: Vector2(6, 7),
-3: Vector2(28, 8)
+0: Vector2(12, 3),
+1: Vector2(26, 6.5),
+2: Vector2(5, 6.5),
+3: Vector2(25, 8)
 })
 metadata/_custom_type_script = "uid://fn8hix2hcrvm"
 

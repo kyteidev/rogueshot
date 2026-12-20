@@ -13,6 +13,8 @@
 [ext_resource type="Script" uid="uid://coqypqa0006b" path="res://scripts/items/item_data.gd" id="9_7exj4"]
 [ext_resource type="PackedScene" uid="uid://b7bcawpls2ixa" path="res://scenes/transitions/transition_circle.tscn" id="9_bdsyy"]
 [ext_resource type="Resource" uid="uid://bmy83vo20nhcq" path="res://resources/items/attachments/stocks/tactical_stock_mk1.tres" id="12_sm6th"]
+[ext_resource type="Resource" uid="uid://bhqs1g8tg0jpo" path="res://resources/items/attachments/stocks/oz2_stock.tres" id="14_ai2no"]
+[ext_resource type="Resource" uid="uid://dnsl2swq8owc7" path="res://resources/items/weapons/rifles/oz-2/oz2.tres" id="15_e8gd3"]
 [ext_resource type="PackedScene" uid="uid://b75s2ac1rus2" path="res://scenes/objects/supply_crate.tscn" id="22_ei5jy"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hpfpv"]
@@ -101,7 +103,7 @@ enemy = NodePath("../Enemy")
 [node name="Inventory" parent="." unique_id=1946403224 node_paths=PackedStringArray("reticle") instance=ExtResource("7_ylwvt")]
 visible = false
 reticle = NodePath("../Reticle")
-starting_items = Array[ExtResource("9_7exj4")]([ExtResource("12_sm6th")])
+starting_items = Array[ExtResource("9_7exj4")]([ExtResource("12_sm6th"), ExtResource("15_e8gd3"), ExtResource("14_ai2no")])
 
 [node name="PauseManu" parent="." unique_id=1248834952 node_paths=PackedStringArray("reticle", "inventory") instance=ExtResource("5_d1y6d")]
 visible = false
