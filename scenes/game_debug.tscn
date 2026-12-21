@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cpx0iw07qf2bi" path="res://scenes/characters/player.tscn" id="1_6rfd2"]
 [ext_resource type="PackedScene" uid="uid://7bm071w04gnc" path="res://scenes/background.tscn" id="1_hpfpv"]
+[ext_resource type="PackedScene" uid="uid://d4i4h4cslkbef" path="res://scenes/crt_layer.tscn" id="1_tab0p"]
 [ext_resource type="Texture2D" uid="uid://hop8m0c1ubuo" path="res://assets/sprites/world/environment/world-tileset.png" id="2_17cyv"]
 [ext_resource type="Script" uid="uid://ffbt8aq075s4" path="res://scripts/camera.gd" id="3_2wr2m"]
 [ext_resource type="PackedScene" uid="uid://c7lkx746oul73" path="res://scenes/characters/enemy.tscn" id="3_ex044"]
@@ -53,6 +54,8 @@ outline_size = 6
 outline_color = Color(0.08235294, 0.039215688, 0.20392157, 1)
 
 [node name="Game Debug" type="Node2D" unique_id=1078131783]
+
+[node name="CRTLayer" parent="." unique_id=1918871881 instance=ExtResource("1_tab0p")]
 
 [node name="Background" parent="." unique_id=1305377215 instance=ExtResource("1_hpfpv")]
 

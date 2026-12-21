@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://by78hotd4ovup" path="res://scripts/menus/main_menu.gd" id="1_8r73w"]
 [ext_resource type="FontFile" uid="uid://4jxi61jcsc2c" path="res://assets/fonts/groundhog.ttf" id="1_xqga4"]
+[ext_resource type="PackedScene" uid="uid://d4i4h4cslkbef" path="res://scenes/crt_layer.tscn" id="2_1hnlc"]
 [ext_resource type="Texture2D" uid="uid://2u0tpos1jicx" path="res://assets/sprites/background/Layer1.png" id="2_imvie"]
 [ext_resource type="Texture2D" uid="uid://b5rmpryo0bohx" path="res://assets/sprites/background/Layer2.png" id="3_ng0o5"]
 [ext_resource type="Texture2D" uid="uid://d3rebiiaue1hy" path="res://assets/sprites/background/Layer3.png" id="4_8r73w"]
@@ -25,6 +26,8 @@ font_color = Color(0.99215686, 0.94509804, 1, 1)
 
 [node name="MainMenu" type="CanvasLayer" unique_id=1172912784]
 script = ExtResource("1_8r73w")
+
+[node name="CRTLayer" parent="." unique_id=1918871881 instance=ExtResource("2_1hnlc")]
 
 [node name="BackgroundSky" type="TextureRect" parent="." unique_id=1624108880]
 anchors_preset = 15
