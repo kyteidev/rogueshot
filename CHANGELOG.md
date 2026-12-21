@@ -1,3 +1,36 @@
+v0.1.0-dev.11
+- added supply crates (container objects)
+- added magnification stats for optics' tooltips
+- added OZ-1 assault rifle
+- added label indicating the supply crate has weapons
+- added tactical stock mk 1
+- added OZ-2 stock, splitting base OZ-2 and its stock
+- fixed web export audio being wrong for suppressed gunshots
+- fixed equipped item not highlighted when replacing with another item
+- fixed crash when removing nonexistent item
+- fixed item drop from inventory by dragging being inconsistent
+- fixed item duplication bug when unequipping item while inventory is full
+- fixed inventory weight not updated correctly when picking up item that is merged with existing stack
+- fixed incorrect weight of 9x19 and 5.56mm ammo
+- fixed item weight not updated correctly when unloading item instantly from container
+- fixed item weight sometimes being added when loading items
+- fixed item rotation state incorrect when getting snapped back if rotated during drag
+- fixed correct_equipment_slot state sometimes being incorrect
+- fixed item not snapping back when replacing item which doesn't fit back in inventory
+- fixed stale container_full state
+- fixed dragged_item state can sometimes be set to null when it's not supposed to
+- fixed reset_inventory not resetting all values
+- fixed item could be rotated twice when pressing keybind once when multiple input events are fired
+- fixed inventory item icon rotation messing up icon position
+- made debug items appear in supply crate instead of inventory
+- made grips reduce recoil instead of spread
+- tweaked OZ-2 pivot point
+- tweaked world item scale of MRS-3B red dot
+- tweaked OZ-2 stats
+- tweaked enemy weapon pivot point
+- tweaked inventory layout to be neater and have consistent spacing
+
+
 v0.1.0-dev.10
 - added ability to close context menu by pressing escape key
 - added optic zoom functionality
