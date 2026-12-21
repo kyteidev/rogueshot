@@ -82,34 +82,34 @@ grow_vertical = 2
 
 [node name="StockSlot" parent="AttachmentContainer" unique_id=1545670477 instance=ExtResource("4_j121o")]
 layout_mode = 0
-offset_left = 1.0
+offset_left = 8.0
 offset_top = 83.0
-offset_right = 35.0
+offset_right = 42.0
 offset_bottom = 101.0
 scale = Vector2(1.5, 1.5)
 
 [node name="OpticSlot" parent="AttachmentContainer" unique_id=893033594 instance=ExtResource("4_j121o")]
 layout_mode = 0
 offset_left = 68.0
-offset_top = 53.0
+offset_top = 52.0
 offset_right = 102.0
-offset_bottom = 71.0
+offset_bottom = 70.0
 scale = Vector2(1.5, 1.5)
 
 [node name="MuzzleSlot" parent="AttachmentContainer" unique_id=1325646223 instance=ExtResource("4_j121o")]
 layout_mode = 0
-offset_left = 144.0
+offset_left = 138.0
 offset_top = 83.0
-offset_right = 178.0
+offset_right = 172.0
 offset_bottom = 101.0
 scale = Vector2(1.5, 1.5)
 
 [node name="TacticSlot" parent="AttachmentContainer" unique_id=1962508766 instance=ExtResource("4_j121o")]
 layout_mode = 0
-offset_left = 89.0
-offset_top = 108.0
-offset_right = 123.0
-offset_bottom = 126.0
+offset_left = 86.0
+offset_top = 106.0
+offset_right = 120.0
+offset_bottom = 124.0
 scale = Vector2(1.5, 1.5)
 
 [node name="BackButton" type="Button" parent="." unique_id=1887772970]

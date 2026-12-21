@@ -35,7 +35,7 @@ func _ready() -> void:
 func show_weapon_info(weapon: ItemData) -> void:
 	# clear possible existing slots from another weapon
 	hide_weapon_info()
-
+	print(weapon.id)
 	# generate slots
 	var attachment_anchors: Dictionary[AttachmentData.AttachmentType, Vector2] = weapon \
 			.type_data \
@@ -44,6 +44,7 @@ func show_weapon_info(weapon: ItemData) -> void:
 		var attachment_slot: AttachmentSlot = ATTACHMENT_SLOT_SCENE.instantiate()
 		attachment_slot.slot_type = slot
 		attachment_slot.global_position = attachment_anchors[slot]
+		print(attachment_anchors[slot])
 		attachment_container.add_child(attachment_slot)
 
 		# takes into account 1px border (1.5px in godot after scaling)

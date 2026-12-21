@@ -15,10 +15,10 @@ weapon_stats = ExtResource("5_jhsau")
 weapon_scene = ExtResource("6_me370")
 loaded_icon = ExtResource("3_jhsau")
 attachment_anchors = Dictionary[int, Vector2]({
-0: Vector2(68, 53),
-1: Vector2(144, 83),
-2: Vector2(1, 83),
-3: Vector2(89, 108)
+0: Vector2(68, 52),
+1: Vector2(138, 83),
+2: Vector2(8, 83),
+3: Vector2(86, 106)
 })
 attachment_mounts = Dictionary[int, Vector2]({
 0: Vector2(12, 3),
