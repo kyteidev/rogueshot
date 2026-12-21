@@ -246,6 +246,20 @@ layout_mode = 2
 script = ExtResource("10_muvh2")
 setting_key = "crt_filter"
 
+[node name="OptionCRTDiscoloration¨" type="HBoxContainer" parent="TabsContainer/Video/ScrollContainer/OptionsContainer" unique_id=550997768]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabsContainer/Video/ScrollContainer/OptionsContainer/OptionCRTDiscoloration¨" unique_id=1204438781]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "CRT Discoloration"
+label_settings = ExtResource("9_gjmye")
+
+[node name="CheckButton" type="CheckButton" parent="TabsContainer/Video/ScrollContainer/OptionsContainer/OptionCRTDiscoloration¨" unique_id=1157534782]
+layout_mode = 2
+script = ExtResource("10_muvh2")
+setting_key = "crt_discoloration"
+
 [node name="Audio" type="Control" parent="TabsContainer" unique_id=390435501]
 visible = false
 layout_mode = 2

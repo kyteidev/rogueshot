@@ -23,7 +23,7 @@ func _ready() -> void:
 	# layer 1: options
 	options = [
 		{ "camera_shake": true, "particles": true },
-		{ "crt_filter": true },
+		{ "crt_filter": true, "crt_discoloration": false },
 		{ "master_volume": 100.0, "bgm": true, "sfx": true },
 		# keybinds are managed independently in option_keybind_button.gd
 		# this is for displaying the keybind in options menu
