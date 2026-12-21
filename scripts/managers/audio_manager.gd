@@ -15,8 +15,9 @@ func _ready() -> void:
 	_load_folder(SFX_PATH)
 
 	om.option_changed.connect(
-		func() -> void:
-			master_volume = om.get_option("master_volume"),
+		func(option: String) -> void:
+			if option == "master_volume":
+				master_volume = om.get_option("master_volume"),
 	)
 
 

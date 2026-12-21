@@ -1,6 +1,8 @@
 extends Node
 
-signal option_changed
+signal option_changed(option: String)
+# for telling options buttons and stuff to apply settings and write to save file
+# not for detecting when options have changed
 @warning_ignore("unused_signal")
 signal options_applied
 
@@ -11,13 +13,6 @@ enum Category {
 	CONTROLS,
 }
 
-var camera_shake := true
-var particles := true
-
-var master_volume := 100.0
-var bgm := true
-var sfx := true
-
 var options: Array
 
 
@@ -27,9 +22,9 @@ func _ready() -> void:
 	# 		-> 0: gameplay, 1: video, 2: audio, 3: controls
 	# layer 1: options
 	options = [
-		{ "camera_shake": camera_shake, "particles": particles },
-		{ "lorem ipsum": false },
-		{ "master_volume": master_volume, "bgm": bgm, "sfx": sfx },
+		{ "camera_shake": true, "particles": true },
+		{ "crt_filter": true },
+		{ "master_volume": 100.0, "bgm": true, "sfx": true },
 		# keybinds are managed independently in option_keybind_button.gd
 		# this is for displaying the keybind in options menu
 		{
@@ -100,4 +95,4 @@ func set_option(option: String, value: Variant) -> void:
 		if category.has(option):
 			category[option] = value
 			break
-	option_changed.emit()
+	option_changed.emit(option)

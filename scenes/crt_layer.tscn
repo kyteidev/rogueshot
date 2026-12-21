@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://d4i4h4cslkbef"]
 
 [ext_resource type="Shader" uid="uid://c1c77u5h63uom" path="res://shaders/crt.gdshader" id="1_ns1rk"]
+[ext_resource type="Script" uid="uid://c5udpvowt73s3" path="res://scripts/crt_layer.gd" id="1_uweye"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_oq0bc"]
 shader = ExtResource("1_ns1rk")
@@ -13,9 +14,9 @@ shader_parameter/grille_opacity = 0.150000007125
 shader_parameter/roll = true
 shader_parameter/roll_speed = 3.0
 shader_parameter/roll_size = 40.0000019
-shader_parameter/roll_variation = 1.8000000822401199
+shader_parameter/roll_variation = 1.80000008224012
 shader_parameter/distort_intensity = 0.0030000001425
-shader_parameter/aberration = 0.010000047974999982
+shader_parameter/aberration = 0.01000004797499998
 shader_parameter/noise_opacity = 0.10000000475
 shader_parameter/noise_speed = 5.0
 shader_parameter/static_noise_intensity = 0.06
@@ -28,6 +29,7 @@ shader_parameter/vignette_opacity = 0.50000002375
 
 [node name="CRTLayer" type="CanvasLayer" unique_id=1918871881]
 layer = 99999
+script = ExtResource("1_uweye")
 
 [node name="CRT" type="ColorRect" parent="." unique_id=518841803]
 z_index = 4096

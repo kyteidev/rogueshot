@@ -232,17 +232,19 @@ grow_vertical = 2
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="lorem ipsum" type="HBoxContainer" parent="TabsContainer/Video/ScrollContainer/OptionsContainer" unique_id=1102374291]
+[node name="OptionCRT" type="HBoxContainer" parent="TabsContainer/Video/ScrollContainer/OptionsContainer" unique_id=1102374291]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="TabsContainer/Video/ScrollContainer/OptionsContainer/lorem ipsum" unique_id=2070991208]
+[node name="Label" type="Label" parent="TabsContainer/Video/ScrollContainer/OptionsContainer/OptionCRT" unique_id=2070991208]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "lorem ipsum"
+text = "CRT Filter"
 label_settings = ExtResource("9_gjmye")
 
-[node name="CheckButton" type="CheckButton" parent="TabsContainer/Video/ScrollContainer/OptionsContainer/lorem ipsum" unique_id=581891719]
+[node name="CheckButton" type="CheckButton" parent="TabsContainer/Video/ScrollContainer/OptionsContainer/OptionCRT" unique_id=581891719]
 layout_mode = 2
+script = ExtResource("10_muvh2")
+setting_key = "crt_filter"
 
 [node name="Audio" type="Control" parent="TabsContainer" unique_id=390435501]
 visible = false
