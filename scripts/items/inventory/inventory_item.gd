@@ -44,6 +44,8 @@ var unload_item: ItemData
 
 var item_count: int = 0
 
+var orig_z_index: int
+
 # maybe keep separate load and unload times for clarity
 var loading_item := false
 var unloading_item := false
@@ -78,6 +80,8 @@ var showing_tooltip := false
 
 
 func _ready() -> void:
+	orig_z_index = z_index
+
 	sm.weapon_info_panel_toggled.connect(
 		func(on: bool) -> void:
 			# for showinbg/hiding equipped weapon
@@ -213,6 +217,11 @@ func _process(_delta: float) -> void:
 
 	if not im.context_menu_open:
 		_update_hover_visual()
+
+	# make inventory item appear on top when dragging
+	z_index = orig_z_index
+	if mouse_dragging:
+		z_index += 1
 
 
 func _input(event: InputEvent) -> void:
