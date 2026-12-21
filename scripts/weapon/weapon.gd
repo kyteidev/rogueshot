@@ -1,5 +1,31 @@
 extends Node2D
 
+enum Stat {
+	DAMAGE,
+	RANGE,
+	SPREAD,
+	KICK,
+	H_RECOIL,
+	V_RECOIL,
+	ADS_TIME,
+	SOUND,
+	MUZZLE_FLASH,
+	SMOKE,
+}
+
+const STAT_PROPERTIES: Dictionary[Stat, StringName] = {
+	Stat.DAMAGE: &"damage_multiplier",
+	Stat.RANGE: &"range_multiplier",
+	Stat.SPREAD: &"spread_multiplier",
+	Stat.KICK: &"kick_multiplier",
+	Stat.H_RECOIL: &"h_recoil_multiplier",
+	Stat.V_RECOIL: &"v_recoil_multiplier",
+	Stat.ADS_TIME: &"ads_time_multiplier",
+	Stat.SOUND: &"sound_multiplier",
+	Stat.MUZZLE_FLASH: &"muzzle_flash_multiplier",
+	Stat.SMOKE: &"smoke_multiplier",
+}
+
 const MAX_STAMINA_SPREAD_MULTIPLIER = 2.0
 const NO_AIM_SPREAD_MULTIPLIER = 2.0
 const MAX_DURA_SPREAD_MULTIPLIER = 2.0
@@ -32,6 +58,8 @@ const MAG_MOVE_AMOUNT = 3.0
 
 const ATTACHMENT_DURA_THRESHOLD = 50.0 # durability when attachment stats start to have less effect
 
+var mults: Dictionary[Stat, float] = { }
+
 var sm := StateManager
 var im := ItemManager
 var om := OptionsManager
@@ -59,12 +87,7 @@ var mag_orig_pos := Vector2.ZERO
 
 var smoke_amount: int
 
-var base_damage: float = 0:
-	set(value):
-		base_damage = value
-		sm.damage = value
-	get():
-		return base_damage * attachment_damage_multiplier
+var base_damage: float = 0.0
 var fire_rate: float = 0.0
 
 var ammo: int = 0:
@@ -90,36 +113,21 @@ var mags: int = 0:
 		mags = value
 		sm.mags = value
 
-# keep real value here, set value with mult applied to state manager for global access
-var effective_range: float:
-	set(value):
-		effective_range = value
-		sm.effective_range = value * attachment_range_multiplier
-	get():
-		return effective_range * attachment_range_multiplier
-var max_range: float:
-	set(value):
-		max_range = value
-		sm.max_range = value * attachment_range_multiplier
-	get():
-		return max_range * attachment_range_multiplier
+var effective_range := 0.0
+var max_range := 0.0
 
 var kick := 0.0
 var kick_recovery := 0.0
-var kick_multiplier := 1.0
 
 var hipfire_spread := 0.0
 var ads_spread := 0.0
 var max_hipfire_spread := 0.0
 var max_ads_spread := 0.0
 var spread_recovery := 0.0
-var spread_multiplier := 1.0
 var first_shot_spread_mult := 1.0
 
 var h_recoil: float
 var v_recoil: float
-var h_recoil_multiplier := 1.0
-var v_recoil_multiplier := 1.0
 
 var reload_time := 0.0
 var ads_time := 0.0
@@ -158,15 +166,6 @@ var unjamming := false
 # attachment equipped status
 # muzzle
 var suppressor_attached := false
-
-# some attachment stats stuff
-var ads_time_multiplier := 1.0
-var sound_multiplier := 1.0
-var muzzle_flash_multiplier := 1.0
-var smoke_multiplier := 1.0
-var attachment_damage_multiplier := 1.0
-var attachment_range_multiplier := 1.0
-var attachment_spread_multiplier := 1.0
 
 # format: weapon_name: { ammo, mags }
 var weapon_state: Dictionary = { }
@@ -275,7 +274,7 @@ func _physics_process(delta: float) -> void:
 	ads_progress = move_toward(
 		ads_progress,
 		target_ads_progress,
-		delta / (ads_time * ads_time_multiplier),
+		delta / (ads_time * _get_mult(Stat.ADS_TIME)),
 	)
 
 	var spread_per_shot: float = lerp(hipfire_spread, ads_spread, ads_progress)
@@ -291,7 +290,10 @@ func _physics_process(delta: float) -> void:
 	heat = max(heat - cooling_rate * delta, 0.0)
 	if om.get_option("particles"):
 		smoke.emitting = true if heat > 0.0 else false
-		smoke.amount = round(smoke_amount * smoke_multiplier)
+
+		var target_amount: int = max(1, round(smoke_amount * _get_mult(Stat.SMOKE)))
+		if smoke.amount != target_amount:
+			smoke.amount = target_amount
 
 		smoke.modulate.a = lerp(
 			smoke.modulate.a,
@@ -492,8 +494,15 @@ func get_spread_multiplier() -> float:
 	var mult := 1.0
 	mult *= lerp(1.0, MAX_STAMINA_SPREAD_MULTIPLIER, stamina_weight)
 	mult *= lerp(1.0, MAX_DURA_SPREAD_MULTIPLIER, durability_weight)
-	mult *= attachment_spread_multiplier
+	mult *= _get_mult(Stat.SPREAD)
+	if sm.not_aiming:
+		mult *= NO_AIM_SPREAD_MULTIPLIER
+
 	return mult
+
+
+func _get_mult(stat: Stat) -> float:
+	return mults.get(stat, 1.0)
 
 
 func _finish_reload() -> void:
@@ -578,15 +587,19 @@ func _fire_weapon() -> void:
 		bullet_instance.origin_pos = weapon_muzzle.global_position
 		bullet_instance.add_collision_exception_with(player)
 
-		bullet_instance.effective_range = effective_range
-		bullet_instance.max_range = max_range
+		bullet_instance.effective_range = sm.effective_range
+		bullet_instance.max_range = sm.max_range
 
 		bullet_instance.caliber = weapon_data.type_data.caliber
 
 		get_tree().root.add_child(bullet_instance)
 
 		# muzzle flash
-		muzzle_flash.fire(weapon_muzzle.global_position, global_rotation, muzzle_flash_multiplier)
+		muzzle_flash.fire(
+			weapon_muzzle.global_position,
+			global_rotation,
+			_get_mult(Stat.MUZZLE_FLASH),
+		)
 
 		# muzzle sparks
 		if om.get_option("particles"):
@@ -606,13 +619,15 @@ func _fire_weapon() -> void:
 		var spread_per_shot: float = ads_spread if ads else hipfire_spread
 		var max_spread: float = max_ads_spread if ads else max_hipfire_spread
 		current_spread = min(current_spread + spread_per_shot, max_spread)
-		kick_offset = min(kick_offset + kick * kick_multiplier, kick * 2.0)
+
+		var final_kick: float = kick * _get_mult(Stat.KICK)
+		kick_offset = min(kick_offset + final_kick, final_kick * 2.0)
 
 		# apply recoil
 		reticle.apply_recoil(
 			current_weapon.global_rotation,
-			h_recoil * h_recoil_multiplier,
-			v_recoil * v_recoil_multiplier,
+			h_recoil * _get_mult(Stat.H_RECOIL),
+			v_recoil * _get_mult(Stat.V_RECOIL),
 		)
 
 		# eject casing
@@ -715,7 +730,6 @@ func _equip_weapon(index: int) -> void:
 	reloading = false
 
 	speed_multiplier = 1.0
-	ads_speed_multiplier = 1.0
 
 	_update_reticle_style()
 	if weapon_index == -1:
@@ -804,161 +818,35 @@ func _set_attachment_stats() -> void:
 	var type_data: WeaponData = weapon_data.type_data
 
 	# reset attachment states
+	mults.clear()
 	suppressor_attached = false
 	sm.optic_attached = false
-
-	# reset weapon stats stuff
-	ads_time_multiplier = 1.0
-	sound_multiplier = 1.0
-	muzzle_flash_multiplier = 1.0
-	smoke_multiplier = 1.0
-	kick_multiplier = 1.0
-	h_recoil_multiplier = 1.0
-	v_recoil_multiplier = 1.0
-	attachment_damage_multiplier = 1.0
-	attachment_range_multiplier = 1.0
-	attachment_spread_multiplier = 1.0
+	suppressor_attached = false
+	sm.optic_attached = false
 
 	sm.min_magnification = 1.0
 	sm.max_magnification = 1.0
 
 	# do stuff for applying attachment stats
-	if type_data.attachments.size() > 0:
-		for attachment: ItemData in type_data.attachments.values():
-			var attachment_data: AttachmentData = attachment.type_data
-			var attachment_stats: AttachmentTypeData = attachment_data.type_data
-			var type := AttachmentData.AttachmentType
-			match attachment_data.type:
-				type.OPTIC:
-					sm.optic_attached = true
-					sm.min_magnification = attachment_stats.min_magnification
-					sm.max_magnification = attachment_stats.max_magnification
+	for attachment: ItemData in type_data.attachments.values():
+		var data: AttachmentData = attachment.type_data
+		var weight: float = clamp(attachment.durability / ATTACHMENT_DURA_THRESHOLD, 0.0, 1.0) ** 3.0
 
-					_apply_spread_mult(attachment)
+		if data.type == AttachmentData.AttachmentType.OPTIC:
+			sm.optic_attached = true
+			sm.min_magnification = data.type_data.min_magnification
+			sm.max_magnification = data.type_data.max_magnification
+		elif data.type_data is SuppressorData:
+			suppressor_attached = true
 
-				type.MUZZLE:
-					# states
-					if attachment_stats is SuppressorData:
-						suppressor_attached = true
+		for stat: Stat in STAT_PROPERTIES:
+			var value: Variant = data.get(STAT_PROPERTIES[stat])
+			if value != null:
+				mults[stat] = _get_mult(stat) * lerpf(1.0, value, weight)
 
-					_apply_sound_mult(attachment)
-					_apply_muzzle_flash_mult(attachment)
-					_apply_smoke_mult(attachment)
-					_apply_damage_mult(attachment)
-					_apply_range_mult(attachment)
-					_apply_spread_mult(attachment)
-
-				type.TACTICAL:
-					if attachment_stats is GripData:
-						_apply_h_recoil_mult(attachment)
-						_apply_v_recoil_mult(attachment)
-						_apply_ads_time_mult(attachment)
-
-				type.STOCK:
-					_apply_spread_mult(attachment)
-					_apply_h_recoil_mult(attachment)
-					_apply_v_recoil_mult(attachment)
-					_apply_kick_mult(attachment)
-					_apply_ads_time_mult(attachment)
-
-
-func _apply_sound_mult(attachment: ItemData) -> void:
-	var attachment_stats: AttachmentTypeData = attachment.type_data.type_data
-	sound_multiplier = _set_attachment_stat_with_mult(
-		attachment,
-		attachment_stats.sound_multiplier,
-		sound_multiplier,
-	)
-
-
-func _apply_muzzle_flash_mult(attachment: ItemData) -> void:
-	var attachment_stats: AttachmentTypeData = attachment.type_data.type_data
-	muzzle_flash_multiplier = _set_attachment_stat_with_mult(
-		attachment,
-		attachment_stats.muzzle_flash_multiplier,
-		muzzle_flash_multiplier,
-	)
-
-
-func _apply_smoke_mult(attachment: ItemData) -> void:
-	var attachment_stats: AttachmentTypeData = attachment.type_data.type_data
-	smoke_multiplier = _set_attachment_stat_with_mult(
-		attachment,
-		attachment_stats.smoke_multiplier,
-		smoke_multiplier,
-	)
-
-
-func _apply_damage_mult(attachment: ItemData) -> void:
-	var attachment_stats: AttachmentTypeData = attachment.type_data.type_data
-	attachment_damage_multiplier = _set_attachment_stat_with_mult(
-		attachment,
-		attachment_stats.damage_multiplier,
-		attachment_damage_multiplier,
-	)
-
-
-func _apply_range_mult(attachment: ItemData) -> void:
-	var attachment_stats: AttachmentTypeData = attachment.type_data.type_data
-	attachment_range_multiplier = _set_attachment_stat_with_mult(
-		attachment,
-		attachment_stats.range_multiplier,
-		attachment_range_multiplier,
-	)
-
-
-func _apply_spread_mult(attachment: ItemData) -> void:
-	var attachment_stats: AttachmentTypeData = attachment.type_data.type_data
-	attachment_spread_multiplier = _set_attachment_stat_with_mult(
-		attachment,
-		attachment_stats.spread_multiplier,
-		attachment_spread_multiplier,
-	)
-
-
-func _apply_ads_time_mult(attachment: ItemData) -> void:
-	var attachment_stats: AttachmentTypeData = attachment.type_data.type_data
-	ads_time_multiplier = _set_attachment_stat_with_mult(
-		attachment,
-		attachment_stats.ads_time_multiplier,
-		ads_time_multiplier,
-	)
-
-
-func _apply_kick_mult(attachment: ItemData) -> void:
-	var attachment_stats: AttachmentTypeData = attachment.type_data.type_data
-	kick_multiplier = _set_attachment_stat_with_mult(
-		attachment,
-		attachment_stats.kick_multiplier,
-		kick_multiplier,
-	)
-
-
-func _apply_h_recoil_mult(attachment: ItemData) -> void:
-	var attachment_stats: AttachmentTypeData = attachment.type_data.type_data
-	h_recoil_multiplier = _set_attachment_stat_with_mult(
-		attachment,
-		attachment_stats.h_recoil_multiplier,
-		h_recoil_multiplier,
-	)
-
-
-func _apply_v_recoil_mult(attachment: ItemData) -> void:
-	var attachment_stats: AttachmentTypeData = attachment.type_data.type_data
-	v_recoil_multiplier = _set_attachment_stat_with_mult(
-		attachment,
-		attachment_stats.v_recoil_multiplier,
-		v_recoil_multiplier,
-	)
-
-
-func _set_attachment_stat_with_mult(
-	attachment: ItemData,
-	base_mult: float,
-	orig_mult: float,
-) -> float:
-	var weight: float = clamp(attachment.durability / ATTACHMENT_DURA_THRESHOLD, 0.0, 1.0) ** 3.0
-	return lerp(1.0, base_mult, weight) * orig_mult
+	sm.damage = base_damage * _get_mult(Stat.DAMAGE)
+	sm.effective_range = effective_range * _get_mult(Stat.RANGE)
+	sm.max_range = max_range * _get_mult(Stat.RANGE)
 
 
 func _set_ammo_mag_data() -> void:

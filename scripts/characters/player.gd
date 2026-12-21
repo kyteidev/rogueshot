@@ -197,8 +197,7 @@ func _physics_process(delta: float) -> void:
 	var same_direction: bool = (direction == -1 and flipped) or (direction == 1 and not flipped)
 
 	# apply no aim multiplier if needed
-	if not same_direction:
-		weapon.spread_multiplier *= weapon.NO_AIM_SPREAD_MULTIPLIER
+	sm.not_aiming = not same_direction
 
 	# gravity and jump stretch
 	if not is_on_floor():

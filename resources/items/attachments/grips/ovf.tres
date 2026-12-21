@@ -4,22 +4,15 @@
 [ext_resource type="Texture2D" uid="uid://67i88a0n0x67" path="res://assets/sprites/items/weapons/attachments/grips/ovf.png" id="2_m75ca"]
 [ext_resource type="Texture2D" uid="uid://cyca7vrsnyd0d" path="res://assets/sprites/items/weapons/attachments/grips/ovf_overlay.png" id="2_yupc2"]
 [ext_resource type="Script" uid="uid://crndixljqmk8n" path="res://scripts/items/type_data/attachment_data.gd" id="3_m75ca"]
-[ext_resource type="Script" uid="uid://6luv3uorui1p" path="res://scripts/items/type_data/attachment_type_data/grip_data.gd" id="5_m75ca"]
-
-[sub_resource type="Resource" id="Resource_m75ca"]
-script = ExtResource("5_m75ca")
-h_recoil_multiplier = 0.9
-v_recoil_multiplier = 1.0
-ads_time_multiplier = 0.85
-metadata/_custom_type_script = "uid://6luv3uorui1p"
 
 [sub_resource type="Resource" id="Resource_tab0p"]
 script = ExtResource("3_m75ca")
 overlay_texture = ExtResource("2_yupc2")
 type = 3
-type_data = SubResource("Resource_m75ca")
 origin_point = Vector2(7, 0)
 compatible = Array[int]([2])
+h_recoil_multiplier = 0.9
+ads_time_multiplier = 0.85
 metadata/_custom_type_script = "uid://crndixljqmk8n"
 
 [resource]

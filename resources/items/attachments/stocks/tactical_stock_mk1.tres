@@ -4,24 +4,18 @@
 [ext_resource type="Texture2D" uid="uid://dvf6a0pj78avb" path="res://assets/sprites/items/weapons/attachments/stocks/tactical_stock_mk1.png" id="2_xkd5w"]
 [ext_resource type="Texture2D" uid="uid://b1clkf0w7wmog" path="res://assets/sprites/items/weapons/attachments/stocks/tactical_stock_mk1_overlay.png" id="3_w7c5f"]
 [ext_resource type="Script" uid="uid://crndixljqmk8n" path="res://scripts/items/type_data/attachment_data.gd" id="4_yyi5d"]
-[ext_resource type="Script" uid="uid://bpnjxo1rli6uu" path="res://scripts/items/type_data/attachment_type_data/stock_data.gd" id="5_yyi5d"]
-
-[sub_resource type="Resource" id="Resource_g363x"]
-script = ExtResource("5_yyi5d")
-spread_recovery_multiplier = 1.04
-h_recoil_multiplier = 0.9
-v_recoil_multiplier = 0.9
-kick_multiplier = 0.88
-ads_time_multiplier = 0.94
-metadata/_custom_type_script = "uid://bpnjxo1rli6uu"
 
 [sub_resource type="Resource" id="Resource_bmgfn"]
 script = ExtResource("4_yyi5d")
 overlay_texture = ExtResource("3_w7c5f")
 type = 2
-type_data = SubResource("Resource_g363x")
 origin_point = Vector2(9, 2.5)
 compatible = Array[int]([3, 2])
+spread_multiplier = 1.04
+kick_multiplier = 0.88
+h_recoil_multiplier = 0.9
+v_recoil_multiplier = 0.9
+ads_time_multiplier = 0.94
 metadata/_custom_type_script = "uid://crndixljqmk8n"
 
 [resource]

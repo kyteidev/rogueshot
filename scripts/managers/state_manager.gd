@@ -23,6 +23,7 @@ var max_ammo: int = 0
 var mags: int = 0
 
 var reloading := false
+var not_aiming := false
 
 var lost_health := false
 
