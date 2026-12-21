@@ -238,9 +238,9 @@ func grid_at(pos: Vector2) -> ItemGrid:
 
 func get_item_nodes() -> Array[Node]:
 	var nodes: Array[Node] = []
-	var inventory_items: Control = get_tree().get_first_node_in_group("unique_inventory_items")
+	var player_items: Control = get_tree().get_first_node_in_group("unique_inventory_items")
 	var container_items: Control = get_tree().get_first_node_in_group("unique_container_items")
-	nodes.append_array(inventory_items.get_children())
+	nodes.append_array(player_items.get_children())
 	nodes.append_array(container_items.get_children())
 
 	return nodes
