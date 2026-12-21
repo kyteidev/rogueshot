@@ -33,6 +33,8 @@ CONTROLS:
 - E: open inventory
   - R: rotate item (in inventory)
 
+NOTE: weapons are NOT equipped by default, you have to equip them by going to the inventory and dragging a weapon to a suitable slot on the left.
+
 HOW TO LOAD A WEAPON
 
 Drag compatible ammo to a magazine, and then drag the magazine to a compatible weapon.
