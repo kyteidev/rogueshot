@@ -18,6 +18,8 @@ var shown_weapon: ItemData:
 @onready var attachment_container: Control = %AttachmentContainer
 @onready var equipment_label: Label = %EquipmentLabel
 
+@onready var container_view: VBoxContainer = %ContainerView
+
 
 func _ready() -> void:
 	visible = false
@@ -57,6 +59,7 @@ func show_weapon_info(weapon: ItemData) -> void:
 	equipment_layout.visible = false
 	equipment_container.visible = false
 	equipment_label.visible = false
+	container_view.visible = false
 
 	weapon_texture.texture = weapon.icon
 	weapon_name_label.text = weapon.name
@@ -74,9 +77,12 @@ func hide_weapon_info() -> void:
 	sm.weapon_info_shown = false
 
 	visible = false
-	equipment_layout.visible = true
-	equipment_container.visible = true
-	equipment_label.visible = true
+	if sm.showing_container:
+		container_view.visible = true
+	else:
+		equipment_layout.visible = true
+		equipment_container.visible = true
+		equipment_label.visible = true
 
 	sm.weapon_info_panel_toggled.emit(false)
 

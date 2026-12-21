@@ -12,7 +12,10 @@ const SLOT_SIZE = 24.0
 var sm := StateManager
 var im := ItemManager
 
-var showing_container := false
+var showing_container := false:
+	set(value):
+		showing_container = value
+		sm.showing_container = value
 
 @onready var slots_container: GridContainer = %SlotsContainer
 @onready var items_container: Control = %ItemsContainer
@@ -146,14 +149,14 @@ func close_container() -> void:
 	if grid == null:
 		return
 
-	for child: InventoryItem in items_container.get_children():
+	for child: InventoryItem in im.get_item_nodes():
 		child.cancel_transfer(grid)
 
-		if child.data in grid.items:
-			child.mouse_dragging = false
-			child.exists = false
-			child.visible = false
-			child.queue_free()
+	for child: InventoryItem in container_items.get_children():
+		child.mouse_dragging = false
+		child.exists = false
+		child.visible = false
+		child.queue_free()
 
 	_set_equipped_items_visible(true)
 
@@ -186,7 +189,7 @@ func render_slots(amount: int, columns: int, container: GridContainer) -> void:
 
 
 func _snap_all_items() -> void:
-	for child in items_container.get_children():
+	for child in im.get_item_nodes():
 		if child is InventoryItem:
 			child.snap_to_grid()
 

@@ -204,7 +204,7 @@ label_settings = SubResource("LabelSettings_2kt44")
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="ContainerItemsContainer" type="Control" parent="InventoryContainer/ContainerView/ContainerNodes" unique_id=1182540932]
+[node name="ContainerItemsContainer" type="Control" parent="InventoryContainer/ContainerView/ContainerNodes" unique_id=1182540932 groups=["unique_container_items"]]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15

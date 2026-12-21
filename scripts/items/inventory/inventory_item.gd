@@ -54,6 +54,9 @@ var ammo_sfx_running := false
 
 var showing_tooltip := false
 
+@onready var player_items: Control = get_tree().get_first_node_in_group("unique_inventory_items")
+@onready var container_items: Control = get_tree().get_first_node_in_group("unique_container_items")
+
 @onready var inventory: CanvasLayer = get_tree().get_first_node_in_group("unique_inventory")
 @onready var tooltip: PanelContainer = inventory.get_node("./Tooltip")
 @onready var slot_preview: ColorRect = inventory.get_node("./InventoryContainer/ItemSlotPreview")
@@ -250,6 +253,7 @@ func setup(item_data: ItemData) -> void:
 	icon.pivot_offset_ratio = Vector2.ONE * 0.5
 	item_label.text = data.name
 	position = im.slot_to_pos(data.slot)
+	_update_parent()
 	snap_to_grid()
 
 	# rotate icon if set to rotated during load
@@ -273,6 +277,7 @@ func equip_item() -> void:
 	if old_slot != null:
 		im.unequip_item(old_slot)
 	im.remove_item(data, false)
+	_update_parent()
 
 	var correct_equipment_slot: String
 	if not im.hovered_equipment:
@@ -323,6 +328,7 @@ func equip_attachment(to_weapon: ItemData = null) -> void:
 	if data.rotated:
 		_rotate()
 	im.remove_item(data, false)
+	_update_parent()
 
 	visible = panel_weapon_shown
 	if panel_weapon_shown:
@@ -496,6 +502,13 @@ func _load_item(loaded_item: InventoryItem) -> void:
 		item_data.durability -= item_data.durability_rate
 
 
+func _update_parent() -> void:
+	var in_container: bool = im.container_grid != null and im.grid_of(data) == im.container_grid
+	var target_container: Control = container_items if in_container else player_items
+	if get_parent() != target_container:
+		reparent(target_container)
+
+
 func _item_drag_to_self() -> void:
 	# dragging item to container logic
 	if (
@@ -659,6 +672,7 @@ func _release_item() -> void:
 			_snap_back()
 			return
 
+		_update_parent()
 		global_position = grid.slot_to_global(slot)
 		if data in im.equipped_items.values():
 			im.unequip_item(im.equipped_items.find_key(data))
