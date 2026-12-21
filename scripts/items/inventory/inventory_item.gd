@@ -752,6 +752,8 @@ func _release_item() -> void:
 		if exists:
 			im.drop_item(data)
 
+	im.item_released.emit(data)
+
 
 # checks if the item swap can happen
 func _check_valid_swap(item: ItemData) -> bool:

@@ -230,6 +230,8 @@ func _ready() -> void:
 				_update_weapon_offset.call_deferred(),
 	)
 
+	im.item_released.connect(_set_ammo_mag_data.unbind(1))
+
 	_update_reticle_style()
 
 

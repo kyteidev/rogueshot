@@ -8,6 +8,8 @@ signal item_loaded
 signal item_unloaded(item: ItemData)
 @warning_ignore("unused_signal")
 signal item_picked_up
+@warning_ignore("unused_signal")
+signal item_released(item: ItemData)
 signal item_dropped
 
 @warning_ignore("unused_signal")
