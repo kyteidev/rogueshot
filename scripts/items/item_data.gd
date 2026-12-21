@@ -76,6 +76,7 @@ var slot := Vector2i(-1, -1)
 var rotated := false
 
 # container
+@export_group("Container Data")
 @export var container := false
 @export var container_load_time := 0.0
 @export var container_item_type: ItemType
