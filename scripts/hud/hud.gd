@@ -7,7 +7,7 @@ const BASE_WEAPON_COLOR = Color("fdf1ff")
 
 const FADE_DURATION = 0.1
 
-const DAMAGE_VIGNETTE_CURVE = 3.0
+const DAMAGE_VIGNETTE_CURVE = 4.0
 
 @export var player: CharacterBody2D
 @export var enemy: CharacterBody2D

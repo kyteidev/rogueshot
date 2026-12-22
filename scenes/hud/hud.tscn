@@ -60,7 +60,7 @@ outline_color = Color(0.08235294, 0.039215688, 0.20392157, 1)
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_558d4"]
 resource_local_to_scene = true
 shader = ExtResource("14_4m1a1")
-shader_parameter/vignette_intensity = 0.8
+shader_parameter/vignette_intensity = 0.4
 shader_parameter/vignette_rgb = Color(1, 0, 0, 1)
 
 [node name="HUD" type="CanvasLayer" unique_id=465990537]
