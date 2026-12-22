@@ -100,9 +100,10 @@ func toggle_inventory(standard_view := true) -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if visible else Input.MOUSE_MODE_HIDDEN
 	context_menu.process_mode = Node.PROCESS_MODE_INHERIT if visible else Node.PROCESS_MODE_DISABLED
 
-	equipment_layout.visible = standard_view and visible
-	equipment_container.visible = standard_view and visible
-	equipment_label.visible = standard_view and visible
+	if not sm.weapon_info_shown:
+		equipment_layout.visible = standard_view and visible
+		equipment_container.visible = standard_view and visible
+		equipment_label.visible = standard_view and visible
 
 	container_view.visible = not standard_view and visible
 
