@@ -2,8 +2,9 @@ class_name Inventory
 extends CanvasLayer
 
 const SLOT_TEXTURE = preload("res://assets/sprites/ui/inventory/inventory_slot.png")
-
 const SLOT_SIZE = 24.0
+
+const SLIDE_DURATION = 0.2
 
 @export var reticle: Node2D
 @export var starting_items: Array[ItemData]
@@ -16,17 +17,32 @@ var showing_container := false:
 		showing_container = value
 		sm.showing_container = value
 
+var slide_tween: Tween
+
+var equipment_view_orig_pos: Vector2
+var equipment_layout_orig_pos: Vector2
+
+var weapon_info_orig_pos: Vector2
+
+var container_view_orig_pos: Vector2
+var inventory_view_orig_pos: Vector2
+
 @onready var slots_container: GridContainer = %SlotsContainer
 @onready var items_container: Control = %ItemsContainer
 
+@onready var equipment_view: VBoxContainer = %EquipmentView
 @onready var equipment_layout: TextureRect = %EquipmentLayout
 @onready var equipment_container: Control = %EquipmentContainer
 @onready var equipment_label: Label = %EquipmentLabel
+
+@onready var weapon_info: Control = %WeaponInfo
 
 @onready var container_view: Control = %ContainerView
 @onready var container_label: Label = %ContainerLabel
 @onready var container_items: Control = %ContainerItemsContainer
 @onready var container_slots: GridContainer = %ContainerSlots
+
+@onready var inventory_view: VBoxContainer = %InventoryView
 
 @onready var context_menu: Control = $ContextMenu
 
@@ -49,6 +65,15 @@ func _ready() -> void:
 	# place starting items
 	for item in starting_items:
 		im.add_item(item.duplicate(true))
+
+	# set original pos stuff
+	equipment_view_orig_pos = equipment_view.global_position
+	equipment_layout_orig_pos = equipment_layout.global_position
+
+	weapon_info_orig_pos = weapon_info.global_position
+
+	container_view_orig_pos = container_view.global_position
+	inventory_view_orig_pos = inventory_view.global_position
 
 
 func _process(_delta: float) -> void:
@@ -125,6 +150,8 @@ func toggle_inventory(standard_view := true) -> void:
 	else:
 		close_container()
 
+	_animate_inventory()
+
 	showing_container = false
 	sm.inventory_toggled.emit(visible)
 
@@ -187,6 +214,44 @@ func render_slots(amount: int, columns: int, container: GridContainer) -> void:
 		slot.texture = SLOT_TEXTURE
 		slot.custom_minimum_size = Vector2.ONE * SLOT_SIZE
 		container.add_child(slot)
+
+
+func _animate_inventory() -> void:
+	if slide_tween:
+		slide_tween.kill()
+
+	if not visible:
+		return
+
+	slide_tween = create_tween().set_parallel() \
+			.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+	# sync "equipment" text animation to match the equipment slots
+	# they're different size rn and like im too lazy to properly do the ui rn :P
+	# also putting equipment stuff under one node just breaks everything :(
+	# yeah this approach would work in case i move the ui elements in the future :)
+	var equipment_offset: float = maxf(
+		equipment_view_orig_pos.x + equipment_view.size.x,
+		equipment_layout_orig_pos.x + equipment_layout.size.x,
+	)
+
+	_slide_in(
+		equipment_view,
+		equipment_view_orig_pos.x - equipment_offset,
+		equipment_view_orig_pos.x,
+	)
+	_slide_in(
+		equipment_layout,
+		equipment_layout_orig_pos.x - equipment_offset,
+		equipment_layout_orig_pos.x,
+	)
+	_slide_in(weapon_info, -195.0, weapon_info_orig_pos.x)
+	_slide_in(container_view, -248.0, container_view_orig_pos.x)
+	_slide_in(inventory_view, 640.0, inventory_view_orig_pos.x)
+
+
+func _slide_in(panel: Control, from: float, to: float) -> void:
+	slide_tween.tween_property(panel, "global_position:x", to, SLIDE_DURATION).from(from)
 
 
 func _snap_all_items() -> void:

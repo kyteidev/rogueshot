@@ -39,6 +39,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="EquipmentView" type="VBoxContainer" parent="InventoryContainer" unique_id=374392294]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 56.0
 offset_top = 24.0
@@ -78,6 +79,7 @@ texture = ExtResource("5_acgyo")
 
 [node name="EquipmentContainer" type="Control" parent="InventoryContainer" unique_id=872702172 groups=["unique_inventory_equipment"]]
 unique_name_in_owner = true
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -161,6 +163,7 @@ offset_right = 104.0
 offset_bottom = 252.0
 
 [node name="WeaponInfo" parent="InventoryContainer" unique_id=271876297 instance=ExtResource("4_efxst")]
+unique_name_in_owner = true
 visible = false
 layout_mode = 0
 offset_left = 54.0
@@ -225,6 +228,7 @@ theme_override_constants/h_separation = 0
 theme_override_constants/v_separation = 0
 
 [node name="InventoryView" type="VBoxContainer" parent="InventoryContainer" unique_id=1399565922]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 320.0
 offset_top = 24.0
