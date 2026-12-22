@@ -490,6 +490,7 @@ func _object_interact() -> void:
 		return
 
 	if closest_item:
+		# pick up items
 		if closest_item is Item:
 			if im.add_item(closest_item.data):
 				closest_item.queue_free()
@@ -497,6 +498,8 @@ func _object_interact() -> void:
 
 				im.item_picked_up.emit()
 				AudioManager.play("item_pickup", global_position, 4.0)
+
+		# interact with containers
 		elif closest_item is ContainerObject:
 			closest_item.open_container()
 

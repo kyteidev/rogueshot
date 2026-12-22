@@ -292,6 +292,17 @@ func setup(item_data: ItemData) -> void:
 		data.container_weight += weight
 		sm.update_inventory_weight()
 
+	# render pre-equipped attachments if they exist
+	if data.type_data is WeaponData:
+		for attachment: ItemData in data.type_data.attachments.values():
+			attachment.type_data.attached = true
+			attachment.type_data.attached_to = data
+			im.spawn_inventory_item(attachment)
+
+	if data.type_data is AttachmentData and data.type_data.attached:
+		equip_attachment(data.type_data.attached_to)
+		visible = sm.weapon_info_shown
+
 
 func _calc_default_weight(item: ItemData) -> float:
 	var total_weight := 0.0
@@ -376,6 +387,9 @@ func equip_attachment(to_weapon: ItemData = null) -> void:
 	im.attachment_loaded.emit(weapon)
 	AudioManager.play("weapon_attachment_equip", null, -8.0)
 
+	data.type_data.attached = true
+	data.type_data.attached_to = to_weapon
+
 
 func unequip_attachment(weapon: ItemData, attachment: ItemData = data) -> void:
 	var attachments: Dictionary[AttachmentData.AttachmentType, ItemData] = weapon \
@@ -389,6 +403,9 @@ func unequip_attachment(weapon: ItemData, attachment: ItemData = data) -> void:
 
 	im.attachment_unloaded.emit(weapon)
 	AudioManager.play("weapon_attachment_equip", null, -8.0)
+
+	data.type_data.attached = false
+	data.type_data.attached_to = null
 
 
 func unload_items() -> void:
@@ -780,7 +797,7 @@ func _swap_item(item: ItemData) -> void:
 
 	im.remove_item(item, true)
 	im.place_item(item, slot, grid)
-	im.new_item_placed.emit(item)
+	im.spawn_inventory_item(item)
 
 
 func _snap_back() -> void:

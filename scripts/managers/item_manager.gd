@@ -1,6 +1,5 @@
 extends Node
 
-signal new_item_placed(item: ItemData)
 signal weapon_unequipped
 @warning_ignore("unused_signal") # used in other places
 signal item_loaded
@@ -29,9 +28,12 @@ const DROP_OFFSET = 10.0
 const DROP_RAND_ROT = 0.6
 
 const ITEM_SCENE = preload("res://scenes/objects/item.tscn")
+const INVENTORY_ITEM_SCENE = preload("res://scenes/ui/inventory/inventory_item.tscn")
 
 var player_grid := ItemGrid.new(TOTAL_COLUMNS, TOTAL_ROWS)
 var container_grid: ItemGrid
+
+var items_container: Control
 
 # { Slot pos: ItemData }
 var inventory: Dictionary[Vector2i, ItemData]:
@@ -121,7 +123,7 @@ func add_item(
 	var slot: Vector2i = grid.find_free_slot(new_item)
 	if slot != Vector2i(-1, -1):
 		place_item(new_item, slot, grid)
-		new_item_placed.emit(new_item)
+		spawn_inventory_item(new_item)
 		return true
 
 	drop_item(new_item)
@@ -171,12 +173,20 @@ func can_place(item: ItemData, slot: Vector2i, grid: ItemGrid = null) -> bool:
 	return grid.can_place(item, slot)
 
 
-func spawn_item(item_data: ItemData, position: Vector2) -> void:
+## Spawns a world item node, does not touch inventory
+func spawn_world_item(item_data: ItemData, position: Vector2) -> void:
 	var inst := ITEM_SCENE.instantiate()
 	get_tree().current_scene.add_child(inst)
 	inst.global_position = position
 	inst.global_rotation += rng.randf_range(-DROP_RAND_ROT, DROP_RAND_ROT)
 	inst.setup(item_data)
+
+
+## Spawns an inventory item node but does NOT touch internal state of items
+func spawn_inventory_item(item_data: ItemData, container: Control = items_container) -> void:
+	var item := INVENTORY_ITEM_SCENE.instantiate() as InventoryItem
+	container.add_child(item)
+	item.setup(item_data)
 
 
 func drop_item(item_data: ItemData, from_player := true, pos := Vector2.ZERO) -> void:
@@ -193,7 +203,7 @@ func drop_item(item_data: ItemData, from_player := true, pos := Vector2.ZERO) ->
 		)
 	else:
 		spawn_pos = pos
-	spawn_item(item_data, spawn_pos)
+	spawn_world_item(item_data, spawn_pos)
 	item_dropped.emit()
 
 

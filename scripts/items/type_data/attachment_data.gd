@@ -14,6 +14,10 @@ enum AttachmentType {
 ## relative to the texture's top left position
 @export var origin_point: Vector2
 @export var compatible: Array[WeaponData.Weapon]
+## if attached to weapon
+@export var attached := false
+## weapon this attachment is attached to
+@export var attached_to: ItemData
 
 # attachment stat multipliers
 @export_group("Multipliers")

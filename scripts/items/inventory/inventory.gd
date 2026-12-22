@@ -1,7 +1,6 @@
 class_name Inventory
 extends CanvasLayer
 
-const ITEM_SCENE = preload("res://scenes/ui/inventory/inventory_item.tscn")
 const SLOT_TEXTURE = preload("res://assets/sprites/ui/inventory/inventory_slot.png")
 
 const SLOT_SIZE = 24.0
@@ -42,8 +41,7 @@ func _ready() -> void:
 	# set up inventory slots rendering
 	render_slots(im.TOTAL_SLOTS, im.TOTAL_COLUMNS, slots_container)
 
-	# connect signals
-	im.new_item_placed.connect(_new_item_placed)
+	im.items_container = items_container
 
 	# clear inventory
 	im.reset_inventory()
@@ -142,7 +140,7 @@ func open_container(container_data: ContainerData, grid: ItemGrid) -> void:
 	_set_equipped_items_visible(false)
 
 	for item in grid.items:
-		_new_item_placed(item)
+		im.spawn_inventory_item(item, container_items)
 
 
 func close_container() -> void:
@@ -200,10 +198,3 @@ func _set_equipped_items_visible(on: bool) -> void:
 	for child in items_container.get_children():
 		if child is InventoryItem and child.data in equipped_items:
 			child.visible = on and not sm.weapon_info_shown
-
-
-func _new_item_placed(item_data: ItemData) -> void:
-	var item := ITEM_SCENE.instantiate() as InventoryItem
-	items_container.add_child(item)
-
-	item.setup(item_data)
