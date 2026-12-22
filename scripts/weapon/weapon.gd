@@ -285,7 +285,7 @@ func _physics_process(delta: float) -> void:
 	current_spread = move_toward(
 		current_spread,
 		spread_per_shot * first_shot_spread_mult * walk_spread_mult,
-		spread_recovery * delta,
+		spread_recovery * delta * _get_mult(Stat.SPREAD_RECOVERY),
 	)
 	kick_offset = move_toward(kick_offset, 0.0, kick_recovery * delta)
 	current_weapon.position = weapon_rest_pos + Vector2(-kick_offset, 0)

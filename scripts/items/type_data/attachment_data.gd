@@ -20,6 +20,7 @@ enum AttachmentType {
 @export var damage_multiplier := 1.0
 @export var range_multiplier := 1.0
 @export var spread_multiplier := 1.0
+@export var spread_recovery_multiplier := 1.0
 @export var kick_multiplier := 1.0
 @export var h_recoil_multiplier := 1.0
 @export var v_recoil_multiplier := 1.0
