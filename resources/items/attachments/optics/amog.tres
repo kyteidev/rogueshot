@@ -26,7 +26,7 @@ overlay_texture = ExtResource("3_dlskb")
 type_data = SubResource("Resource_ag4kr")
 origin_point = Vector2(4, 5)
 compatible = Array[int]([2, 3])
-spread_multiplier = 0.88
+spread_multiplier = 0.79
 metadata/_custom_type_script = "uid://crndixljqmk8n"
 
 [resource]
