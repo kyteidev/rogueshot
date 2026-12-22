@@ -303,6 +303,13 @@ func setup(item_data: ItemData) -> void:
 		equip_attachment(data.type_data.attached_to)
 		visible = sm.weapon_info_shown
 
+	# hide tooltip if inventory closed
+	sm.inventory_toggled.connect(
+		func(on: bool) -> void:
+			if not on and showing_tooltip:
+				_hide_tooltip(),
+	)
+
 
 func _calc_default_weight(item: ItemData) -> float:
 	var total_weight := 0.0

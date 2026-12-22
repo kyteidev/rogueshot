@@ -125,6 +125,7 @@ func toggle_inventory(standard_view := true) -> void:
 		close_container()
 
 	showing_container = false
+	sm.inventory_toggled.emit(visible)
 
 
 func open_container(container_data: ContainerData, grid: ItemGrid) -> void:

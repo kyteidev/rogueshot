@@ -6,6 +6,9 @@ signal game_unpaused
 @warning_ignore("unused_signal")
 signal weapon_info_panel_toggled(on: bool)
 
+@warning_ignore("unused_signal")
+signal inventory_toggled(on: bool)
+
 enum PlayerStatus {
 	OVERWEIGHT,
 }
