@@ -86,10 +86,10 @@ func _process(_delta: float) -> void:
 	)
 
 
-func _unhandled_input(_event: InputEvent) -> void:
+func _unhandled_input(event: InputEvent) -> void:
 	if (
-		Input.is_action_just_pressed("ui_inventory")
-		or (visible and Input.is_action_just_pressed("ui_cancel"))
+		event.is_action_pressed("ui_inventory")
+		or (visible and event.is_action_pressed("ui_cancel"))
 	):
 		toggle_inventory()
 		get_viewport().set_input_as_handled()
