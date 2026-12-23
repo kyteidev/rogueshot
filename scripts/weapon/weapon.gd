@@ -935,11 +935,12 @@ func _update_weapon_offset() -> void:
 
 
 func _update_laser() -> void:
-	var texture: Texture2D = current_weapon.texture
-	var laser_origin: Variant = texture.get_meta("laser_origin")
-	if not laser_data or not laser_origin:
+	if not laser_data:
 		laser.visible = false
 		return
+
+	var texture: Texture2D = current_weapon.texture
+	var laser_origin: Variant = texture.get_meta("laser_origin")
 
 	var local_pos: Vector2 = weapon_origin_offset - texture.get_size() / 2.0 + laser_origin
 	if current_weapon.flip_v:
