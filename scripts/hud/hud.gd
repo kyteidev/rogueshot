@@ -34,8 +34,8 @@ var health_tween: Tween
 @onready var health_timer: Timer = $HealthBarContainer/HealthBarOutline/HealthBarTimer
 
 @onready var equipped_weapons_container: MarginContainer = $EquippedWeaponsContainer
-@onready var primary_weapon: TextureRect = $EquippedWeaponsContainer/EquippedContainer/Primary
-@onready var secondary_weapon: TextureRect = $EquippedWeaponsContainer/EquippedContainer/Secondary
+@onready var primary_weapon: TextureRect = %Primary
+@onready var secondary_weapon: TextureRect = %Secondary
 @onready var primary_weapon_keybind: Label = $EquippedWeaponsContainer/EquippedContainer/Primary/KeybindLabel
 @onready var secondary_weapon_keybind: Label = $EquippedWeaponsContainer/EquippedContainer/Secondary/KeybindLabel
 
@@ -80,6 +80,8 @@ func _ready() -> void:
 			_fade_in(equipped_weapons_container),
 	)
 
+	im.weapon_equipped.connect(_update_weapon_textures)
+
 
 func _process(delta: float) -> void:
 	# update ammo info
@@ -110,13 +112,14 @@ func _process(delta: float) -> void:
 	health_loss_bar.value = displayed_health_loss
 
 	# update equipped weapon display
-	primary_weapon.modulate = EQUIPPED_WEAPON_COLOR if weapon.weapon_index == 0 \
+	var primary_color: Color = EQUIPPED_WEAPON_COLOR if weapon.weapon_index == 0 \
 			else BASE_WEAPON_COLOR
-	secondary_weapon.modulate = EQUIPPED_WEAPON_COLOR if weapon.weapon_index == 1 \
+	var secondary_color: Color = EQUIPPED_WEAPON_COLOR if weapon.weapon_index == 1 \
 			else BASE_WEAPON_COLOR
+	primary_weapon.material.set("shader_parameter/shade_color", primary_color)
+	secondary_weapon.material.set("shader_parameter/shade_color", secondary_color)
 
 	primary_weapon.visible = true if im.equipped_weapons[0] else false
-
 	secondary_weapon.visible = true if im.equipped_weapons[1] else false
 
 	# hide ammo and mag label if no weapons equipped
@@ -154,6 +157,17 @@ func update_hint_label(shown: bool, keybind_name: String = "", hint_text: String
 
 	var keybind: String = om.get_option(keybind_name)
 	action_hint_label.text = "[%s] %s" % [keybind, hint_text]
+
+
+func _update_weapon_textures() -> void:
+	if im.equipped_weapons[0] != null:
+		var primary: ItemData = im.equipped_weapons[0]
+		var mag_attached: bool = primary.type_data.mag_attached
+		primary_weapon.texture = WeaponComposer.get_texture(primary, mag_attached)
+	if im.equipped_weapons[1] != null:
+		var secondary: ItemData = im.equipped_weapons[1]
+		var mag_attached: bool = secondary.type_data.mag_attached
+		secondary_weapon.texture = WeaponComposer.get_texture(secondary, mag_attached)
 
 
 func _fade_in(node: Variant, self_modulate := false) -> void:

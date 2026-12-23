@@ -1,5 +1,6 @@
 extends Node
 
+signal weapon_equipped
 signal weapon_unequipped
 @warning_ignore("unused_signal") # used in other places
 signal item_loaded
@@ -218,6 +219,7 @@ func equip_item(equipment_slot: String, item: ItemData) -> bool:
 	elif equipment_slot == "Secondary":
 		equipped_weapons[1] = item
 
+	weapon_equipped.emit()
 	return true
 
 
