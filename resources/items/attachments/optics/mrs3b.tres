@@ -26,7 +26,8 @@ overlay_texture = ExtResource("3_nsnnt")
 type_data = SubResource("Resource_kmw3g")
 origin_point = Vector2(0, 3)
 compatible = Array[int]([1])
-spread_multiplier = 0.93
+hipfire_spread_multiplier = 0.93
+ads_spread_multiplier = 0.93
 metadata/_custom_type_script = "uid://crndixljqmk8n"
 
 [resource]

@@ -23,7 +23,8 @@ enum AttachmentType {
 @export_group("Multipliers")
 @export var damage_multiplier := 1.0
 @export var range_multiplier := 1.0
-@export var spread_multiplier := 1.0
+@export var hipfire_spread_multiplier := 1.0
+@export var ads_spread_multiplier := 1.0
 @export var spread_recovery_multiplier := 1.0
 @export var kick_multiplier := 1.0
 @export var h_recoil_multiplier := 1.0

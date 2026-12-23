@@ -20,6 +20,7 @@
 [ext_resource type="Resource" uid="uid://cdw7mj7v3n4gn" path="res://resources/items/attachments/optics/amog.tres" id="17_31g8f"]
 [ext_resource type="Resource" uid="uid://b4vwhj6jlirvt" path="res://resources/items/attachments/optics/mrs3b.tres" id="18_oq0bc"]
 [ext_resource type="Resource" uid="uid://bnwnrbfk3vnvs" path="res://resources/items/attachments/grips/ovf.tres" id="19_tab0p"]
+[ext_resource type="Resource" uid="uid://m2g1jbwse05c" path="res://resources/items/attachments/lasers/tactical_laser_mk1.tres" id="20_ei5jy"]
 [ext_resource type="PackedScene" uid="uid://b75s2ac1rus2" path="res://scenes/objects/supply_crate.tscn" id="22_ei5jy"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hpfpv"]
@@ -110,7 +111,7 @@ enemy = NodePath("../Enemy")
 [node name="Inventory" parent="." unique_id=1946403224 node_paths=PackedStringArray("reticle") instance=ExtResource("7_ylwvt")]
 visible = false
 reticle = NodePath("../Reticle")
-starting_items = Array[ExtResource("9_7exj4")]([ExtResource("12_sm6th"), ExtResource("15_e8gd3"), ExtResource("14_ai2no"), ExtResource("18_oq0bc"), ExtResource("19_tab0p"), ExtResource("16_ydft7"), ExtResource("17_31g8f")])
+starting_items = Array[ExtResource("9_7exj4")]([ExtResource("12_sm6th"), ExtResource("15_e8gd3"), ExtResource("14_ai2no"), ExtResource("18_oq0bc"), ExtResource("19_tab0p"), ExtResource("16_ydft7"), ExtResource("17_31g8f"), ExtResource("20_ei5jy")])
 
 [node name="PauseManu" parent="." unique_id=1248834952 node_paths=PackedStringArray("reticle", "inventory") instance=ExtResource("5_d1y6d")]
 visible = false

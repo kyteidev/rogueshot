@@ -3,7 +3,8 @@ extends Node2D
 enum Stat {
 	DAMAGE,
 	RANGE,
-	SPREAD,
+	HIPFIRE_SPREAD,
+	ADS_SPREAD,
 	SPREAD_RECOVERY,
 	KICK,
 	H_RECOIL,
@@ -17,7 +18,8 @@ enum Stat {
 const STAT_PROPERTIES: Dictionary[Stat, StringName] = {
 	Stat.DAMAGE: &"damage_multiplier",
 	Stat.RANGE: &"range_multiplier",
-	Stat.SPREAD: &"spread_multiplier",
+	Stat.HIPFIRE_SPREAD: &"hipfire_spread_multiplier",
+	Stat.ADS_SPREAD: &"ads_spread_multiplier",
 	Stat.SPREAD_RECOVERY: &"spread_recovery_multiplier",
 	Stat.KICK: &"kick_multiplier",
 	Stat.H_RECOIL: &"h_recoil_multiplier",
@@ -169,6 +171,13 @@ var unjamming := false
 # muzzle
 var suppressor_attached := false
 
+# tactical
+var laser_attached := false
+
+# laser stuff
+var laser: LaserSight
+var laser_data: LaserData
+
 # format: weapon_name: { ammo, mags }
 var weapon_state: Dictionary = { }
 
@@ -193,6 +202,9 @@ func _ready() -> void:
 		add_child(smoke)
 
 		smoke_amount = smoke.amount
+
+	laser = LaserSight.new()
+	add_child(laser)
 
 	# weapon unequipping
 	im.weapon_unequipped.connect(
@@ -240,6 +252,7 @@ func _physics_process(delta: float) -> void:
 		player.is_dead or (not im.equipped_weapons[0] and not im.equipped_weapons[1])
 		or weapon_index == -1
 	):
+		laser.visible = false
 		return
 
 	var input_locked: bool = sm.is_input_locked()
@@ -289,6 +302,8 @@ func _physics_process(delta: float) -> void:
 	)
 	kick_offset = move_toward(kick_offset, 0.0, kick_recovery * delta)
 	current_weapon.position = weapon_rest_pos + Vector2(-kick_offset, 0)
+
+	_update_laser()
 
 	# muzzle smoke logic
 	heat = max(heat - cooling_rate * delta, 0.0)
@@ -498,7 +513,7 @@ func get_spread_multiplier() -> float:
 	var mult := 1.0
 	mult *= lerp(1.0, MAX_STAMINA_SPREAD_MULTIPLIER, stamina_weight)
 	mult *= lerp(1.0, MAX_DURA_SPREAD_MULTIPLIER, durability_weight)
-	mult *= _get_mult(Stat.SPREAD)
+	mult *= _get_mult(Stat.ADS_SPREAD) if ads else _get_mult(Stat.HIPFIRE_SPREAD)
 	if sm.not_aiming:
 		mult *= NO_AIM_SPREAD_MULTIPLIER
 
@@ -824,9 +839,10 @@ func _set_attachment_stats() -> void:
 	# reset attachment states
 	mults.clear()
 	suppressor_attached = false
+	laser_attached = false
 	sm.optic_attached = false
-	suppressor_attached = false
-	sm.optic_attached = false
+
+	laser_data = null
 
 	sm.min_magnification = 1.0
 	sm.max_magnification = 1.0
@@ -842,6 +858,9 @@ func _set_attachment_stats() -> void:
 			sm.max_magnification = data.type_data.max_magnification
 		elif data.type_data is SuppressorData:
 			suppressor_attached = true
+		elif data.type_data is LaserData:
+			laser_attached = true
+			laser_data = data.type_data
 
 		for stat: Stat in STAT_PROPERTIES:
 			var value: Variant = data.get(STAT_PROPERTIES[stat])
@@ -913,6 +932,26 @@ func _update_weapon_offset() -> void:
 
 	weapon_origin_offset = weapon_base_offset + (size - weapon_base_size) / 2.0 - origin
 	current_weapon.offset = weapon_origin_offset
+
+
+func _update_laser() -> void:
+	var texture: Texture2D = current_weapon.texture
+	var laser_origin: Variant = texture.get_meta("laser_origin")
+	if not laser_data or not laser_origin:
+		laser.visible = false
+		return
+
+	var local_pos: Vector2 = weapon_origin_offset - texture.get_size() / 2.0 + laser_origin
+	if current_weapon.flip_v:
+		local_pos.y = -local_pos.y
+
+	laser.update_beam(
+		global_position,
+		current_weapon.to_global(local_pos),
+		Vector2.RIGHT.rotated(global_rotation),
+		laser_data,
+		player.get_rid(),
+	)
 
 
 func _schedule_load_mag_anim(delay: float, reload_key: bool) -> void:

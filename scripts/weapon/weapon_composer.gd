@@ -23,6 +23,7 @@ static func get_texture(weapon: ItemData, mag_attached: bool) -> Texture2D:
 	var base_visible_rect: Rect2i = base_image.get_used_rect()
 	var bounds: Rect2i = base_visible_rect
 	var overlays: Array[Array] = []
+	var laser_pos: Vector2
 
 	for slot in weapon_data.attachments:
 		var attachment_data: AttachmentData = weapon_data.attachments[slot].type_data
@@ -34,6 +35,9 @@ static func get_texture(weapon: ItemData, mag_attached: bool) -> Texture2D:
 
 		overlays.append([attachment_image, visible_rect, final_pos])
 		bounds = bounds.merge(Rect2i(final_pos, visible_rect.size))
+
+		if attachment_data.type_data is LaserData:
+			laser_pos = Vector2(attach_pos) + attachment_data.type_data.laser_origin
 	bounds = bounds.grow(MARGIN)
 
 	var origin: Vector2i = -bounds.position
@@ -49,6 +53,9 @@ static func get_texture(weapon: ItemData, mag_attached: bool) -> Texture2D:
 
 	var texture := ImageTexture.create_from_image(final_image)
 	texture.set_meta("origin", origin)
+	if laser_pos != null:
+		texture.set_meta("laser_origin", laser_pos + Vector2(origin))
+
 	cache[key] = texture
 	return texture
 
