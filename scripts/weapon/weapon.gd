@@ -303,7 +303,8 @@ func _physics_process(delta: float) -> void:
 	kick_offset = move_toward(kick_offset, 0.0, kick_recovery * delta)
 	current_weapon.position = weapon_rest_pos + Vector2(-kick_offset, 0)
 
-	_update_laser()
+	if laser_attached:
+		_update_laser()
 
 	# muzzle smoke logic
 	heat = max(heat - cooling_rate * delta, 0.0)
