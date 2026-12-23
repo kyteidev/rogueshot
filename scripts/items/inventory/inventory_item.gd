@@ -105,7 +105,7 @@ func _process(_delta: float) -> void:
 		_hide_tooltip()
 		return
 
-	if not visible or overlay.visible:
+	if not is_visible_in_tree() or overlay.visible:
 		_hide_tooltip()
 		tooltip_timer.stop()
 		mouse_hovered = false
