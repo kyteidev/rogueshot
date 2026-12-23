@@ -171,7 +171,7 @@ func open_container(container_data: ContainerData, grid: ItemGrid) -> void:
 	im.container_grid = grid
 	im.container_size = Vector2(grid.columns, grid.rows)
 
-	_set_equipped_items_visible(false)
+	equipped_items_container.visible = false
 
 	for item in grid.items:
 		im.spawn_inventory_item(item, container_items)
@@ -191,7 +191,7 @@ func close_container() -> void:
 		child.visible = false
 		child.queue_free()
 
-	_set_equipped_items_visible(true)
+	equipped_items_container.visible = true
 
 	im.hovered_item = null
 	im.context_menu_item = null
@@ -282,8 +282,3 @@ func _snap_all_items() -> void:
 	for child in im.get_item_nodes():
 		if child is InventoryItem:
 			child.snap_to_grid()
-
-
-func _set_equipped_items_visible(on: bool) -> void:
-	for child in equipped_items_container.get_children():
-		child.visible = on and not sm.weapon_info_shown
