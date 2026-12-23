@@ -395,7 +395,7 @@ func equip_attachment(to_weapon: ItemData = null) -> void:
 	AudioManager.play("weapon_attachment_equip", null, -8.0)
 
 	data.type_data.attached = true
-	data.type_data.attached_to = to_weapon
+	data.type_data.attached_to = weapon
 
 
 func unequip_attachment(weapon: ItemData, attachment: ItemData = data) -> void:
@@ -411,8 +411,8 @@ func unequip_attachment(weapon: ItemData, attachment: ItemData = data) -> void:
 	im.attachment_unloaded.emit(weapon)
 	AudioManager.play("weapon_attachment_equip", null, -8.0)
 
-	data.type_data.attached = false
-	data.type_data.attached_to = null
+	attachment.type_data.attached = false
+	attachment.type_data.attached_to = null
 
 
 func unload_items() -> void:
