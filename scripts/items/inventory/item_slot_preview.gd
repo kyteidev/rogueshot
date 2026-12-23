@@ -1,6 +1,7 @@
 extends ColorRect
 
 var im := ItemManager
+var sm := StateManager
 
 
 func _ready() -> void:
@@ -17,7 +18,7 @@ func _physics_process(_delta: float) -> void:
 
 	var item_center_position: Vector2 = dragged_item.global_position + Vector2.ONE * im.SLOT_SIZE / 2
 	var item_grid: ItemGrid = im.grid_at(item_center_position)
-	if item_grid == null:
+	if item_grid == null or (item_grid == im.container_grid and sm.weapon_info_shown):
 		return
 
 	var item_slot: Vector2 = item_grid.global_to_slot(item_center_position)

@@ -723,6 +723,12 @@ func _release_item() -> void:
 	var center_position: Vector2 = global_position + Vector2.ONE * im.SLOT_SIZE / 2
 	var grid: ItemGrid = im.grid_at(center_position)
 
+	if sm.weapon_info_shown and grid == im.container_grid:
+		grid = null
+		if im.hovered_attachment_slot == -1:
+			_snap_back()
+			return
+
 	# dragging item to invalid slot or unequipping from equipped items/attachments
 	if grid:
 		var slot: Vector2i = grid.global_to_slot(center_position)
