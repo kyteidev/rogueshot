@@ -6,11 +6,17 @@
 [ext_resource type="Script" uid="uid://crndixljqmk8n" path="res://scripts/items/type_data/attachment_data.gd" id="4_5xfjt"]
 [ext_resource type="Script" uid="uid://b5o4eopywvkb2" path="res://scripts/items/type_data/attachment_type_data/laser_data.gd" id="5_mw6j4"]
 
+[sub_resource type="Curve" id="Curve_kmw3g"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.7816092, 0.85396826), -0.7457141, -0.7457141, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
 [sub_resource type="Resource" id="Resource_pxf23"]
 script = ExtResource("5_mw6j4")
 laser_color = Color(1, 0, 0, 1)
+falloff = SubResource("Curve_kmw3g")
 laser_origin = Vector2(6, 2)
-laser_alpha = 0.35
+laser_alpha = 0.5
+max_range = 400.0
 metadata/_custom_type_script = "uid://b5o4eopywvkb2"
 
 [sub_resource type="Resource" id="Resource_ei5jy"]

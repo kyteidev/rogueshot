@@ -2,11 +2,13 @@ class_name LaserSight
 extends Node2D
 
 const COLLISION_MASK = 1
+const FADE_STEPS = 32
 
-var start: Vector2
-var end: Vector2
+var start_pos: Vector2
+var end_pos: Vector2
 var hit := false
 var data: LaserData
+var fade_length: float
 
 var ray := RayCast2D.new()
 
@@ -26,9 +28,21 @@ func _draw() -> void:
 	if not data:
 		return
 
-	draw_line(start, end, Color(data.laser_color, data.laser_alpha), 1.0)
+	var points := PackedVector2Array()
+	var colors := PackedColorArray()
+
+	for i in FADE_STEPS + 1:
+		var point: Vector2 = start_pos.lerp(end_pos, float(i) / FADE_STEPS)
+		points.append(point)
+		colors.append(Color(data.laser_color, _alpha_at(point)))
+
+	draw_polyline_colors(points, colors, 1.0)
+
 	if hit:
-		draw_rect(Rect2(end - Vector2.ONE * 0.75, Vector2.ONE * 1.5), data.laser_color)
+		draw_rect(
+			Rect2(end_pos - Vector2.ONE * 0.75, Vector2.ONE * 1.5),
+			Color(data.laser_color, _alpha_at(end_pos)),
+		)
 
 
 func update_beam(
@@ -49,16 +63,25 @@ func update_beam(
 		return
 
 	# laser stops at viewport boundaries, no need to render beyong that
-	var length: float = get_viewport_rect().size.length()
+	var length: float = minf(get_viewport_rect().size.length(), laser_data.max_range)
+	fade_length = length
 
 	ray.global_position = laser_origin
 	ray.target_position = direction * length
 	ray.force_raycast_update()
 
-	start = laser_origin
+	start_pos = laser_origin
 	hit = ray.is_colliding()
-	end = ray.get_collision_point() if hit else laser_origin + direction * length
+	end_pos = ray.get_collision_point() if hit else laser_origin + direction * length
 
 	data = laser_data
 	show()
 	queue_redraw()
+
+
+func _alpha_at(point: Vector2) -> float:
+	if not data.falloff:
+		return data.laser_alpha
+
+	var offset: float = clampf(start_pos.distance_to(point) / fade_length, 0.0, 1.0)
+	return data.laser_alpha * data.falloff.sample_baked(offset)
