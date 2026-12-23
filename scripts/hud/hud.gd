@@ -4,6 +4,7 @@ const HEALTH_BAR_DELAY = 0.5
 
 const EQUIPPED_WEAPON_COLOR = Color("759cea")
 const BASE_WEAPON_COLOR = Color("fdf1ff")
+const WEAPON_SCALE = 2.0
 
 const FADE_DURATION = 0.1
 
@@ -33,7 +34,7 @@ var health_tween: Tween
 @onready var health_bar_text: Label = $HealthBarContainer/HealthBar/HealthBarText
 @onready var health_timer: Timer = $HealthBarContainer/HealthBarOutline/HealthBarTimer
 
-@onready var equipped_weapons_container: MarginContainer = $EquippedWeaponsContainer
+@onready var equipped_weapons_container: MarginContainer = %EquippedWeaponsContainer
 @onready var primary_weapon: TextureRect = %Primary
 @onready var secondary_weapon: TextureRect = %Secondary
 @onready var primary_weapon_keybind: Label = $EquippedWeaponsContainer/EquippedContainer/Primary/KeybindLabel
@@ -41,7 +42,7 @@ var health_tween: Tween
 
 @onready var action_hint_label: Label = $ActionHint
 
-@onready var weapon: Node2D = player.get_node("./Weapon")
+@onready var player_weapon: Node2D = player.get_node("./Weapon")
 
 @onready var damage_vignette: ColorRect = %DamageVignette
 
@@ -51,6 +52,9 @@ var health_tween: Tween
 
 func _ready() -> void:
 	visible = true
+
+	equipped_weapons_container.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	equipped_weapons_container.offset_left = equipped_weapons_container.offset_right
 
 	# connect signals for cursor enter and exit
 	ammo_mag_container.mouse_entered.connect(
@@ -123,9 +127,9 @@ func _process(delta: float) -> void:
 	health_loss_bar.value = displayed_health_loss
 
 	# update equipped weapon display
-	var primary_color: Color = EQUIPPED_WEAPON_COLOR if weapon.weapon_index == 0 \
+	var primary_color: Color = EQUIPPED_WEAPON_COLOR if player_weapon.weapon_index == 0 \
 			else BASE_WEAPON_COLOR
-	var secondary_color: Color = EQUIPPED_WEAPON_COLOR if weapon.weapon_index == 1 \
+	var secondary_color: Color = EQUIPPED_WEAPON_COLOR if player_weapon.weapon_index == 1 \
 			else BASE_WEAPON_COLOR
 	primary_weapon.material.set("shader_parameter/shade_color", primary_color)
 	secondary_weapon.material.set("shader_parameter/shade_color", secondary_color)
@@ -171,14 +175,16 @@ func update_hint_label(shown: bool, keybind_name: String = "", hint_text: String
 
 
 func _update_weapon_textures() -> void:
-	if im.equipped_weapons[0] != null:
-		var primary: ItemData = im.equipped_weapons[0]
-		var mag_attached: bool = primary.type_data.mag_attached
-		primary_weapon.texture = WeaponComposer.get_texture(primary, mag_attached)
-	if im.equipped_weapons[1] != null:
-		var secondary: ItemData = im.equipped_weapons[1]
-		var mag_attached: bool = secondary.type_data.mag_attached
-		secondary_weapon.texture = WeaponComposer.get_texture(secondary, mag_attached)
+	var weapons: Array[TextureRect] = [primary_weapon, secondary_weapon]
+	for i in weapons.size():
+		var target_weapon: ItemData = im.equipped_weapons[i]
+		if target_weapon == null:
+			continue
+
+		var weapon_icon: TextureRect = weapons[i]
+		var mag_attached: bool = target_weapon.type_data.mag_attached
+		weapon_icon.texture = WeaponComposer.get_texture(target_weapon, mag_attached, false)
+		weapon_icon.custom_minimum_size = weapon_icon.texture.get_size() * WEAPON_SCALE
 
 
 func _fade_in(node: Variant, self_modulate := false) -> void:

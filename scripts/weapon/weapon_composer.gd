@@ -5,14 +5,14 @@ const MARGIN = 2
 static var cache: Dictionary[String, Texture2D] = { }
 
 
-static func get_texture(weapon: ItemData, mag_attached: bool) -> Texture2D:
+static func get_texture(weapon: ItemData, mag_attached: bool, keep_base := true) -> Texture2D:
 	var weapon_data: WeaponData = weapon.type_data
 
 	var base_texture: Texture2D = weapon.icon
 	if mag_attached:
 		base_texture = weapon_data.loaded_icon
 
-	if weapon_data.attachments.size() == 0:
+	if keep_base and weapon_data.attachments.size() == 0:
 		return base_texture
 
 	var key: String = _create_key(weapon, weapon_data, mag_attached)
