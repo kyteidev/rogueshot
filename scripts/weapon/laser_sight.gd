@@ -26,6 +26,7 @@ func _ready() -> void:
 # draws the laser beam
 func _draw() -> void:
 	if not data:
+		visible = false
 		return
 
 	var points := PackedVector2Array()
