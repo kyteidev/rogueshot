@@ -80,7 +80,18 @@ func _ready() -> void:
 			_fade_in(equipped_weapons_container),
 	)
 
+	# signals for equipped weapon display
 	im.weapon_equipped.connect(_update_weapon_textures)
+	im.attachment_loaded.connect(
+		func(target_weapon: ItemData) -> void:
+			if target_weapon in im.equipped_weapons:
+				_update_weapon_textures(),
+	)
+	im.attachment_unloaded.connect(
+		func(target_weapon: ItemData) -> void:
+			if target_weapon in im.equipped_weapons:
+				_update_weapon_textures(),
+	)
 
 
 func _process(delta: float) -> void:
