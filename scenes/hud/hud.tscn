@@ -219,6 +219,7 @@ offset_bottom = -76.0
 grow_horizontal = 0
 grow_vertical = 0
 scale = Vector2(2, 2)
+size_flags_horizontal = 10
 
 [node name="EquippedContainer" type="VBoxContainer" parent="EquippedWeaponsContainer" unique_id=1303273148]
 layout_mode = 2
