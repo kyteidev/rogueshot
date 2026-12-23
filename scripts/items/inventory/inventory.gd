@@ -21,14 +21,17 @@ var slide_tween: Tween
 
 var equipment_view_orig_pos: Vector2
 var equipment_layout_orig_pos: Vector2
+var equipment_container_orig_pos: Vector2
 
 var weapon_info_orig_pos: Vector2
+var equipped_items_orig_pos: Vector2
 
 var container_view_orig_pos: Vector2
 var inventory_view_orig_pos: Vector2
 
 @onready var slots_container: GridContainer = %SlotsContainer
 @onready var items_container: Control = %ItemsContainer
+@onready var equipped_items_container: Control = %EquippedItemsContainer
 
 @onready var equipment_view: VBoxContainer = %EquipmentView
 @onready var equipment_layout: TextureRect = %EquipmentLayout
@@ -69,8 +72,10 @@ func _ready() -> void:
 	# set original pos stuff
 	equipment_view_orig_pos = equipment_view.global_position
 	equipment_layout_orig_pos = equipment_layout.global_position
+	equipment_container_orig_pos = equipment_container.global_position
 
 	weapon_info_orig_pos = weapon_info.global_position
+	equipped_items_orig_pos = equipped_items_container.global_position
 
 	container_view_orig_pos = container_view.global_position
 	inventory_view_orig_pos = inventory_view.global_position
@@ -234,6 +239,14 @@ func _animate_inventory() -> void:
 		equipment_view_orig_pos.x + equipment_view.size.x,
 		equipment_layout_orig_pos.x + equipment_layout.size.x,
 	)
+	equipment_offset = maxf(
+		equipment_offset,
+		equipment_container_orig_pos.x + equipment_container.size.x,
+	)
+	equipment_offset = maxf(
+		equipment_offset,
+		equipped_items_orig_pos.x + equipped_items_container.size.x,
+	)
 
 	_slide_in(
 		equipment_view,
@@ -245,7 +258,18 @@ func _animate_inventory() -> void:
 		equipment_layout_orig_pos.x - equipment_offset,
 		equipment_layout_orig_pos.x,
 	)
-	_slide_in(weapon_info, -195.0, weapon_info_orig_pos.x)
+	_slide_in(
+		equipment_container,
+		equipment_container_orig_pos.x - equipment_offset,
+		equipment_container_orig_pos.x,
+	)
+	_slide_in(
+		equipped_items_container,
+		equipped_items_orig_pos.x - equipment_offset,
+		equipped_items_orig_pos.x,
+	)
+
+	_slide_in(weapon_info, -196.0, weapon_info_orig_pos.x)
 	_slide_in(container_view, -248.0, container_view_orig_pos.x)
 	_slide_in(inventory_view, 640.0, inventory_view_orig_pos.x)
 
@@ -261,7 +285,5 @@ func _snap_all_items() -> void:
 
 
 func _set_equipped_items_visible(on: bool) -> void:
-	var equipped_items: Array = im.equipped_items.values()
-	for child in items_container.get_children():
-		if child is InventoryItem and child.data in equipped_items:
-			child.visible = on and not sm.weapon_info_shown
+	for child in equipped_items_container.get_children():
+		child.visible = on and not sm.weapon_info_shown

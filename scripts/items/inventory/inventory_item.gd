@@ -58,6 +58,7 @@ var showing_tooltip := false
 
 @onready var player_items: Control = get_tree().get_first_node_in_group("unique_inventory_items")
 @onready var container_items: Control = get_tree().get_first_node_in_group("unique_container_items")
+@onready var equipped_items: Control = get_tree().get_first_node_in_group("unique_equipped_items")
 
 @onready var inventory: CanvasLayer = get_tree().get_first_node_in_group("unique_inventory")
 @onready var tooltip: PanelContainer = inventory.get_node("./Tooltip")
@@ -329,7 +330,6 @@ func equip_item() -> void:
 	if old_slot != null:
 		im.unequip_item(old_slot)
 	im.remove_item(data, false)
-	_update_parent()
 
 	var correct_equipment_slot: String
 	if not im.hovered_equipment:
@@ -349,6 +349,7 @@ func equip_item() -> void:
 	global_position.y = equipment_slot_pos.y
 
 	im.equip_item(correct_equipment_slot, data)
+	_update_parent()
 
 	prev_pos = global_position
 
@@ -380,7 +381,6 @@ func equip_attachment(to_weapon: ItemData = null) -> void:
 	if data.rotated:
 		_rotate()
 	im.remove_item(data, false)
-	_update_parent()
 
 	visible = panel_weapon_shown
 	if panel_weapon_shown:
@@ -396,6 +396,8 @@ func equip_attachment(to_weapon: ItemData = null) -> void:
 
 	data.type_data.attached = true
 	data.type_data.attached_to = weapon
+
+	_update_parent()
 
 
 func unequip_attachment(weapon: ItemData, attachment: ItemData = data) -> void:
@@ -561,8 +563,15 @@ func _load_item(loaded_item: InventoryItem) -> void:
 
 
 func _update_parent() -> void:
-	var in_container: bool = im.container_grid != null and im.grid_of(data) == im.container_grid
-	var target_container: Control = container_items if in_container else player_items
+	var is_equipped: bool = data in im.equipped_items.values()
+	var is_attached: bool = data.type_data is AttachmentData and data.type_data.attached
+
+	var target_container: Control = player_items
+	if is_equipped or is_attached:
+		target_container = equipped_items
+	elif im.container_grid != null and im.grid_of(data) == im.container_grid:
+		target_container = container_items
+
 	if get_parent() != target_container:
 		reparent(target_container)
 
@@ -736,12 +745,13 @@ func _release_item() -> void:
 			_snap_back()
 			return
 
-		_update_parent()
 		global_position = grid.slot_to_global(slot)
 		if data in im.equipped_items.values():
 			im.unequip_item(im.equipped_items.find_key(data))
 		if is_attached_to_shown_weapon():
 			unequip_attachment(im.info_panel_shown_weapon)
+
+		_update_parent()
 
 	# dragging item to equipment slot
 	elif im.hovered_equipment != "" and im.container_grid == null:

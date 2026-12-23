@@ -77,6 +77,7 @@ unique_weapon=""
 unique_tilemap_ground=""
 unique_weapon_info_panel=""
 unique_container_items=""
+unique_equipped_items=""
 
 [input]
 

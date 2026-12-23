@@ -164,12 +164,20 @@ offset_bottom = 252.0
 
 [node name="WeaponInfo" parent="InventoryContainer" unique_id=271876297 instance=ExtResource("4_efxst")]
 unique_name_in_owner = true
-visible = false
 layout_mode = 0
 offset_left = 54.0
 offset_top = 32.0
-offset_right = 249.0
+offset_right = 250.0
 offset_bottom = 232.0
+
+[node name="EquippedItemsContainer" type="Control" parent="InventoryContainer" unique_id=1946586757 groups=["unique_equipped_items"]]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = 54.0
+offset_top = 56.0
+offset_right = 250.0
+offset_bottom = 326.0
+mouse_filter = 2
 
 [node name="ContainerView" type="VBoxContainer" parent="InventoryContainer" unique_id=1144778942]
 unique_name_in_owner = true
@@ -215,6 +223,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="ContainerSlots" type="GridContainer" parent="InventoryContainer/ContainerView/ContainerNodes" unique_id=2100481387]
 unique_name_in_owner = true
