@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bqphcucuyi2dr"]
+
+[ext_resource type="Script" uid="uid://coqypqa0006b" path="res://scripts/items/item_data.gd" id="1_136vh"]
+[ext_resource type="Script" uid="uid://crndixljqmk8n" path="res://scripts/items/type_data/attachment_data.gd" id="2_8vugc"]
+[ext_resource type="Texture2D" uid="uid://cx5em1boknqna" path="res://assets/sprites/items/weapons/attachments/lasers/pl3.png" id="2_uarep"]
+[ext_resource type="Texture2D" uid="uid://c8to73mur4vax" path="res://assets/sprites/items/weapons/attachments/lasers/pl3_overlay.png" id="3_hqypg"]
+[ext_resource type="Script" uid="uid://b5o4eopywvkb2" path="res://scripts/items/type_data/attachment_type_data/laser_data.gd" id="3_l7r4p"]
+
+[sub_resource type="Resource" id="Resource_8vugc"]
+script = ExtResource("3_l7r4p")
+laser_color = Color(1, 0, 0, 1)
+laser_origin = Vector2(3, 1.5)
+laser_alpha = 0.3
+metadata/_custom_type_script = "uid://b5o4eopywvkb2"
+
+[sub_resource type="Resource" id="Resource_136vh"]
+script = ExtResource("2_8vugc")
+overlay_texture = ExtResource("3_hqypg")
+type = 3
+type_data = SubResource("Resource_8vugc")
+origin_point = Vector2(3, 0)
+compatible = Array[int]([1])
+hipfire_spread_multiplier = 0.85
+metadata/_custom_type_script = "uid://crndixljqmk8n"
+
+[resource]
+script = ExtResource("1_136vh")
+id = &"pl3"
+name = "PL3"
+tooltip_name = "PL3 Laser"
+description = "A small, compact laser attachment for small firearms. This is the third generation of the PL series, featuring a more compact design and a higher power output."
+type = 11
+type_data = SubResource("Resource_136vh")
+icon = ExtResource("2_uarep")
+weight = 0.08
+item_scale = 1.5
+size = Vector2i(2, 1)
+metadata/_custom_type_script = "uid://coqypqa0006b"
