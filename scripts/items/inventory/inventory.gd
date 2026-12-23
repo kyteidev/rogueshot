@@ -247,6 +247,7 @@ func _animate_inventory() -> void:
 		equipment_offset,
 		equipped_items_orig_pos.x + equipped_items_container.size.x,
 	)
+	equipment_offset = maxf(equipment_offset, weapon_info_orig_pos.x + weapon_info.size.x)
 
 	_slide_in(
 		equipment_view,
@@ -268,8 +269,8 @@ func _animate_inventory() -> void:
 		equipped_items_orig_pos.x - equipment_offset,
 		equipped_items_orig_pos.x,
 	)
+	_slide_in(weapon_info, weapon_info_orig_pos.x - equipment_offset, weapon_info_orig_pos.x)
 
-	_slide_in(weapon_info, -196.0, weapon_info_orig_pos.x)
 	_slide_in(container_view, -248.0, container_view_orig_pos.x)
 	_slide_in(inventory_view, 640.0, inventory_view_orig_pos.x)
 
