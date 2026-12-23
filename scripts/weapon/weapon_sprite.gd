@@ -11,11 +11,14 @@ var muzzle_orig_pos := Vector2.ZERO
 var im := ItemManager
 
 @onready var muzzle: Marker2D = $Muzzle
+@onready var magazine: Sprite2D = %Magazine
 
 
 func _ready() -> void:
 	orig_offset = offset
 	muzzle_orig_pos = muzzle.position
+
+	magazine.visible = false
 
 	if player_weapon:
 		im.attachment_loaded.connect(_refresh_texture.unbind(1))
