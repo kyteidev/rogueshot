@@ -11,7 +11,7 @@ var muzzle_orig_pos := Vector2.ZERO
 var im := ItemManager
 
 @onready var muzzle: Marker2D = $Muzzle
-@onready var magazine: Sprite2D = %Magazine
+@onready var magazine: Sprite2D = $Magazine
 
 
 func _ready() -> void:

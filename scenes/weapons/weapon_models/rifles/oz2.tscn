@@ -21,7 +21,6 @@ position = Vector2(18, -1.5)
 position = Vector2(5, -1.5)
 
 [node name="Magazine" type="Sprite2D" parent="." unique_id=321364989]
-unique_name_in_owner = true
 visible = false
 position = Vector2(5.5, 2.5)
 texture = ExtResource("4_32jl1")
