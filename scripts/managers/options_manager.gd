@@ -22,7 +22,7 @@ func _ready() -> void:
 	# 		-> 0: gameplay, 1: video, 2: audio, 3: controls
 	# layer 1: options
 	options = [
-		{ "camera_shake": true, "particles": true },
+		{ "camera_shake": true, "particles": true, "inventory_animation": true },
 		{ "crt_filter": true, "crt_discoloration": false },
 		{ "master_volume": 100.0, "bgm": true, "sfx": true },
 		# keybinds are managed independently in option_keybind_button.gd

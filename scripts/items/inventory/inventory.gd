@@ -11,6 +11,7 @@ const SLIDE_DURATION = 0.2
 
 var sm := StateManager
 var im := ItemManager
+var om := OptionsManager
 
 var showing_container := false:
 	set(value):
@@ -276,7 +277,8 @@ func _animate_inventory() -> void:
 
 
 func _slide_in(panel: Control, from: float, to: float) -> void:
-	slide_tween.tween_property(panel, "global_position:x", to, SLIDE_DURATION).from(from)
+	var duration: float = SLIDE_DURATION if om.get_option("inventory_animation") else 0.0
+	slide_tween.tween_property(panel, "global_position:x", to, duration).from(from)
 
 
 func _snap_all_items() -> void:
