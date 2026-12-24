@@ -29,3 +29,4 @@
 - Item Equip by mrickey13 - https://freesound.org/s/518850/
 - OpenBag.wav by TriqyStudio - https://freesound.org/s/467604/ - License: Attribution 4.0
 - Pick up Item 1.wav by SilverIllusionist - https://freesound.org/s/411177/ - License: Attribution 4.0
+- Battle Rifle.wav by morganpurkis - https://freesound.org/s/391725/ - License: Creative Commons 0
