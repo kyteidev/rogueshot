@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://ubtlgiy16mvw"]
+
+[ext_resource type="Texture2D" uid="uid://b5a3ncb3g5rtw" path="res://assets/sprites/items/weapons/bullets/308/308_casing.png" id="1_e6olu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3upmk"]
+size = Vector2(36, 12)
+
+[node name="308Casing" type="Sprite2D" unique_id=912253283]
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("1_e6olu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1499571199]
+shape = SubResource("RectangleShape2D_3upmk")

@@ -24,7 +24,9 @@
 [ext_resource type="Resource" uid="uid://di4vpy8p25vvs" path="res://resources/items/weapons/pistols/gl18/gl18.tres" id="22_kmw3g"]
 [ext_resource type="Resource" uid="uid://djddh3e4das7q" path="res://resources/items/attachments/suppressors/ti19s.tres" id="23_43d3l"]
 [ext_resource type="Resource" uid="uid://ciuaxrrej43ip" path="res://resources/items/weapons/rifles/oz-2/oz2_mag.tres" id="23_fit54"]
+[ext_resource type="Resource" uid="uid://dfeoor02un5b6" path="res://resources/items/ammo/308.tres" id="24_2uskr"]
 [ext_resource type="Resource" uid="uid://c0uqga1kdu4t4" path="res://resources/items/weapons/rifles/obr276/obr276.tres" id="24_fit54"]
+[ext_resource type="Resource" uid="uid://clbie6ews1yvb" path="res://resources/items/ammo/556.tres" id="24_ycqxb"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hpfpv"]
 texture = ExtResource("2_17cyv")
@@ -114,7 +116,7 @@ enemy = NodePath("../Enemy")
 [node name="Inventory" parent="." unique_id=1946403224 node_paths=PackedStringArray("reticle") instance=ExtResource("7_ylwvt")]
 visible = false
 reticle = NodePath("../Reticle")
-starting_items = Array[ExtResource("9_7exj4")]([ExtResource("12_sm6th"), ExtResource("19_tab0p"), ExtResource("16_ydft7"), ExtResource("17_31g8f"), ExtResource("20_ei5jy"), ExtResource("21_4p0lw"), ExtResource("22_kmw3g"), ExtResource("23_43d3l"), ExtResource("24_fit54"), ExtResource("22_43d3l"), ExtResource("23_fit54")])
+starting_items = Array[ExtResource("9_7exj4")]([ExtResource("12_sm6th"), ExtResource("19_tab0p"), ExtResource("16_ydft7"), ExtResource("17_31g8f"), ExtResource("20_ei5jy"), ExtResource("21_4p0lw"), ExtResource("22_kmw3g"), ExtResource("23_43d3l"), ExtResource("24_fit54"), ExtResource("22_43d3l"), ExtResource("23_fit54"), ExtResource("24_2uskr"), ExtResource("24_ycqxb")])
 
 [node name="PauseManu" parent="." unique_id=1248834952 node_paths=PackedStringArray("reticle", "inventory") instance=ExtResource("5_d1y6d")]
 visible = false

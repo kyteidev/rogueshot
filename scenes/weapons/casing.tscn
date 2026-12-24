@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://d3mcdtjdo4kv8" path="res://scripts/weapon/casing.gd" id="1_ofxx0"]
 [ext_resource type="PackedScene" uid="uid://dnbpq3a2eyoq7" path="res://scenes/weapons/bullets/9x19/9x19_casing.tscn" id="2_rbj44"]
 [ext_resource type="PackedScene" uid="uid://dqhriobfowinv" path="res://scenes/weapons/bullets/556/556_casing.tscn" id="3_15uyq"]
+[ext_resource type="PackedScene" uid="uid://ubtlgiy16mvw" path="res://scenes/weapons/bullets/308/308_casing.tscn" id="4_15uyq"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_tn0ww"]
 friction = 0.6
@@ -21,7 +22,8 @@ angular_damp = 2.0
 script = ExtResource("1_ofxx0")
 bullet_casings = Dictionary[int, PackedScene]({
 1: ExtResource("2_rbj44"),
-2: ExtResource("3_15uyq")
+2: ExtResource("3_15uyq"),
+3: ExtResource("4_15uyq")
 })
 
 [node name="Timer" type="Timer" parent="." unique_id=944217887]

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ct25setqlsdgc" path="res://scripts/weapon/bullet.gd" id="1_y25gk"]
 [ext_resource type="PackedScene" uid="uid://7ob3wplnye6g" path="res://scenes/weapons/bullets/9x19/9x19.tscn" id="2_1t05q"]
 [ext_resource type="PackedScene" uid="uid://dmdofq6ig7lik" path="res://scenes/weapons/bullets/556/556.tscn" id="3_ymvs7"]
+[ext_resource type="PackedScene" uid="uid://buj1rt68ka0pi" path="res://scenes/weapons/bullets/308/308.tscn" id="4_ymvs7"]
 
 [sub_resource type="Curve" id="Curve_4iqke"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 0.27123284), 0.0, 0.0, 0, 0]
@@ -17,7 +18,8 @@ collision_layer = 2
 script = ExtResource("1_y25gk")
 bullet_calibers = Dictionary[int, PackedScene]({
 1: ExtResource("2_1t05q"),
-2: ExtResource("3_ymvs7")
+2: ExtResource("3_ymvs7"),
+3: ExtResource("4_ymvs7")
 })
 
 [node name="Trail" type="Line2D" parent="." unique_id=343892780]

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dfeoor02un5b6"]
+
+[ext_resource type="Script" uid="uid://coqypqa0006b" path="res://scripts/items/item_data.gd" id="1_8a5e4"]
+[ext_resource type="Texture2D" uid="uid://dupwskp4i0d05" path="res://assets/sprites/items/weapons/bullets/308/308.png" id="2_02fw1"]
+[ext_resource type="Script" uid="uid://dsupdcfcpbi3s" path="res://scripts/items/type_data/ammo_data.gd" id="3_q0td7"]
+
+[sub_resource type="Resource" id="Resource_ycqxb"]
+script = ExtResource("3_q0td7")
+type = 3
+metadata/_custom_type_script = "uid://dsupdcfcpbi3s"
+
+[resource]
+script = ExtResource("1_8a5e4")
+id = &"ammo_308"
+name = ".308"
+tooltip_name = ".308 Ammo"
+description = "A large caliber used in battle rifles. Hits pretty hard, but takes up more space."
+type = 10
+type_data = SubResource("Resource_ycqxb")
+icon = ExtResource("2_02fw1")
+max_stack = 120
+count = 30
+weight = 0.024
+item_scale = 0.85
+scale = 0.2
+metadata/_custom_type_script = "uid://coqypqa0006b"

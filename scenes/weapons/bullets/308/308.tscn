@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://buj1rt68ka0pi"]
+
+[ext_resource type="Texture2D" uid="uid://dupwskp4i0d05" path="res://assets/sprites/items/weapons/bullets/308/308.png" id="1_yyyqh"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yu437"]
+radius = 4.0
+height = 28.0
+
+[node name="556" type="Sprite2D" unique_id=28048609]
+texture = ExtResource("1_yyyqh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1509082275]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_yu437")
