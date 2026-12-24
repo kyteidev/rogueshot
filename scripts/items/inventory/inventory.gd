@@ -135,7 +135,7 @@ func toggle_inventory(standard_view := true) -> void:
 		equipment_container.visible = standard_view and visible
 		equipment_label.visible = standard_view and visible
 
-	container_view.visible = not standard_view and visible
+		container_view.visible = not standard_view and visible
 
 	# move cursor to reticle after exiting
 	if reticle.position != get_viewport().get_mouse_position():
