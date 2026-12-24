@@ -15,7 +15,7 @@ base_texture = ExtResource("1_0rt2y")
 loaded_texture = ExtResource("3_h0nn5")
 
 [node name="Muzzle" type="Marker2D" parent="." unique_id=1898682715]
-position = Vector2(29, -3)
+position = Vector2(28, -2.5)
 
 [node name="Ejection" type="Marker2D" parent="." unique_id=746312298]
 position = Vector2(5, -2.5)
