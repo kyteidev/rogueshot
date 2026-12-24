@@ -44,7 +44,10 @@ func _update_hover_visuals() -> void:
 			im.hovered_attachment_slot = slot_type
 
 			# check if slot is already occupied
-			if slot_type in weapon_info.shown_weapon.type_data.attachments.keys():
+			if (
+				slot_type in weapon_info.shown_weapon.type_data.attachments.keys()
+				and not im.dragged_item.data.type_data.attached
+			):
 				highlight.visible = false
 				return
 
