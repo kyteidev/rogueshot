@@ -134,11 +134,7 @@ func add_item(
 func remove_item(item_data: ItemData, destroy_item := true) -> void:
 	_clear_item(item_data)
 
-	var item: InventoryItem
-	for child in get_item_nodes():
-		if child.data == item_data:
-			item = child
-			break
+	var item: InventoryItem = find_item_node(item_data)
 	if item == null:
 		return
 
@@ -250,12 +246,19 @@ func grid_at(pos: Vector2) -> ItemGrid:
 	return null
 
 
+func find_item_node(item: ItemData) -> InventoryItem:
+	for child in get_item_nodes():
+		if child.data == item and not child.is_queued_for_deletion():
+			return child
+	return null
+
+
 func get_item_nodes() -> Array[Node]:
 	var nodes: Array[Node] = []
 	var player_items: Control = get_tree().get_first_node_in_group("unique_inventory_items")
 	var container_items: Control = get_tree().get_first_node_in_group("unique_container_items")
 	var equipped_items_container: Control = get_tree().get_first_node_in_group(
-		"unique_container_items"
+		"unique_equipped_items"
 	)
 	nodes.append_array(player_items.get_children())
 	nodes.append_array(container_items.get_children())

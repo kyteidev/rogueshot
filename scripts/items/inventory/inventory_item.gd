@@ -298,7 +298,9 @@ func setup(item_data: ItemData) -> void:
 		for attachment: ItemData in data.type_data.attachments.values():
 			attachment.type_data.attached = true
 			attachment.type_data.attached_to = data
-			im.spawn_inventory_item(attachment)
+
+			if im.find_item_node(attachment) == null:
+				im.spawn_inventory_item(attachment)
 
 	if data.type_data is AttachmentData and data.type_data.attached:
 		equip_attachment(data.type_data.attached_to)
@@ -778,10 +780,7 @@ func _release_item() -> void:
 			unequip_attachment(weapon, occupant)
 			_swap_item(occupant)
 
-		if occupant == null:
-			equip_attachment(weapon)
-		else:
-			_snap_back()
+		equip_attachment(weapon)
 
 	else:
 		# if dragging e.g. mag to equipped weapon
