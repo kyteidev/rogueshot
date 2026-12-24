@@ -33,7 +33,7 @@ metadata/_custom_type_script = "uid://crndixljqmk8n"
 [resource]
 script = ExtResource("1_y4rk1")
 id = &"mrs3b"
-name = "MRS-3B"
+name = "MRS"
 tooltip_name = "MRS-3B Red Dot"
 description = "Designed and manufactured by Kestrel Optical, the MRS-3B is the go-to sight for the special forces. Maybe this one won't die mid-breach..."
 type = 11
