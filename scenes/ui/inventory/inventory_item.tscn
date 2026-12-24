@@ -11,9 +11,9 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_558d4"]
 shader = ExtResource("2_sn6l7")
 shader_parameter/outline_color = Color(0, 0, 0, 1)
-shader_parameter/outline_size = 0.10000000149012
+shader_parameter/outline_size = 0.20000000298024
 shader_parameter/alpha_threshold = 0.0
-shader_parameter/outline_samples = 4
+shader_parameter/outline_samples = 8
 shader_parameter/shade_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_vjox6"]
