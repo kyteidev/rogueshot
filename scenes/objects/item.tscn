@@ -9,7 +9,7 @@ shader = ExtResource("2_s8enn")
 shader_parameter/outline_color = Color(0.98039216, 1, 0.7607843, 1)
 shader_parameter/outline_size = 0.0
 shader_parameter/alpha_threshold = 0.0
-shader_parameter/outline_samples = 4
+shader_parameter/outline_samples = 8
 shader_parameter/shade_color = Color(1, 1, 1, 0)
 
 [node name="Item" type="RigidBody2D" unique_id=1037843708]
