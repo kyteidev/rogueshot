@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://djddh3e4das7q"]
+
+[ext_resource type="Script" uid="uid://coqypqa0006b" path="res://scripts/items/item_data.gd" id="1_1lst4"]
+[ext_resource type="Texture2D" uid="uid://dcty2wfxnxvdj" path="res://assets/sprites/items/weapons/attachments/suppressors/ti19s.png" id="2_yuh8j"]
+[ext_resource type="Texture2D" uid="uid://c4cyr4fjk86ks" path="res://assets/sprites/items/weapons/attachments/suppressors/ti19s_overlay.png" id="3_l8wc0"]
+[ext_resource type="Script" uid="uid://crndixljqmk8n" path="res://scripts/items/type_data/attachment_data.gd" id="4_hr7ur"]
+[ext_resource type="Script" uid="uid://bsg63e5r70bft" path="res://scripts/items/type_data/attachment_type_data/suppressor_data.gd" id="5_abp3n"]
+
+[sub_resource type="Resource" id="Resource_qc2yx"]
+script = ExtResource("5_abp3n")
+metadata/_custom_type_script = "uid://bsg63e5r70bft"
+
+[sub_resource type="Resource" id="Resource_43d3l"]
+script = ExtResource("4_hr7ur")
+overlay_texture = ExtResource("3_l8wc0")
+type = 1
+type_data = SubResource("Resource_qc2yx")
+origin_point = Vector2(0, 2)
+compatible = Array[int]([1])
+damage_multiplier = 0.97
+range_multiplier = 0.95
+hipfire_spread_multiplier = 0.97
+ads_spread_multiplier = 0.97
+sound_multiplier = 0.36
+muzzle_flash_multiplier = 0.38
+smoke_multiplier = 0.78
+metadata/_custom_type_script = "uid://crndixljqmk8n"
+
+[resource]
+script = ExtResource("1_1lst4")
+id = &"ti19s"
+name = "Ti19S"
+tooltip_name = "Ti19S Suppressor"
+description = "A small titanium suppressor that fits weapons using the 9x19mm caliber. It is best suited for pistols."
+type = 11
+type_data = SubResource("Resource_43d3l")
+icon = ExtResource("2_yuh8j")
+weight = 0.22
+has_durability = true
+durability_rate = 0.04
+item_scale = 1.5
+scale = 0.5
+size = Vector2i(2, 1)
+metadata/_custom_type_script = "uid://coqypqa0006b"
