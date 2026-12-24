@@ -777,7 +777,11 @@ func _release_item() -> void:
 
 			unequip_attachment(weapon, occupant)
 			_swap_item(occupant)
-		equip_attachment(weapon)
+
+		if occupant == null:
+			equip_attachment(weapon)
+		else:
+			_snap_back()
 
 	else:
 		# if dragging e.g. mag to equipped weapon
