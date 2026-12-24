@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://b1kjmm10wwwd6"]
+
+[ext_resource type="Script" uid="uid://coqypqa0006b" path="res://scripts/items/item_data.gd" id="1_irx5k"]
+[ext_resource type="Script" uid="uid://bljf4ckjb0kgb" path="res://scripts/items/type_data/mag_data.gd" id="2_0eys5"]
+[ext_resource type="Texture2D" uid="uid://c4q2cw2yxd3rh" path="res://assets/sprites/items/weapons/guns/rifles/obr276/obr276_mag.png" id="2_y7q57"]
+
+[sub_resource type="Resource" id="Resource_0eys5"]
+script = ExtResource("2_0eys5")
+caliber = 3
+compatible = 4
+metadata/_custom_type_script = "uid://bljf4ckjb0kgb"
+
+[resource]
+script = ExtResource("1_irx5k")
+id = &"obr276_mag"
+name = "Mag."
+tooltip_name = "OBR-276 Magazine"
+description = "A large magazine that can hold up to 20 rounds of .308 caliber ammunition."
+type = 9
+type_data = SubResource("Resource_0eys5")
+icon = ExtResource("2_y7q57")
+weight = 0.25
+has_durability = true
+durability_rate = 1.4
+item_scale = 0.7
+scale = 0.75
+size = Vector2i(1, 2)
+container = true
+container_load_time = 1.7
+container_item_type = 10
+container_max_size = 20
+metadata/_custom_type_script = "uid://coqypqa0006b"

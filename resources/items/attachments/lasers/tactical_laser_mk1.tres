@@ -25,7 +25,7 @@ overlay_texture = ExtResource("3_je6dg")
 type = 3
 type_data = SubResource("Resource_pxf23")
 origin_point = Vector2(5, 0)
-compatible = Array[int]([2])
+compatible = Array[int]([2, 4])
 hipfire_spread_multiplier = 0.8
 metadata/_custom_type_script = "uid://crndixljqmk8n"
 

@@ -1,12 +1,13 @@
 class_name WeaponData
 extends ItemTypeData
 
-# greatest id: 3
+# greatest id: 4
 enum Weapon {
 	NONE = 0,
 	GL18 = 1,
 	OZ1 = 3,
 	OZ2 = 2,
+	OBR276 = 4,
 }
 
 @export var weapon: Weapon

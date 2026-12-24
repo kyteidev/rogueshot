@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b5wk2d8a022vm"]
 
-[ext_resource type="Texture2D" uid="uid://l03bvdf7cx6g" path="res://assets/sprites/items/weapons/guns/pistols/gl18/gl18_loaded.png" id="1_fwdbw"]
+[ext_resource type="Texture2D" uid="uid://kx5m4kevr1od" path="res://assets/sprites/items/weapons/guns/rifles/obr276/obr276_empty.png" id="1_fwdbw"]
 [ext_resource type="Texture2D" uid="uid://c4cyr4fjk86ks" path="res://assets/sprites/items/weapons/attachments/suppressors/ti19s_overlay.png" id="2_fwdbw"]
 
 [node name="DebugTextures" type="Node2D" unique_id=915501350]
@@ -10,11 +10,12 @@ texture = ExtResource("1_fwdbw")
 centered = false
 
 [node name="Attachment" type="Sprite2D" parent="." unique_id=797158631]
+visible = false
 texture = ExtResource("2_fwdbw")
 centered = false
 
 [node name="AttachmentMount" type="Marker2D" parent="." unique_id=1797982380]
-position = Vector2(12, 6)
+position = Vector2(38, 7)
 
 [node name="OriginPoint" type="Marker2D" parent="." unique_id=1115864560]
 position = Vector2(0, 2)

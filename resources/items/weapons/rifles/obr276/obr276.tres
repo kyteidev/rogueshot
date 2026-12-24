@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://c0uqga1kdu4t4"]
+
+[ext_resource type="Script" uid="uid://coqypqa0006b" path="res://scripts/items/item_data.gd" id="1_ki1j7"]
+[ext_resource type="Texture2D" uid="uid://kx5m4kevr1od" path="res://assets/sprites/items/weapons/guns/rifles/obr276/obr276_empty.png" id="2_2b8o1"]
+[ext_resource type="Texture2D" uid="uid://dcbeqrf44ako1" path="res://assets/sprites/items/weapons/guns/rifles/obr276/obr276_loaded.png" id="3_542gn"]
+[ext_resource type="Script" uid="uid://fn8hix2hcrvm" path="res://scripts/items/type_data/weapon_data.gd" id="3_lcscr"]
+[ext_resource type="Resource" uid="uid://c2qca6c512drt" path="res://resources/items/weapons/rifles/obr276/obr276_stats.tres" id="4_lcscr"]
+[ext_resource type="PackedScene" uid="uid://cg5ugc8nusg8d" path="res://scenes/weapons/weapon_models/rifles/obr276.tscn" id="5_jhph1"]
+
+[sub_resource type="Resource" id="Resource_fit54"]
+script = ExtResource("3_lcscr")
+weapon = 4
+caliber = 3
+weapon_stats = ExtResource("4_lcscr")
+weapon_scene = ExtResource("5_jhph1")
+loaded_icon = ExtResource("3_542gn")
+attachment_anchors = Dictionary[int, Vector2]({
+0: Vector2(56, 49),
+1: Vector2(142, 55),
+3: Vector2(114, 100)
+})
+attachment_mounts = Dictionary[int, Vector2]({
+0: Vector2(17, 2),
+1: Vector2(46, 4.5),
+3: Vector2(38, 6)
+})
+metadata/_custom_type_script = "uid://fn8hix2hcrvm"
+
+[resource]
+script = ExtResource("1_ki1j7")
+id = &"obr276"
+name = "OBR-276"
+description = "A heavy battle rifle that hits hard. It uses the large .308 caliber, which can deal good damage even to enemies with heavier armor. However, the rifle is quite heavy and can cause a noticeable decrease in movement speed."
+type = 1
+type_data = SubResource("Resource_fit54")
+icon = ExtResource("2_2b8o1")
+weight = 4.1
+has_durability = true
+durability_rate = 0.05
+item_scale = 0.9
+scale = 0.5
+size = Vector2i(5, 2)
+container = true
+container_load_time = 1.4
+container_item_type = 9
+container_max_size = 1
+metadata/_custom_type_script = "uid://coqypqa0006b"
