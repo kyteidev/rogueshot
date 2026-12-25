@@ -22,6 +22,11 @@ font = ExtResource("4_do3ue")
 font_size = 8
 font_color = Color(0.744375, 0.7125, 0.75, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_7mbiq"]
+line_spacing = 2.0
+font = ExtResource("4_do3ue")
+font_size = 8
+
 [node name="Tooltip" type="PanelContainer" unique_id=22460497]
 z_index = 999
 custom_minimum_size = Vector2(120, 0)
@@ -42,12 +47,14 @@ theme_override_constants/margin_bottom = 4
 layout_mode = 2
 
 [node name="NameLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=738117499]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Lorem ipsum"
 label_settings = SubResource("LabelSettings_nxcxh")
 vertical_alignment = 1
 
 [node name="StatLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=162812277]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Lorem ipsum
 Lorem ipsum"
@@ -55,6 +62,7 @@ label_settings = SubResource("LabelSettings_58k1f")
 vertical_alignment = 1
 
 [node name="ExtraLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=90118524]
+unique_name_in_owner = true
 visible = false
 layout_mode = 2
 text = "Lorem ipsum"
@@ -62,9 +70,19 @@ label_settings = SubResource("LabelSettings_58k1f")
 vertical_alignment = 1
 
 [node name="DescriptionLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=2130028152]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. In pellentesque fringilla ante id hendrerit. Duis ornare ex vitae tortor dapibus, eget mollis dui lobortis. Nullam consequat ornare nunc ut efficitur. "
 label_settings = SubResource("LabelSettings_38lrx")
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="CompatibleLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1112208361]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "Compatible with stuff i guess?"
+label_settings = SubResource("LabelSettings_7mbiq")
 vertical_alignment = 1
 autowrap_mode = 3

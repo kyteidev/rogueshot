@@ -18,6 +18,7 @@
 [ext_resource type="Resource" uid="uid://c0f4a84fr3w0v" path="res://resources/items/ammo/9x19.tres" id="15_u6kf7"]
 [ext_resource type="Resource" uid="uid://du8g04im1wplv" path="res://resources/items/weapons/rifles/oz-1/oz1_mag.tres" id="16_n4tkj"]
 [ext_resource type="Resource" uid="uid://b4vwhj6jlirvt" path="res://resources/items/attachments/optics/mrs3b.tres" id="18_oq0bc"]
+[ext_resource type="Resource" uid="uid://bnwnrbfk3vnvs" path="res://resources/items/attachments/grips/ovf.tres" id="19_tab0p"]
 [ext_resource type="Resource" uid="uid://bqphcucuyi2dr" path="res://resources/items/attachments/lasers/pl3.tres" id="21_4p0lw"]
 [ext_resource type="Resource" uid="uid://b1kjmm10wwwd6" path="res://resources/items/weapons/rifles/obr276/obr276_mag.tres" id="22_43d3l"]
 [ext_resource type="PackedScene" uid="uid://b75s2ac1rus2" path="res://scenes/objects/supply_crate.tscn" id="22_ei5jy"]
@@ -176,6 +177,7 @@ enemy = NodePath("../Enemy")
 [node name="Inventory" parent="." unique_id=1946403224 node_paths=PackedStringArray("reticle") instance=ExtResource("7_ylwvt")]
 visible = false
 reticle = NodePath("../Reticle")
+starting_items = Array[ExtResource("9_7exj4")]([ExtResource("19_tab0p")])
 
 [node name="PauseManu" parent="." unique_id=1248834952 node_paths=PackedStringArray("reticle", "inventory") instance=ExtResource("5_d1y6d")]
 visible = false
