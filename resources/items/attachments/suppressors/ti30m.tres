@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bq7i4q8afkf5e"]
+
+[ext_resource type="Script" uid="uid://coqypqa0006b" path="res://scripts/items/item_data.gd" id="1_g3vtc"]
+[ext_resource type="Texture2D" uid="uid://chwr2tisj2o25" path="res://assets/sprites/items/weapons/attachments/suppressors/ti30m.png" id="2_ymb0b"]
+[ext_resource type="Texture2D" uid="uid://d33868jbucmlm" path="res://assets/sprites/items/weapons/attachments/suppressors/ti30m_overlay.png" id="3_4o5ok"]
+[ext_resource type="Script" uid="uid://crndixljqmk8n" path="res://scripts/items/type_data/attachment_data.gd" id="4_rcsou"]
+[ext_resource type="Script" uid="uid://bsg63e5r70bft" path="res://scripts/items/type_data/attachment_type_data/suppressor_data.gd" id="5_f6ako"]
+
+[sub_resource type="Resource" id="Resource_1wlgo"]
+script = ExtResource("5_f6ako")
+metadata/_custom_type_script = "uid://bsg63e5r70bft"
+
+[sub_resource type="Resource" id="Resource_2uskr"]
+script = ExtResource("4_rcsou")
+overlay_texture = ExtResource("3_4o5ok")
+type = 1
+type_data = SubResource("Resource_1wlgo")
+origin_point = Vector2(0, 2.5)
+compatible = Array[int]([4])
+damage_multiplier = 0.97
+range_multiplier = 0.95
+sound_multiplier = 0.35
+muzzle_flash_multiplier = 0.25
+smoke_multiplier = 0.75
+metadata/_custom_type_script = "uid://crndixljqmk8n"
+
+[resource]
+script = ExtResource("1_g3vtc")
+id = &"ti30m"
+name = "Ti30M"
+tooltip_name = "Ti30M Suppressor"
+description = "A suppressor for weapons using .308 caliber ammunition. Quite large, but not too heavy."
+type = 11
+type_data = SubResource("Resource_2uskr")
+icon = ExtResource("2_ymb0b")
+weight = 0.44
+has_durability = true
+durability_rate = 0.06
+size = Vector2i(2, 1)
+metadata/_custom_type_script = "uid://coqypqa0006b"
