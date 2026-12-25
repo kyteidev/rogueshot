@@ -2,43 +2,30 @@
 
 [ext_resource type="Script" uid="uid://dqinww2bltllb" path="res://scripts/objects/containers/container_data.gd" id="1_b87od"]
 [ext_resource type="Script" uid="uid://coqypqa0006b" path="res://scripts/items/item_data.gd" id="2_g83s2"]
-[ext_resource type="Resource" uid="uid://di4vpy8p25vvs" path="res://resources/items/weapons/pistols/gl18/gl18.tres" id="3_nnt77"]
 [ext_resource type="Resource" uid="uid://dnsl2swq8owc7" path="res://resources/items/weapons/rifles/oz-2/oz2.tres" id="3_p44hb"]
-[ext_resource type="Resource" uid="uid://du8g04im1wplv" path="res://resources/items/weapons/rifles/oz-1/oz1_mag.tres" id="4_kskhe"]
-[ext_resource type="Resource" uid="uid://ciuaxrrej43ip" path="res://resources/items/weapons/rifles/oz-2/oz2_mag.tres" id="6_hgps1"]
+[ext_resource type="Resource" uid="uid://c0uqga1kdu4t4" path="res://resources/items/weapons/rifles/obr276/obr276.tres" id="5_0m1vj"]
 [ext_resource type="Resource" uid="uid://cma38c88twvu3" path="res://resources/items/weapons/rifles/oz-1/oz1.tres" id="7_ni62l"]
-[ext_resource type="Resource" uid="uid://crapc7quksn6b" path="res://resources/items/weapons/pistols/gl18/gl18_mag.tres" id="8_vq52p"]
-[ext_resource type="Resource" uid="uid://clbie6ews1yvb" path="res://resources/items/ammo/556.tres" id="9_ujon3"]
-[ext_resource type="Resource" uid="uid://c0f4a84fr3w0v" path="res://resources/items/ammo/9x19.tres" id="10_kuu2r"]
+[ext_resource type="Resource" uid="uid://bhqs1g8tg0jpo" path="res://resources/items/attachments/stocks/oz2_stock.tres" id="8_hgps1"]
+[ext_resource type="Resource" uid="uid://bmy83vo20nhcq" path="res://resources/items/attachments/stocks/tactical_stock_mk1.tres" id="9_ni62l"]
+[ext_resource type="Resource" uid="uid://m2g1jbwse05c" path="res://resources/items/attachments/lasers/tactical_laser_mk1.tres" id="10_o0fb0"]
 [ext_resource type="Resource" uid="uid://cdw7mj7v3n4gn" path="res://resources/items/attachments/optics/amog.tres" id="11_5rene"]
 [ext_resource type="Resource" uid="uid://ckot7q8j0dd2b" path="res://resources/items/attachments/suppressors/ti56m.tres" id="12_lu77u"]
 [ext_resource type="Resource" uid="uid://bnwnrbfk3vnvs" path="res://resources/items/attachments/grips/ovf.tres" id="13_yktnf"]
-[ext_resource type="Resource" uid="uid://b4vwhj6jlirvt" path="res://resources/items/attachments/optics/mrs3b.tres" id="14_ujon3"]
 
 [resource]
 script = ExtResource("1_b87od")
-name = "Supply Crate"
+name = "Weapon Crate"
 columns = 10
 rows = 6
 starting_items = Dictionary[Vector2i, ExtResource("2_g83s2")]({
 Vector2i(0, 0): ExtResource("7_ni62l"),
 Vector2i(0, 2): ExtResource("3_p44hb"),
-Vector2i(0, 4): ExtResource("3_nnt77"),
-Vector2i(3, 5): ExtResource("8_vq52p"),
-Vector2i(3, 6): ExtResource("8_vq52p"),
-Vector2i(4, 5): ExtResource("10_kuu2r"),
-Vector2i(4, 6): ExtResource("10_kuu2r"),
-Vector2i(5, 0): ExtResource("4_kskhe"),
-Vector2i(5, 2): ExtResource("6_hgps1"),
-Vector2i(5, 4): ExtResource("14_ujon3"),
-Vector2i(6, 0): ExtResource("4_kskhe"),
-Vector2i(6, 2): ExtResource("6_hgps1"),
-Vector2i(7, 0): ExtResource("9_ujon3"),
-Vector2i(7, 1): ExtResource("9_ujon3"),
-Vector2i(7, 2): ExtResource("9_ujon3"),
-Vector2i(7, 3): ExtResource("9_ujon3"),
-Vector2i(8, 0): ExtResource("11_5rene"),
-Vector2i(8, 1): ExtResource("12_lu77u"),
-Vector2i(8, 2): ExtResource("13_yktnf")
+Vector2i(0, 4): ExtResource("5_0m1vj"),
+Vector2i(5, 0): ExtResource("12_lu77u"),
+Vector2i(5, 1): ExtResource("11_5rene"),
+Vector2i(5, 2): ExtResource("8_hgps1"),
+Vector2i(5, 3): ExtResource("9_ni62l"),
+Vector2i(5, 4): ExtResource("10_o0fb0"),
+Vector2i(5, 5): ExtResource("13_yktnf")
 })
 metadata/_custom_type_script = "uid://dqinww2bltllb"

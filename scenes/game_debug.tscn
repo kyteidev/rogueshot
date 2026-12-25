@@ -12,10 +12,15 @@
 [ext_resource type="PackedScene" uid="uid://bv8l68anm4bn0" path="res://scenes/ui/inventory/inventory.tscn" id="7_ylwvt"]
 [ext_resource type="FontFile" uid="uid://4jxi61jcsc2c" path="res://assets/fonts/groundhog.ttf" id="8_vhi7h"]
 [ext_resource type="Script" uid="uid://coqypqa0006b" path="res://scripts/items/item_data.gd" id="9_7exj4"]
+[ext_resource type="Script" uid="uid://dqinww2bltllb" path="res://scripts/objects/containers/container_data.gd" id="9_akgsq"]
 [ext_resource type="PackedScene" uid="uid://b7bcawpls2ixa" path="res://scenes/transitions/transition_circle.tscn" id="9_bdsyy"]
 [ext_resource type="Resource" uid="uid://bmy83vo20nhcq" path="res://resources/items/attachments/stocks/tactical_stock_mk1.tres" id="12_sm6th"]
+[ext_resource type="Resource" uid="uid://crapc7quksn6b" path="res://resources/items/weapons/pistols/gl18/gl18_mag.tres" id="14_swkf8"]
+[ext_resource type="Resource" uid="uid://c0f4a84fr3w0v" path="res://resources/items/ammo/9x19.tres" id="15_u6kf7"]
+[ext_resource type="Resource" uid="uid://du8g04im1wplv" path="res://resources/items/weapons/rifles/oz-1/oz1_mag.tres" id="16_n4tkj"]
 [ext_resource type="Resource" uid="uid://ckot7q8j0dd2b" path="res://resources/items/attachments/suppressors/ti56m.tres" id="16_ydft7"]
 [ext_resource type="Resource" uid="uid://cdw7mj7v3n4gn" path="res://resources/items/attachments/optics/amog.tres" id="17_31g8f"]
+[ext_resource type="Resource" uid="uid://b4vwhj6jlirvt" path="res://resources/items/attachments/optics/mrs3b.tres" id="18_oq0bc"]
 [ext_resource type="Resource" uid="uid://bnwnrbfk3vnvs" path="res://resources/items/attachments/grips/ovf.tres" id="19_tab0p"]
 [ext_resource type="Resource" uid="uid://m2g1jbwse05c" path="res://resources/items/attachments/lasers/tactical_laser_mk1.tres" id="20_ei5jy"]
 [ext_resource type="Resource" uid="uid://bqphcucuyi2dr" path="res://resources/items/attachments/lasers/pl3.tres" id="21_4p0lw"]
@@ -51,6 +56,44 @@ physics_layer_0/collision_layer = 33
 custom_data_layer_0/name = "particle_color"
 custom_data_layer_0/type = 20
 sources/0 = SubResource("TileSetAtlasSource_hpfpv")
+
+[sub_resource type="Resource" id="Resource_rlmtc"]
+script = ExtResource("9_akgsq")
+name = "Weapon Crate"
+columns = 10
+rows = 6
+starting_items = Dictionary[Vector2i, ExtResource("9_7exj4")]({
+Vector2i(0, 0): ExtResource("22_kmw3g"),
+Vector2i(3, 0): ExtResource("18_oq0bc"),
+Vector2i(3, 1): ExtResource("23_43d3l"),
+Vector2i(4, 0): ExtResource("21_4p0lw")
+})
+metadata/_custom_type_script = "uid://dqinww2bltllb"
+
+[sub_resource type="Resource" id="Resource_ycqxb"]
+script = ExtResource("9_akgsq")
+name = "Ammo Crate"
+columns = 10
+rows = 6
+starting_items = Dictionary[Vector2i, ExtResource("9_7exj4")]({
+Vector2i(0, 0): ExtResource("16_n4tkj"),
+Vector2i(0, 2): ExtResource("23_fit54"),
+Vector2i(0, 4): ExtResource("22_43d3l"),
+Vector2i(1, 0): ExtResource("16_n4tkj"),
+Vector2i(1, 2): ExtResource("23_fit54"),
+Vector2i(1, 4): ExtResource("22_43d3l"),
+Vector2i(2, 0): ExtResource("24_ycqxb"),
+Vector2i(2, 1): ExtResource("24_ycqxb"),
+Vector2i(2, 2): ExtResource("24_ycqxb"),
+Vector2i(2, 3): ExtResource("24_ycqxb"),
+Vector2i(2, 4): ExtResource("24_2uskr"),
+Vector2i(2, 5): ExtResource("24_2uskr"),
+Vector2i(3, 0): ExtResource("14_swkf8"),
+Vector2i(3, 1): ExtResource("14_swkf8"),
+Vector2i(4, 0): ExtResource("15_u6kf7"),
+Vector2i(4, 1): ExtResource("15_u6kf7")
+})
+metadata/_custom_type_script = "uid://dqinww2bltllb"
 
 [sub_resource type="LabelSettings" id="LabelSettings_7exj4"]
 line_spacing = 0.0
@@ -93,18 +136,35 @@ camera = NodePath("../Camera")
 
 [node name="Containers" type="Node2D" parent="Objects" unique_id=2023077342]
 
-[node name="SupplyCrate" parent="Objects/Containers" unique_id=1001209663 instance=ExtResource("22_ei5jy")]
+[node name="WeaponCrate" parent="Objects/Containers" unique_id=1001209663 instance=ExtResource("22_ei5jy")]
 position = Vector2(-56, -6)
+
+[node name="WeaponCrate2" parent="Objects/Containers" unique_id=679566432 instance=ExtResource("22_ei5jy")]
+position = Vector2(-35, -6)
+container_data = SubResource("Resource_rlmtc")
+
+[node name="AmmoCrate" parent="Objects/Containers" unique_id=1659527277 instance=ExtResource("22_ei5jy")]
+position = Vector2(-78, -6)
+container_data = SubResource("Resource_ycqxb")
 
 [node name="TutorialText" type="Node2D" parent="." unique_id=1192906602]
 
 [node name="Label" type="Label" parent="TutorialText" unique_id=1757529170]
-offset_left = -106.0
-offset_top = -45.0
-offset_right = -3.0
-offset_bottom = -4.0
-text = "WEAPONS HERE
-⬇ "
+offset_left = -95.0
+offset_top = -43.0
+offset_right = 8.0
+offset_bottom = -2.0
+text = "WEAPONS
+↓    ↓ "
+label_settings = SubResource("LabelSettings_7exj4")
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="TutorialText" unique_id=1940271658]
+offset_left = -129.0
+offset_right = -26.0
+offset_bottom = 41.0
+text = "↑
+AMMO"
 label_settings = SubResource("LabelSettings_7exj4")
 horizontal_alignment = 1
 
