@@ -16,13 +16,13 @@ weapon_scene = ExtResource("5_jhph1")
 loaded_icon = ExtResource("3_542gn")
 attachment_anchors = Dictionary[int, Vector2]({
 0: Vector2(56, 49),
-1: Vector2(142, 55),
-3: Vector2(114, 100)
+1: Vector2(142, 58),
+3: Vector2(114, 103)
 })
 attachment_mounts = Dictionary[int, Vector2]({
 0: Vector2(17, 2),
-1: Vector2(46, 4.5),
-3: Vector2(38, 6)
+1: Vector2(46, 5.5),
+3: Vector2(38, 7)
 })
 metadata/_custom_type_script = "uid://fn8hix2hcrvm"
 

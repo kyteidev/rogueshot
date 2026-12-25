@@ -102,17 +102,17 @@ scale = Vector2(1.5, 1.5)
 [node name="MuzzleSlot" parent="AttachmentContainer" unique_id=1325646223 instance=ExtResource("4_j121o")]
 layout_mode = 0
 offset_left = 142.0
-offset_top = 55.0
+offset_top = 58.0
 offset_right = 176.0
-offset_bottom = 73.0
+offset_bottom = 76.0
 scale = Vector2(1.5, 1.5)
 
 [node name="TacticSlot" parent="AttachmentContainer" unique_id=1962508766 instance=ExtResource("4_j121o")]
 layout_mode = 0
 offset_left = 114.0
-offset_top = 100.0
+offset_top = 103.0
 offset_right = 148.0
-offset_bottom = 118.0
+offset_bottom = 121.0
 scale = Vector2(1.5, 1.5)
 
 [node name="BackButton" type="Button" parent="." unique_id=1887772970]
