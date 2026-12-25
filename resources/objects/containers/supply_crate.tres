@@ -9,6 +9,7 @@
 [ext_resource type="Resource" uid="uid://bmy83vo20nhcq" path="res://resources/items/attachments/stocks/tactical_stock_mk1.tres" id="9_ni62l"]
 [ext_resource type="Resource" uid="uid://m2g1jbwse05c" path="res://resources/items/attachments/lasers/tactical_laser_mk1.tres" id="10_o0fb0"]
 [ext_resource type="Resource" uid="uid://cdw7mj7v3n4gn" path="res://resources/items/attachments/optics/amog.tres" id="11_5rene"]
+[ext_resource type="Resource" uid="uid://bq7i4q8afkf5e" path="res://resources/items/attachments/suppressors/ti30m.tres" id="12_ck7qb"]
 [ext_resource type="Resource" uid="uid://ckot7q8j0dd2b" path="res://resources/items/attachments/suppressors/ti56m.tres" id="12_lu77u"]
 [ext_resource type="Resource" uid="uid://bnwnrbfk3vnvs" path="res://resources/items/attachments/grips/ovf.tres" id="13_yktnf"]
 
@@ -26,6 +27,7 @@ Vector2i(5, 1): ExtResource("11_5rene"),
 Vector2i(5, 2): ExtResource("8_hgps1"),
 Vector2i(5, 3): ExtResource("9_ni62l"),
 Vector2i(5, 4): ExtResource("10_o0fb0"),
-Vector2i(5, 5): ExtResource("13_yktnf")
+Vector2i(5, 5): ExtResource("13_yktnf"),
+Vector2i(7, 0): ExtResource("12_ck7qb")
 })
 metadata/_custom_type_script = "uid://dqinww2bltllb"
