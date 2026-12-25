@@ -169,7 +169,6 @@ func update_hint_label(shown: bool, keybind_name: String = "", hint_text: String
 
 
 func _signal_update_textures(target_weapon: ItemData) -> void:
-	print(target_weapon)
 	if target_weapon in im.equipped_weapons:
 		_update_weapon_textures()
 
