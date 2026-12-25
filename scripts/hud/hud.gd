@@ -86,16 +86,10 @@ func _ready() -> void:
 
 	# signals for equipped weapon display
 	im.weapon_equipped.connect(_update_weapon_textures)
-	im.attachment_loaded.connect(
-		func(target_weapon: ItemData) -> void:
-			if target_weapon in im.equipped_weapons:
-				_update_weapon_textures(),
-	)
-	im.attachment_unloaded.connect(
-		func(target_weapon: ItemData) -> void:
-			if target_weapon in im.equipped_weapons:
-				_update_weapon_textures(),
-	)
+	im.attachment_loaded.connect(_signal_update_textures)
+	im.attachment_unloaded.connect(_signal_update_textures)
+	im.mag_loaded.connect(_signal_update_textures)
+	im.mag_unloaded.connect(_signal_update_textures)
 
 
 func _process(delta: float) -> void:
@@ -172,6 +166,12 @@ func update_hint_label(shown: bool, keybind_name: String = "", hint_text: String
 
 	var keybind: String = om.get_option(keybind_name)
 	action_hint_label.text = "[%s] %s" % [keybind, hint_text]
+
+
+func _signal_update_textures(target_weapon: ItemData) -> void:
+	print(target_weapon)
+	if target_weapon in im.equipped_weapons:
+		_update_weapon_textures()
 
 
 func _update_weapon_textures() -> void:

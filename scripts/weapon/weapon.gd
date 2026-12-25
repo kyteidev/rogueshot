@@ -224,8 +224,9 @@ func _ready() -> void:
 
 	# gets called immediately when mag is dragged to weapon
 	im.mag_loaded.connect(
-		func() -> void:
-			load_mag_anim(false),
+		func(weapon: ItemData) -> void:
+			if weapon == im.equipped_weapons[weapon_index]:
+				load_mag_anim(false),
 	)
 
 	# attachment loading and unloading
@@ -562,6 +563,7 @@ func _finish_reload() -> void:
 		weapon.container_items.append(new_mag)
 		im.remove_item(fullest_mag)
 		im.item_loaded.emit()
+		im.mag_loaded.emit(weapon)
 
 	_set_ammo_mag_data()
 	_restore_mag_sprite(true)

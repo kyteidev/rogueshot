@@ -555,12 +555,12 @@ func _load_item(loaded_item: InventoryItem) -> void:
 	sm.update_inventory_weight()
 
 	if item_data.type == ItemData.ItemType.MAGAZINE:
-		if _is_equipped_weapon():
-			im.mag_loaded.emit()
-		else:
+		if not _is_equipped_weapon():
 			# if weapon is equipped, then the load mag anim function will play the sound
 			AudioManager.play("weapon_" + item_data.id.trim_suffix("_mag") + "_load", null, -9.0)
 
+		data.type_data.mag_attached = true
+		im.mag_loaded.emit(data)
 		item_data.durability -= item_data.durability_rate
 
 
@@ -906,6 +906,8 @@ func _finish_unload() -> void:
 
 	if unload_item.type == ItemData.ItemType.MAGAZINE:
 		unload_item.durability -= unload_item.durability_rate
+		data.type_data.mag_attached = false
+		im.mag_unloaded.emit(data)
 
 	im.item_unloaded.emit(unload_item)
 

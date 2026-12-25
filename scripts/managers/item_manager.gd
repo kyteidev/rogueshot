@@ -3,7 +3,7 @@ extends Node
 signal weapon_equipped
 signal weapon_unequipped
 @warning_ignore("unused_signal") # used in other places
-signal item_loaded
+signal item_loaded()
 @warning_ignore("unused_signal") # used in other places
 signal item_unloaded(item: ItemData)
 @warning_ignore("unused_signal")
@@ -13,7 +13,9 @@ signal item_released(item: ItemData)
 signal item_dropped
 
 @warning_ignore("unused_signal")
-signal mag_loaded # only used when dragging mag to weapon in inventory
+signal mag_loaded(weapon: ItemData) # only used when dragging mag to weapon in inventory
+@warning_ignore("unused_signal")
+signal mag_unloaded(weapon: ItemData)
 @warning_ignore("unused_signal")
 signal attachment_loaded(weapon: ItemData)
 @warning_ignore("unused_signal")
