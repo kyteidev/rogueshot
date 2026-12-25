@@ -41,8 +41,8 @@ const MAX_JAM_CHANCE = 0.80
 const MAX_HEAT_DURA_MULT = 2.0 # max multiplier for decreasing durability when at max heat
 const MAX_HEAT_LIGHT_ENERGY = 10.0
 
-const MAX_WEAPON_KICK = 3.0
-const KICK_PUSH_STRENGTH = 25.0
+const MAX_WEAPON_KICK = 5.0
+const KICK_PUSH_STRENGTH = 60.0
 
 const BULLET = preload("res://scenes/weapons/bullet.tscn")
 const BULLET_SCALE = 0.15
@@ -644,11 +644,10 @@ func _fire_weapon() -> void:
 
 		# apply kick and also push player back if exceeding max kick
 		var final_kick: float = kick * _get_mult(Stat.KICK)
+		var new_kick_offset: float = kick_offset + final_kick
+		var excess_kick: float = new_kick_offset - MAX_WEAPON_KICK
+		kick_offset = min(new_kick_offset, MAX_WEAPON_KICK)
 
-		var visual_kick: float = min(final_kick, MAX_WEAPON_KICK)
-		kick_offset = min(kick_offset + visual_kick, visual_kick * 2.0)
-
-		var excess_kick: float = final_kick - visual_kick
 		if excess_kick > 0.0:
 			var aim_x: float = Vector2.RIGHT.rotated(global_rotation).x
 			player.apply_recoil_push(-aim_x * excess_kick * KICK_PUSH_STRENGTH)
