@@ -36,5 +36,6 @@ icon = ExtResource("2_ymb0b")
 weight = 0.44
 has_durability = true
 durability_rate = 0.06
+item_scale = 1.5
 size = Vector2i(2, 1)
 metadata/_custom_type_script = "uid://coqypqa0006b"
