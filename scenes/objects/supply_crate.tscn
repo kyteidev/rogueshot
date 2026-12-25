@@ -8,7 +8,8 @@
 size = Vector2(12, 12)
 
 [node name="SupplyCrate" type="CharacterBody2D" unique_id=1001209663]
-collision_layer = 65
+collision_layer = 64
+collision_mask = 0
 script = ExtResource("1_07we7")
 container_data = ExtResource("2_s50cp")
 
