@@ -3,6 +3,7 @@ extends Node2D
 
 const COLLISION_MASK = 1
 const FADE_STEPS = 32
+const GLOW = 2.5
 
 var start_pos: Vector2
 var end_pos: Vector2
@@ -35,15 +36,12 @@ func _draw() -> void:
 	for i in FADE_STEPS + 1:
 		var point: Vector2 = start_pos.lerp(end_pos, float(i) / FADE_STEPS)
 		points.append(point)
-		colors.append(Color(data.laser_color, _alpha_at(point)))
+		colors.append(_glow(_alpha_at(point)))
 
 	draw_polyline_colors(points, colors, 1.0)
 
 	if hit:
-		draw_rect(
-			Rect2(end_pos - Vector2.ONE * 0.75, Vector2.ONE * 1.5),
-			Color(data.laser_color, _alpha_at(end_pos)),
-		)
+		draw_rect(Rect2(end_pos - Vector2.ONE * 0.75, Vector2.ONE * 1.5), _glow(_alpha_at(end_pos)))
 
 
 func update_beam(
@@ -86,3 +84,7 @@ func _alpha_at(point: Vector2) -> float:
 
 	var offset: float = clampf(start_pos.distance_to(point) / fade_length, 0.0, 1.0)
 	return data.laser_alpha * data.falloff.sample_baked(offset)
+
+
+func _glow(alpha: float) -> Color:
+	return Color(data.laser_color * GLOW, alpha)

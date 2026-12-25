@@ -102,6 +102,12 @@ font_size = 12
 outline_size = 6
 outline_color = Color(0.08235294, 0.039215688, 0.20392157, 1)
 
+[sub_resource type="Environment" id="Environment_1wlgo"]
+background_mode = 3
+glow_enabled = true
+glow_blend_mode = 0
+glow_hdr_threshold = 1.1
+
 [node name="Game Debug" type="Node2D" unique_id=1078131783]
 
 [node name="CRTLayer" parent="." unique_id=1918871881 instance=ExtResource("1_tab0p")]
@@ -185,3 +191,6 @@ inventory = NodePath("../Inventory")
 
 [node name="TransitionCircle" parent="." unique_id=1599442735 node_paths=PackedStringArray("player") instance=ExtResource("9_bdsyy")]
 player = NodePath("../Player")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1087069892]
+environment = SubResource("Environment_1wlgo")
