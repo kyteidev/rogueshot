@@ -37,6 +37,9 @@ const STRETCH = 0.2
 const COYOTE_TIME = 0.12
 const JUMP_BUFFER_TIME = 0.12
 
+const RECOIL_PUSH_DECAY = 600.0
+const MAX_RECOIL_PUSH = 120.0
+
 const DEATH_TRANS_DELAY = 1.0
 
 @export var transition: CanvasLayer
@@ -107,6 +110,8 @@ var health_tween: Tween
 var stamina_tween: Tween
 var stamina_fade_tween: Tween
 var stamina_was_depleted := false
+
+var recoil_velocity := 0.0
 
 var flipped := false
 
@@ -349,6 +354,13 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
+	# recoil push
+	if recoil_velocity != 0.0:
+		var hit: KinematicCollision2D = move_and_collide(Vector2(recoil_velocity * delta, 0.0))
+		if hit:
+			recoil_velocity = 0.0
+		recoil_velocity = move_toward(recoil_velocity, 0.0, RECOIL_PUSH_DECAY * delta)
+
 	# coyote time management
 	if was_on_floor and not is_on_floor() and velocity.y >= 0:
 		coyote_timer.start(COYOTE_TIME)
@@ -369,6 +381,10 @@ func _physics_process(delta: float) -> void:
 			_play_heartbeats()
 	else:
 		can_play_heartbeats = true
+
+
+func apply_recoil_push(push_amount: float) -> void:
+	recoil_velocity += clamp(recoil_velocity + push_amount, -MAX_RECOIL_PUSH, MAX_RECOIL_PUSH)
 
 
 func take_damage(damage: float, _global_position: Vector2) -> void:
