@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://ddjxicwud1t2c" path="res://assets/sprites/items/weapons/guns/rifles/oz2/oz2_barrel.png" id="5_5w1e0"]
 
 [node name="OZ-2" type="Sprite2D" unique_id=78556742]
-scale = Vector2(0.6, 0.6)
+scale = Vector2(0.65, 0.65)
 texture = ExtResource("1_rrk7j")
 offset = Vector2(7, 0)
 script = ExtResource("2_3a6af")
