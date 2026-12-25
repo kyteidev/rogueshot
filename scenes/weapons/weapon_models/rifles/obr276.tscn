@@ -15,7 +15,7 @@ base_texture = ExtResource("1_0rt2y")
 loaded_texture = ExtResource("3_h0nn5")
 
 [node name="Muzzle" type="Marker2D" parent="." unique_id=1898682715]
-position = Vector2(28, -2.5)
+position = Vector2(28, -1.5)
 
 [node name="Ejection" type="Marker2D" parent="." unique_id=746312298]
 position = Vector2(5, -2.5)
@@ -25,7 +25,7 @@ position = Vector2(7, 5)
 texture = ExtResource("4_0rt2y")
 
 [node name="BarrelHeatLight" type="PointLight2D" parent="." unique_id=654047028]
-position = Vector2(21, -3)
+position = Vector2(21.5, -2)
 color = Color(0.9999744, 0.30407184, 0.0055377316, 1)
 energy = 0.0
 texture = ExtResource("5_0rt2y")
