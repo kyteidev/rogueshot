@@ -358,8 +358,9 @@ func _physics_process(delta: float) -> void:
 	manage_walk_particles(walk_particles, tilemap_ground, PARTICLE_MAX_VEL)
 
 	# item stuff
-	_highlight_objects()
-	_object_interact()
+	if not input_locked:
+		_highlight_objects()
+		_object_interact()
 
 	# play heartbeat sfx when low on health
 	if health <= LOW_HEALTH_THRESHOLD:
