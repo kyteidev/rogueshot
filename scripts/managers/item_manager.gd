@@ -308,6 +308,8 @@ func reset_inventory() -> void:
 	for child in get_item_nodes():
 		child.queue_free()
 
+	sm.set_input_lock("inventory", false)
+
 
 func _clear_item(item: ItemData) -> void:
 	player_grid.remove(item)
