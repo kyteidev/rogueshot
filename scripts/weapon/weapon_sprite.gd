@@ -4,6 +4,8 @@ extends Sprite2D
 @export var base_texture: Texture2D
 @export var loaded_texture: Texture2D
 
+var data: ItemData
+
 var showing_loaded := false
 var orig_offset := Vector2.ZERO
 var muzzle_orig_pos := Vector2.ZERO
@@ -31,10 +33,10 @@ func set_loaded(loaded: bool) -> void:
 
 
 func _refresh_texture() -> void:
-	if im.weapon_index == -1:
+	if player_weapon and im.weapon_index == -1:
 		return
 
-	var weapon: ItemData = im.equipped_weapons[im.weapon_index]
+	var weapon: ItemData = im.equipped_weapons[im.weapon_index] if player_weapon else data
 	var new_texture: Texture2D = WeaponComposer.get_texture(weapon, showing_loaded)
 	texture = new_texture
 
@@ -52,11 +54,13 @@ func _get_muzzle_shift(weapon: ItemData) -> float:
 	var shift := 0.0
 
 	for attachment: ItemData in weapon_data.attachments.values():
-		var data: AttachmentData = attachment.type_data
-		if data.type != AttachmentData.AttachmentType.MUZZLE:
+		var attachment_data: AttachmentData = attachment.type_data
+		if attachment_data.type != AttachmentData.AttachmentType.MUZZLE:
 			continue
 
-		var tip_distance: float = data.overlay_texture.get_width() - data.origin_point.x
+		var tip_distance: float = attachment_data.overlay_texture.get_width() - attachment_data \
+				.origin_point \
+				.x
 		shift = max(shift, tip_distance)
 
 	return shift

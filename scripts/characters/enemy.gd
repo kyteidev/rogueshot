@@ -207,8 +207,10 @@ func _ready() -> void:
 
 	anim.frame_changed.connect(on_anim_sprite_frame_changed.bind(anim, ["01", "02", "03"]))
 
-	weapon_sprite.texture = weapon_sprite.loaded_texture
 	mag_orig_pos = weapon_mag.position
+
+	weapon_sprite.data = weapon_data
+	weapon_sprite.set_loaded(true)
 
 
 func _process(_delta: float) -> void:
@@ -763,14 +765,21 @@ func _load_mag_anim() -> void:
 	mag_anim_tween.tween_property(mag, "modulate:a", 1.0, MAG_FADE_DURATION) \
 			.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
+	mag_anim_tween.finished.connect(
+		func() -> void:
+			mag.visible = false
+			weapon_sprite.set_loaded(true),
+		CONNECT_ONE_SHOT,
+	)
+
 
 func _unload_mag_anim() -> void:
 	AudioManager.play("weapon_" + weapon_data.id + "_unload", global_position)
 
 	var mag: Sprite2D = weapon_sprite.get_node("./Magazine")
-	weapon_sprite.texture = weapon_sprite.base_texture
+	weapon_sprite.set_loaded(false)
 	mag.visible = true
-	mag.modulate.a = 0.0
+	mag.modulate.a = 1.0
 
 	if mag_anim_tween:
 		mag_anim_tween.kill()
