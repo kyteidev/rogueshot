@@ -146,13 +146,14 @@ alignment = 0
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 5.0
-offset_top = -20.0
-offset_right = 195.0
-offset_bottom = -1.0
+offset_left = 10.0
+offset_top = -25.0
+offset_right = 200.0
+offset_bottom = -6.0
 grow_vertical = 0
 text = "v. 0.1.0-dev.11 (itch.io)"
 label_settings = SubResource("LabelSettings_4iqke")
+vertical_alignment = 2
 
 [connection signal="pressed" from="ButtonsContainer/PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="ButtonsContainer/OptionsButton" to="." method="_on_options_button_pressed"]
