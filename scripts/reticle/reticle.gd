@@ -97,7 +97,7 @@ func _draw() -> void:
 		return
 
 	var line_color: Color = BASE_COLOR
-	if im.weapon_index != -1:
+	if im.weapon_index in [0, 1]:
 		if sm.reticle_distance >= sm.max_range:
 			line_color = USELESS_COLOR
 		elif sm.reticle_distance >= sm.effective_range:
