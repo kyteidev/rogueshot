@@ -317,7 +317,7 @@ alignment = 2
 [node name="Grenade1" type="TextureRect" parent="EquippedWeaponsContainer/EquippedContainer/Grenades" unique_id=1989071277]
 unique_name_in_owner = true
 material = SubResource("ShaderMaterial_jjjd2")
-custom_maximum_size = Vector2(50, 50)
+custom_maximum_size = Vector2(20, 20)
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 4
@@ -345,6 +345,7 @@ vertical_alignment = 2
 [node name="Grenade2" type="TextureRect" parent="EquippedWeaponsContainer/EquippedContainer/Grenades" unique_id=2020582067]
 unique_name_in_owner = true
 material = SubResource("ShaderMaterial_jjjd2")
+custom_maximum_size = Vector2(20, 20)
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 4
