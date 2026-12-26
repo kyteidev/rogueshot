@@ -1,37 +1,15 @@
 [gd_scene format=3 uid="uid://do86nm5k8ih2b"]
 
-[ext_resource type="Texture2D" uid="uid://cjjukq8sc5u6e" path="res://resources/items/effects/frag_circle.tres" id="1_ixem2"]
-[ext_resource type="Script" uid="uid://dquoeoi786u7y" path="res://scripts/particles/frag_explosion.gd" id="1_t5uc6"]
-
-[sub_resource type="Curve" id="Curve_ixem2"]
-_data = [Vector2(0, 0.4488637), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="Gradient" id="Gradient_25s2v"]
-interpolation_mode = 1
-offsets = PackedFloat32Array(0, 0.3, 0.7)
-colors = PackedColorArray(0.8, 0.6156863, 0.81960785, 0.8, 0.5568628, 0.44705883, 0.6039216, 0.6, 0.5568628, 0.44705883, 0.6039216, 0.3019608)
-metadata/_snap_enabled = true
+[ext_resource type="Script" uid="uid://dquoeoi786u7y" path="res://scripts/particles/frag_explosion.gd" id="1_6tpv4"]
+[ext_resource type="Texture2D" uid="uid://cjjukq8sc5u6e" path="res://resources/items/effects/frag_circle.tres" id="2_km62j"]
 
 [sub_resource type="Curve" id="Curve_t5uc6"]
 _data = [Vector2(0, 0.4488637), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="Gradient" id="Gradient_lkycd"]
-interpolation_mode = 1
-offsets = PackedFloat32Array(0, 0.35, 0.6, 0.85)
-colors = PackedColorArray(0.3372549, 0.28627452, 0.43137255, 0.9019608, 0.3372549, 0.28627452, 0.43137255, 0.7019608, 0.20392157, 0.16078432, 0.27058825, 0.4509804, 0.20392157, 0.16078432, 0.27058825, 0.2)
-metadata/_snap_enabled = true
-metadata/_snap_count = 20
-
-[sub_resource type="Curve" id="Curve_25s2v"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.19602281), 0.0, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="Gradient" id="Gradient_13ft1"]
-interpolation_mode = 1
-offsets = PackedFloat32Array(0, 0.3, 0.6, 0.85)
-colors = PackedColorArray(0.98039216, 1, 0.7607843, 1, 1, 0.7058824, 0.61960787, 1, 1, 0.18039216, 0.5411765, 0.8, 0.20392157, 0.16078432, 0.27058825, 0.5019608)
+offsets = PackedFloat32Array(0, 0.3, 0.6, 0.85, 1)
+colors = PackedColorArray(0.3372549, 0.28627452, 0.43137255, 0.8, 0.3372549, 0.28627452, 0.43137255, 0.6, 0.20392157, 0.16078432, 0.27058825, 0.34901962, 0.20392157, 0.16078432, 0.27058825, 0.14901961, 0.20392157, 0.16078432, 0.27058825, 0)
 metadata/_snap_enabled = true
 metadata/_snap_count = 20
 
@@ -77,75 +55,35 @@ fill_to = Vector2(1, 0.5)
 
 [node name="FragExplosion" type="Node2D" unique_id=1028326783]
 z_index = 10
-script = ExtResource("1_t5uc6")
-
-[node name="Dust" type="CPUParticles2D" parent="." unique_id=1418476383]
-emitting = false
-amount = 22
-texture = ExtResource("1_ixem2")
-lifetime = 1.1
-one_shot = true
-explosiveness = 1.0
-local_coords = true
-emission_shape = 1
-emission_sphere_radius = 4.0
-direction = Vector2(0, -1)
-spread = 95.0
-gravity = Vector2(0, 15)
-initial_velocity_min = 60.0
-initial_velocity_max = 190.0
-damping_min = 200.0
-damping_max = 300.0
-scale_amount_min = 0.4
-scale_amount_max = 0.9
-scale_amount_curve = SubResource("Curve_ixem2")
-color_ramp = SubResource("Gradient_25s2v")
+script = ExtResource("1_6tpv4")
 
 [node name="Smoke" type="CPUParticles2D" parent="." unique_id=147625480]
 emitting = false
-amount = 18
-texture = ExtResource("1_ixem2")
-lifetime = 1.8
+amount = 14
+texture = ExtResource("2_km62j")
+lifetime = 1.5999999999999999
 one_shot = true
 explosiveness = 1.0
+randomness = 0.3
 local_coords = true
 emission_shape = 1
 emission_sphere_radius = 4.0
 spread = 180.0
-gravity = Vector2(0, -18)
+gravity = Vector2(0, -12)
 initial_velocity_min = 10.0
-initial_velocity_max = 70.0
+initial_velocity_max = 50.0
 damping_min = 60.0
 damping_max = 100.0
-scale_amount_min = 0.7
-scale_amount_max = 1.6
+scale_amount_min = 0.6
+scale_amount_max = 1.3
 scale_amount_curve = SubResource("Curve_t5uc6")
 color_ramp = SubResource("Gradient_lkycd")
 
-[node name="Fire" type="CPUParticles2D" parent="." unique_id=429916796]
-emitting = false
-amount = 14
-texture = ExtResource("1_ixem2")
-lifetime = 0.14
-one_shot = true
-explosiveness = 1.0
-local_coords = true
-emission_shape = 1
-emission_sphere_radius = 4.0
-spread = 180.0
-gravity = Vector2(0, 0)
-initial_velocity_min = 30.0
-initial_velocity_max = 130.0
-scale_amount_min = 0.5
-scale_amount_max = 1.1
-scale_amount_curve = SubResource("Curve_25s2v")
-color_ramp = SubResource("Gradient_13ft1")
-
 [node name="Fragments" type="CPUParticles2D" parent="." unique_id=655513289]
 emitting = false
-amount = 40
+amount = 18
 texture = SubResource("GradientTexture2D_ixem2")
-lifetime = 0.16
+lifetime = 0.01
 one_shot = true
 explosiveness = 1.0
 randomness = 0.4
@@ -155,13 +93,14 @@ emission_sphere_radius = 4.0
 particle_flag_align_y = true
 spread = 180.0
 gravity = Vector2(0, 0)
-initial_velocity_min = 350.0
-initial_velocity_max = 600.0
+initial_velocity_min = 100.0
+initial_velocity_max = 250.0
 color_ramp = SubResource("Gradient_1vmru")
 
 [node name="Debris" type="CPUParticles2D" parent="." unique_id=2882319]
+scale = Vector2(0.7, 0.7)
 emitting = false
-amount = 20
+amount = 28
 texture = SubResource("GradientTexture2D_t5uc6")
 lifetime = 0.9
 one_shot = true
@@ -174,18 +113,15 @@ particle_flag_align_y = true
 direction = Vector2(0, -1)
 spread = 80.0
 gravity = Vector2(0, 600)
-initial_velocity_min = 80.0
-initial_velocity_max = 260.0
+initial_velocity_min = 90.0
+initial_velocity_max = 220.0
 scale_amount_min = 0.5
-scale_amount_max = 1.5
 color_ramp = SubResource("Gradient_iq657")
 
 [node name="Flash" type="Sprite2D" parent="." unique_id=1719138058]
 modulate = Color(0.99215686, 0.94509804, 1, 1)
-scale = Vector2(3.5, 3.5)
-texture = ExtResource("1_ixem2")
+texture = ExtResource("2_km62j")
 
 [node name="Light" type="PointLight2D" parent="." unique_id=1218058174]
 color = Color(1, 0.9098039, 0.78039217, 1)
-energy = 1.6
 texture = SubResource("GradientTexture2D_25s2v")
