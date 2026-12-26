@@ -325,6 +325,10 @@ func _calc_default_weight(item: ItemData) -> float:
 
 
 func equip_item() -> void:
+	prev_grid = im.grid_of(data)
+	prev_slot = data.slot if prev_grid else Vector2i(-1, -1)
+	prev_rotated = data.rotated
+
 	if data.rotated:
 		_rotate()
 
@@ -333,17 +337,36 @@ func equip_item() -> void:
 		im.unequip_item(old_slot)
 	im.remove_item(data, false)
 
-	var correct_equipment_slot: String
+	var correct_equipment_slot := ""
+	var compatible_slot := ""
 	if not im.hovered_equipment:
 		var equipment_container: Control = get_tree().get_first_node_in_group(
 			"unique_inventory_equipment"
 		)
 		for child in equipment_container.get_children():
 			if data.type == equipment_container.SLOT_TYPES[child.name]:
-				correct_equipment_slot = child.name
+				compatible_slot = child.name
+
+				if not im.equipped_items.get(child.name):
+					correct_equipment_slot = child.name
+				elif data.type == ItemData.ItemType.GRENADE:
+					# Grenade1 slot gets checked first above so no need to check it again
+					if not im.equipped_items.get("Grenade2"):
+						correct_equipment_slot = "Grenade2"
 				break
 	else:
 		correct_equipment_slot = im.hovered_equipment
+
+	# slot is taken
+	if correct_equipment_slot == "":
+		var occupant: ItemData = im.equipped_items[compatible_slot]
+		if not _check_valid_swap(occupant):
+			return
+
+		im.unequip_item(compatible_slot)
+		_swap_item(occupant)
+		correct_equipment_slot = compatible_slot
+
 	var equipment_slot_data: Dictionary = im.equipment_bounds[correct_equipment_slot]
 	var equipment_slot_pos: Vector2 = equipment_slot_data["pos"]
 	var equipment_slot_size: Vector2 = equipment_slot_data["size"]
