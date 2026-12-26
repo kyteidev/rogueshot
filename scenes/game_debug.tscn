@@ -7,7 +7,7 @@
 [ext_resource type="Script" uid="uid://ffbt8aq075s4" path="res://scripts/camera.gd" id="3_2wr2m"]
 [ext_resource type="PackedScene" uid="uid://c7lkx746oul73" path="res://scenes/characters/enemy.tscn" id="3_ex044"]
 [ext_resource type="PackedScene" uid="uid://c6evxkovosp2y" path="res://scenes/hud/hud.tscn" id="4_1s6p4"]
-[ext_resource type="PackedScene" uid="uid://byg2oli55neme" path="res://scenes/weapons/reticle.tscn" id="4_8285f"]
+[ext_resource type="PackedScene" uid="uid://byg2oli55neme" path="res://scenes/weapons/guns/reticle.tscn" id="4_8285f"]
 [ext_resource type="PackedScene" uid="uid://bojjbmn2cos6p" path="res://scenes/menus/pause_menu.tscn" id="5_d1y6d"]
 [ext_resource type="PackedScene" uid="uid://bv8l68anm4bn0" path="res://scenes/ui/inventory/inventory.tscn" id="7_ylwvt"]
 [ext_resource type="FontFile" uid="uid://4jxi61jcsc2c" path="res://assets/fonts/groundhog.ttf" id="8_vhi7h"]
@@ -26,6 +26,7 @@
 [ext_resource type="Resource" uid="uid://ciuaxrrej43ip" path="res://resources/items/weapons/rifles/oz-2/oz2_mag.tres" id="23_fit54"]
 [ext_resource type="Resource" uid="uid://dfeoor02un5b6" path="res://resources/items/ammo/308.tres" id="24_2uskr"]
 [ext_resource type="Resource" uid="uid://clbie6ews1yvb" path="res://resources/items/ammo/556.tres" id="24_ycqxb"]
+[ext_resource type="Resource" uid="uid://ya4v45shgchk" path="res://resources/items/grenades/fg8.tres" id="25_ycqxb"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hpfpv"]
 texture = ExtResource("2_17cyv")
@@ -116,7 +117,7 @@ tilemap_ground = NodePath("../TilemapGround")
 [node name="Enemy" parent="." unique_id=136999672 instance=ExtResource("3_ex044")]
 position = Vector2(204, -22)
 
-[node name="Camera" type="Camera2D" parent="." unique_id=1782809747]
+[node name="Camera" type="Camera2D" parent="." unique_id=1782809747 groups=["player_camera"]]
 position = Vector2(0, -60)
 zoom = Vector2(1.5, 1.5)
 process_callback = 0
@@ -176,6 +177,7 @@ enemy = NodePath("../Enemy")
 [node name="Inventory" parent="." unique_id=1946403224 node_paths=PackedStringArray("reticle") instance=ExtResource("7_ylwvt")]
 visible = false
 reticle = NodePath("../Reticle")
+starting_items = Array[ExtResource("9_7exj4")]([ExtResource("25_ycqxb"), ExtResource("25_ycqxb")])
 
 [node name="PauseManu" parent="." unique_id=1248834952 node_paths=PackedStringArray("reticle", "inventory") instance=ExtResource("5_d1y6d")]
 visible = false

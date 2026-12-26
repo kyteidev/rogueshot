@@ -2,11 +2,14 @@
 
 [ext_resource type="Script" uid="uid://b573fhbhe8bh4" path="res://scripts/characters/player.gd" id="1_g2els"]
 [ext_resource type="Texture2D" uid="uid://qbn3jpuccsqe" path="res://assets/sprites/characters/player.png" id="2_g2els"]
-[ext_resource type="PackedScene" uid="uid://byeekqi7jy3jk" path="res://scenes/weapons/weapon.tscn" id="3_qhqgy"]
+[ext_resource type="PackedScene" uid="uid://byeekqi7jy3jk" path="res://scenes/weapons/guns/weapon.tscn" id="3_qhqgy"]
+[ext_resource type="PackedScene" uid="uid://b0rerk3cn0pob" path="res://scenes/weapons/guns/bullet.tscn" id="4_2l4js"]
 [ext_resource type="Texture2D" uid="uid://cdf5h5jgg2u5w" path="res://assets/sprites/ui/bar/bar-base.png" id="4_atpat"]
 [ext_resource type="PackedScene" uid="uid://lbxyk5rhhfpo" path="res://scenes/particles/walk_particles.tscn" id="4_eojnx"]
+[ext_resource type="PackedScene" uid="uid://t87mtodusljj" path="res://scenes/weapons/guns/casing.tscn" id="5_jk2m4"]
 [ext_resource type="Texture2D" uid="uid://wyplv53mg8ky" path="res://assets/sprites/ui/bar/bar-progress.png" id="5_kqtwu"]
 [ext_resource type="FontFile" uid="uid://f2n8hokso8m2" path="res://assets/fonts/deckhand_regular_8px.ttf" id="6_6eyoc"]
+[ext_resource type="PackedScene" uid="uid://5ipv6mc3lh64" path="res://scenes/weapons/guns/muzzle_flash.tscn" id="6_xhtjm"]
 [ext_resource type="Script" uid="uid://1w732e3gs1gb" path="res://scripts/characters/status_label.gd" id="7_6eyoc"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_76oj4"]
@@ -165,7 +168,7 @@ font_color = Color(0.99215686, 0.94509804, 1, 1)
 outline_size = 2
 outline_color = Color(0.08235294, 0.039215688, 0.20392157, 1)
 
-[node name="Player" type="CharacterBody2D" unique_id=73622017 groups=["living", "player", "unique_player"]]
+[node name="Player" type="CharacterBody2D" unique_id=73622017 groups=["damageable", "living", "player", "unique_player"]]
 z_index = 1
 collision_layer = 5
 script = ExtResource("1_g2els")
@@ -207,6 +210,9 @@ position = Vector2(0, -7.5)
 [node name="Weapon" parent="." unique_id=1767955034 instance=ExtResource("3_qhqgy")]
 z_index = 999
 position = Vector2(0, -4)
+bullet_scene = ExtResource("4_2l4js")
+casing_scene = ExtResource("5_jk2m4")
+muzzle_flash_scene = ExtResource("6_xhtjm")
 
 [node name="WalkParticles" parent="." unique_id=1500162428 instance=ExtResource("4_eojnx")]
 unique_name_in_owner = true

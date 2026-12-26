@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://t87mtodusljj"]
 
-[ext_resource type="Script" uid="uid://d3mcdtjdo4kv8" path="res://scripts/weapon/casing.gd" id="1_ofxx0"]
+[ext_resource type="Script" uid="uid://d3mcdtjdo4kv8" path="res://scripts/weapon/bullet/casing.gd" id="1_ofxx0"]
 [ext_resource type="PackedScene" uid="uid://dnbpq3a2eyoq7" path="res://scenes/weapons/bullets/9x19/9x19_casing.tscn" id="2_rbj44"]
 [ext_resource type="PackedScene" uid="uid://dqhriobfowinv" path="res://scenes/weapons/bullets/556/556_casing.tscn" id="3_15uyq"]
 [ext_resource type="PackedScene" uid="uid://ubtlgiy16mvw" path="res://scenes/weapons/bullets/308/308_casing.tscn" id="4_15uyq"]

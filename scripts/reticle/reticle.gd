@@ -74,7 +74,7 @@ func _process(delta: float) -> void:
 	recoil_offset += recoil_velocity * delta
 	global_position = get_global_mouse_position() + recoil_offset
 
-	if im.weapon_index != -1:
+	if im.weapon_index in [0, 1]:
 		var dist_to_weapon: float = global_position.distance_to(
 			weapon.weapon_muzzle.global_position
 		)

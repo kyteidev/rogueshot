@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://ya4v45shgchk"]
+
+[ext_resource type="Script" uid="uid://coqypqa0006b" path="res://scripts/items/item_data.gd" id="1_wyipj"]
+[ext_resource type="Texture2D" uid="uid://chic5aurvd6g2" path="res://assets/sprites/items/grenades/fg8.png" id="2_ivqce"]
+[ext_resource type="PackedScene" uid="uid://c8t6ywygmoh62" path="res://scenes/weapons/grenades/fg8.tscn" id="3_sstkw"]
+[ext_resource type="Script" uid="uid://x1hvalsrvn2y" path="res://scripts/items/type_data/grenade_data.gd" id="5_laf52"]
+
+[sub_resource type="Resource" id="Resource_ycqxb"]
+script = ExtResource("5_laf52")
+icon = ExtResource("2_ivqce")
+grenade_scene = ExtResource("3_sstkw")
+type = 1
+damage = 150.0
+fuse_time = 4.0
+blast_radius = 80.0
+throw_speed = 400.0
+metadata/_custom_type_script = "uid://x1hvalsrvn2y"
+
+[resource]
+script = ExtResource("1_wyipj")
+id = &"fg8"
+name = "FG8"
+tooltip_name = "FG8 Frag Grenade"
+description = "The 8th generation of the FG fragmentation grenade series. Deals more damage than its predecessors, while also being a bit lighter."
+type = 7
+type_data = SubResource("Resource_ycqxb")
+icon = ExtResource("2_ivqce")
+weight = 0.38
+item_scale = 0.8
+scale = 0.5
+metadata/_custom_type_script = "uid://coqypqa0006b"

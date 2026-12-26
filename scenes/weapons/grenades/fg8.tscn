@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://c8t6ywygmoh62"]
+
+[ext_resource type="Script" uid="uid://ejofd1hw6vme" path="res://scripts/weapon/grenade.gd" id="1_1k0wn"]
+[ext_resource type="Texture2D" uid="uid://basa64qwt1jr3" path="res://assets/sprites/items/grenades/fg8_armed.png" id="1_2ohf6"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_2ohf6"]
+friction = 0.8
+bounce = 0.4
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1k0wn"]
+radius = 4.0
+height = 14.0
+
+[node name="Fg8" type="RigidBody2D" unique_id=1271550927]
+physics_material_override = SubResource("PhysicsMaterial_2ohf6")
+continuous_cd = 1
+script = ExtResource("1_1k0wn")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1460692407]
+texture = ExtResource("1_2ohf6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1429727427]
+shape = SubResource("CapsuleShape2D_1k0wn")

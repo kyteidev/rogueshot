@@ -16,12 +16,8 @@ enum State {
 const DAMAGE_COLOR = Color("ff0000")
 const PARTIAL_DAMAGE_COLOR = Color(2.0, 2.0, 2.0)
 
-const BULLET = preload("res://scenes/weapons/bullet.tscn")
 const BULLET_SCALE = 0.2
 
-const CASING = preload("res://scenes/weapons/casing.tscn")
-
-const MUZZLE_FLASH = preload("res://scenes/weapons/muzzle_flash.tscn")
 const SMOKE_PARTICLES = preload("res://scenes/particles/muzzle_smoke.tscn")
 const SPARK_PARTICLES = preload("res://scenes/particles/muzzle_sparks.tscn")
 
@@ -85,6 +81,11 @@ const PARTICLE_MAX_VEL = RUN_SPEED
 @export var weapon_data: ItemData
 @export var mag_data: ItemData
 @export var ammo_data: ItemData
+
+@export_group("Scenes")
+@export var bullet_scene: PackedScene
+@export var casing_scene: PackedScene
+@export var muzzle_flash_scene: PackedScene
 
 var state := State.PATROL
 var target: CharacterBody2D = null
@@ -174,7 +175,7 @@ func _ready() -> void:
 	sm.enemy_damage = DAMAGE
 
 	# instantiate muzzle flash and smoke particles
-	muzzle_flash = MUZZLE_FLASH.instantiate()
+	muzzle_flash = muzzle_flash_scene.instantiate()
 	weapon.add_child(muzzle_flash)
 
 	if om.get_option("particles"):
@@ -595,7 +596,7 @@ func _shoot() -> void:
 		status_label.hide_status_label()
 
 		# spawn bullet
-		var bullet_instance: CharacterBody2D = BULLET.instantiate()
+		var bullet_instance: CharacterBody2D = bullet_scene.instantiate()
 		bullet_instance.type = bullet_instance.Types.ENEMY
 
 		var spread_angle: float = deg_to_rad(rng.randf_range(-weapon_spread, weapon_spread))
@@ -614,7 +615,7 @@ func _shoot() -> void:
 		get_tree().root.add_child(bullet_instance)
 
 		# eject casing
-		var casing_instance: RigidBody2D = CASING.instantiate()
+		var casing_instance: RigidBody2D = casing_scene.instantiate()
 		casing_instance.caliber = weapon_data.type_data.caliber
 		get_tree().root.add_child(casing_instance)
 

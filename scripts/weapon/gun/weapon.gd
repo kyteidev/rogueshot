@@ -30,6 +30,8 @@ const STAT_PROPERTIES: Dictionary[Stat, StringName] = {
 	Stat.SMOKE: &"smoke_multiplier",
 }
 
+const CYCLE_SLOTS = [0, 1, 3, 4]
+
 const MAX_STAMINA_SPREAD_MULTIPLIER = 2.0
 const NO_AIM_SPREAD_MULTIPLIER = 2.0
 const MAX_DURA_SPREAD_MULTIPLIER = 2.0
@@ -44,12 +46,8 @@ const MAX_HEAT_LIGHT_ENERGY = 10.0
 const MAX_WEAPON_KICK = 5.0
 const KICK_PUSH_STRENGTH = 60.0
 
-const BULLET = preload("res://scenes/weapons/bullet.tscn")
 const BULLET_SCALE = 0.15
 
-const CASING = preload("res://scenes/weapons/casing.tscn")
-
-const MUZZLE_FLASH = preload("res://scenes/weapons/muzzle_flash.tscn")
 const SMOKE_PARTICLES = preload("res://scenes/particles/muzzle_smoke.tscn")
 const SPARK_PARTICLES = preload("res://scenes/particles/muzzle_sparks.tscn")
 
@@ -64,6 +62,11 @@ const MAG_FADE_DURATION = 0.3
 const MAG_MOVE_AMOUNT = 3.0
 
 const ATTACHMENT_DURA_THRESHOLD = 50.0 # durability when attachment stats start to have less effect
+
+@export_group("Scenes")
+@export var bullet_scene: PackedScene
+@export var casing_scene: PackedScene
+@export var muzzle_flash_scene: PackedScene
 
 var mults: Dictionary[Stat, float] = { }
 
@@ -197,7 +200,7 @@ var weapon_state: Dictionary = { }
 
 func _ready() -> void:
 	# instantiate muzzle flash and smoke particles
-	muzzle_flash = MUZZLE_FLASH.instantiate()
+	muzzle_flash = muzzle_flash_scene.instantiate()
 	add_child(muzzle_flash)
 
 	if om.get_option("particles"):
@@ -252,10 +255,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if (
-		player.is_dead or (not im.equipped_weapons[0] and not im.equipped_weapons[1])
-		or weapon_index == -1
-	):
+	if player.is_dead or weapon_index == -1 or not im.equipped_weapons[weapon_index]:
 		laser.visible = false
 		return
 
@@ -271,6 +271,10 @@ func _physics_process(delta: float) -> void:
 
 	if not input_locked:
 		flipped = direction.x < 0
+
+	if _get_grenade_data():
+		_grenade_logic()
+		return
 
 	# wepaon flipping stuff
 	if not input_locked:
@@ -363,31 +367,26 @@ func _input(_event: InputEvent) -> void:
 
 	# weapon switching
 	if Input.is_action_just_pressed("weapon_cycle"):
-		var next_index: int
-		var equipped := false
-		for i in range(1, im.equipped_weapons.size() + 1):
-			next_index = (weapon_index + i) % 2
-
-			if im.equipped_weapons.get(next_index) != null:
-				if next_index == weapon_index:
-					continue
-
-				equipped = true
-				_equip_weapon(next_index)
+		var start_index: int = CYCLE_SLOTS.find(weapon_index)
+		var next_index: int = -1
+		for i in range(1, CYCLE_SLOTS.size() + 1):
+			var index: int = CYCLE_SLOTS[(start_index + i) % CYCLE_SLOTS.size()]
+			if index != weapon_index and im.equipped_weapons.get(index) != null:
+				next_index = index
 				break
-
-		if not equipped:
-			_equip_weapon(-1)
+		_equip_weapon(next_index)
 
 	# manually select primary/secondary weapon
-	if Input.is_action_just_pressed("weapon_primary"):
-		if im.equipped_weapons[0] and weapon_index != 0:
-			_equip_weapon(0)
-		else:
-			_equip_weapon(-1)
-	elif Input.is_action_just_pressed("weapon_secondary"):
-		if im.equipped_weapons[1] and weapon_index != 1:
-			_equip_weapon(1)
+	_select_weapon("weapon_primary", 0)
+	_select_weapon("weapon_secondary", 1)
+	_select_weapon("weapon_grenade1", 3)
+	_select_weapon("weapon_grenade2", 4)
+
+
+func _select_weapon(action: String, slot: int) -> void:
+	if Input.is_action_just_pressed(action):
+		if im.equipped_weapons[slot] and weapon_index != slot:
+			_equip_weapon(slot)
 		else:
 			_equip_weapon(-1)
 
@@ -399,6 +398,9 @@ func fade_weapon() -> void:
 
 
 func reload_weapon() -> void:
+	if weapon_index not in [0, 1]:
+		return
+
 	# this cant run if weapon_index == -1
 	var weapon: ItemData = im.equipped_weapons[weapon_index]
 	if weapon.type_data.jammed:
@@ -528,6 +530,70 @@ func _get_mult(stat: Stat) -> float:
 	return mults.get(stat, 1.0)
 
 
+func _get_grenade_data() -> GrenadeData:
+	if weapon_index == -1:
+		return null
+
+	var item: ItemData = im.equipped_weapons[weapon_index]
+	if item and item.type_data is GrenadeData:
+		return item.type_data
+	return null
+
+
+func _equip_grenade(data: GrenadeData) -> void:
+	current_weapon = Sprite2D.new()
+	current_weapon.texture = data.icon
+	current_weapon.scale = Vector2.ONE * 0.5
+	weapon_node.add_child(current_weapon)
+
+	weapon_name = ""
+	weapon_heat_light = null
+	weapon_mag = null
+
+	ammo = 0
+	max_ammo = 0
+	mags = 0
+	mults.clear()
+
+	suppressor_attached = false
+	laser_attached = false
+	laser_data = null
+	laser.visible = false
+	sm.optic_attached = false
+	sm.min_magnification = 1.0
+	sm.max_magnification = 1.0
+	ads = false
+	ads_progress = 0.0
+	current_spread = 0.0
+	kick_offset = 0.0
+	if smoke:
+		smoke.emitting = false
+
+
+func _grenade_logic() -> void:
+	if sm.is_input_locked():
+		return
+
+	current_weapon.flip_v = flipped
+	ads = false
+
+	if Input.is_action_just_pressed("player_shoot"):
+		var slot: int = weapon_index
+		var data: GrenadeData = _get_grenade_data()
+
+		var grenade: Grenade = data.grenade_scene.instantiate()
+		get_tree().root.add_child(grenade)
+
+		grenade.global_position = global_position
+		var direction: Vector2 = global_position.direction_to(reticle.global_position)
+		grenade.throw(data, direction * data.throw_speed, player)
+		_equip_weapon(-1)
+
+		var item: ItemData = im.equipped_weapons[slot]
+		im.equipped_weapons[slot] = null
+		im.remove_item(item)
+
+
 func _finish_reload() -> void:
 	status_label.hide_status_label()
 	reloading = false
@@ -597,7 +663,7 @@ func _fire_weapon() -> void:
 			return
 
 		# spawn bullet
-		var bullet_instance: CharacterBody2D = BULLET.instantiate()
+		var bullet_instance: CharacterBody2D = bullet_scene.instantiate()
 		bullet_instance.type = bullet_instance.Types.FRIENDLY
 
 		# apply spread
@@ -662,7 +728,7 @@ func _fire_weapon() -> void:
 		)
 
 		# eject casing
-		var casing_instance: RigidBody2D = CASING.instantiate()
+		var casing_instance: RigidBody2D = casing_scene.instantiate()
 		casing_instance.caliber = weapon_data.type_data.caliber
 		get_tree().root.add_child(casing_instance)
 
@@ -764,6 +830,11 @@ func _equip_weapon(index: int) -> void:
 
 	_update_reticle_style()
 	if weapon_index == -1:
+		return
+
+	var grenade_data: GrenadeData = _get_grenade_data()
+	if grenade_data:
+		_equip_grenade(grenade_data)
 		return
 
 	var weapon_data: WeaponData = im.equipped_weapons[index].type_data
@@ -885,7 +956,7 @@ func _set_attachment_stats() -> void:
 
 
 func _set_ammo_mag_data() -> void:
-	if weapon_index == -1:
+	if weapon_index == -1 or weapon_index not in [0, 1]:
 		return
 
 	var weapon: ItemData = im.equipped_weapons[weapon_index]
@@ -914,7 +985,7 @@ func _set_ammo_mag_data() -> void:
 
 
 func _update_reticle_style() -> void:
-	if weapon_index == -1:
+	if weapon_index == -1 or weapon_index not in [0, 1]:
 		reticle.style = Reticle.Style.DEFAULT
 		return
 
@@ -933,7 +1004,7 @@ func _update_reticle_style() -> void:
 
 
 func _update_weapon_offset() -> void:
-	if weapon_index == -1:
+	if weapon_index == -1 or weapon_index not in [0, 1]:
 		return
 
 	var texture: Texture2D = current_weapon.texture

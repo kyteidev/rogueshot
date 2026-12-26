@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://vi6pkk3lcduy"]
 
 [ext_resource type="Texture2D" uid="uid://b1puf8nc58eef" path="res://assets/sprites/items/weapons/guns/rifles/oz1/oz1_empty.png" id="1_ggx47"]
-[ext_resource type="Script" uid="uid://d0pixi7go812d" path="res://scripts/weapon/weapon_sprite.gd" id="2_kf1de"]
+[ext_resource type="Script" uid="uid://d0pixi7go812d" path="res://scripts/weapon/gun/weapon_sprite.gd" id="2_kf1de"]
 [ext_resource type="Texture2D" uid="uid://clylqfsr7usoq" path="res://assets/sprites/items/weapons/guns/rifles/oz1/oz1_loaded.png" id="3_kf1de"]
 [ext_resource type="Texture2D" uid="uid://brtc6f6comy0k" path="res://assets/sprites/items/weapons/guns/rifles/oz1/oz1_mag.png" id="4_ggx47"]
 [ext_resource type="Texture2D" uid="uid://dyifhvij5w2yv" path="res://assets/sprites/items/weapons/guns/rifles/oz1/oz1_barrel.png" id="5_ggx47"]

@@ -50,7 +50,7 @@ var inventory_items: Array[ItemData]:
 var equipped_items: Dictionary[String, ItemData] = { } # { "Equipment slot": ItemData }
 var equipment_bounds: Dictionary[String, Dictionary] = { }
 
-var equipped_weapons: Array[ItemData] = [null, null]
+var equipped_weapons: Array[ItemData] = [null, null, null, null, null]
 var weapon_index: int = -1
 
 var hovered_item: InventoryItem
@@ -212,10 +212,15 @@ func equip_item(equipment_slot: String, item: ItemData) -> bool:
 
 	equipped_items[equipment_slot] = item
 
-	if equipment_slot == "Primary":
-		equipped_weapons[0] = item
-	elif equipment_slot == "Secondary":
-		equipped_weapons[1] = item
+	match equipment_slot:
+		"Primary":
+			equipped_weapons[0] = item
+		"Secondary":
+			equipped_weapons[1] = item
+		"Grenade1":
+			equipped_weapons[3] = item
+		"Grenade2":
+			equipped_weapons[4] = item
 
 	weapon_equipped.emit()
 	return true
@@ -291,7 +296,7 @@ func reset_inventory() -> void:
 	player_grid.clear()
 	container_grid = null
 	equipped_items = { }
-	equipped_weapons = [null, null]
+	equipped_weapons = [null, null, null, null, null]
 
 	hovered_item = null
 	dragged_item = null

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://byeekqi7jy3jk"]
 
-[ext_resource type="Script" uid="uid://wriiopds5fel" path="res://scripts/weapon/weapon.gd" id="1_uxn4k"]
+[ext_resource type="Script" uid="uid://wriiopds5fel" path="res://scripts/weapon/gun/weapon.gd" id="1_uxn4k"]
 
 [node name="Weapon" type="Node2D" unique_id=1767955034 groups=["player", "unique_weapon"]]
 z_index = 1

@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://fn8hix2hcrvm" path="res://scripts/items/type_data/weapon_data.gd" id="2_i773g"]
 [ext_resource type="Texture2D" uid="uid://b1puf8nc58eef" path="res://assets/sprites/items/weapons/guns/rifles/oz1/oz1_empty.png" id="2_xm8av"]
 [ext_resource type="Texture2D" uid="uid://clylqfsr7usoq" path="res://assets/sprites/items/weapons/guns/rifles/oz1/oz1_loaded.png" id="3_jo0um"]
-[ext_resource type="PackedScene" uid="uid://vi6pkk3lcduy" path="res://scenes/weapons/weapon_models/rifles/oz1.tscn" id="5_t4wsf"]
+[ext_resource type="PackedScene" uid="uid://vi6pkk3lcduy" path="res://scenes/weapons/guns/gun_models/rifles/oz1.tscn" id="5_t4wsf"]
 [ext_resource type="Resource" uid="uid://vbd6heuc2ojv" path="res://resources/items/weapons/rifles/oz-1/oz1_stats.tres" id="10_xm8av"]
 
 [sub_resource type="Resource" id="Resource_xm8av"]
