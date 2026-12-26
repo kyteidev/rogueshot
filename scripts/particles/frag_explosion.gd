@@ -26,6 +26,8 @@ func _ready() -> void:
 
 	get_tree().create_timer(2.5).timeout.connect(queue_free)
 
+	AudioManager.play("grenade_frag_explosion", global_position, 6.0)
+
 
 func _camera_shake() -> void:
 	var camera: Camera2D = get_tree().get_first_node_in_group("player_camera")

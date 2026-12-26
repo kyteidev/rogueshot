@@ -30,3 +30,5 @@
 - OpenBag.wav by TriqyStudio - https://freesound.org/s/467604/ - License: Attribution 4.0
 - Pick up Item 1.wav by SilverIllusionist - https://freesound.org/s/411177/ - License: Attribution 4.0
 - Battle Rifle.wav by morganpurkis - https://freesound.org/s/391725/ - License: Creative Commons 0
+- War game sound, pull metal safety pin from gun or hand grenade 1 by Zapsplat - https://www.zapsplat.com/music/war-game-sound-pull-metal-safety-pin-from-gun-or-hand-grenade-1/
+- 055890_grenade sound effect.mp3 by Freesound Community - https://pixabay.com/sound-effects/film-special-effects-055890-grenade-sound-effectmp3-89751/

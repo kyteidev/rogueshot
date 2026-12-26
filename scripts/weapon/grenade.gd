@@ -16,6 +16,8 @@ func _ready() -> void:
 
 
 func throw(grenade_data: GrenadeData, velocity: Vector2, thrower: Character) -> void:
+	AudioManager.play("grenade_throw", global_position, -10.0)
+
 	data = grenade_data
 	linear_velocity = velocity
 	angular_velocity = signf(velocity.x) * 12.0
