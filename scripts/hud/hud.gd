@@ -23,6 +23,8 @@ var action_hint_visible := false
 
 var health_tween: Tween
 
+var slots: Array[TextureRect]
+
 @onready var ammo_mag_container: HBoxContainer = $AmmoMagContainer
 @onready var ammo_label: Label = $AmmoMagContainer/AmmoContainer/AmmoLabel
 @onready var mag_label: Label = $AmmoMagContainer/MagContainer/MagLabel
@@ -37,8 +39,15 @@ var health_tween: Tween
 @onready var equipped_weapons_container: MarginContainer = %EquippedWeaponsContainer
 @onready var primary_weapon: TextureRect = %Primary
 @onready var secondary_weapon: TextureRect = %Secondary
-@onready var primary_weapon_keybind: Label = $EquippedWeaponsContainer/EquippedContainer/Primary/KeybindLabel
-@onready var secondary_weapon_keybind: Label = $EquippedWeaponsContainer/EquippedContainer/Secondary/KeybindLabel
+@onready var melee_weapon: TextureRect = %Melee
+@onready var grenade_1: TextureRect = %Grenade1
+@onready var grenade_2: TextureRect = %Grenade2
+
+@onready var primary_weapon_keybind: Label = %PrimaryKeybindLabel
+@onready var secondary_weapon_keybind: Label = %SecondaryKeybindLabel
+@onready var melee_keybind: Label = %MeleeKeybindLabel
+@onready var grenade_1_keybind: Label = %Grenade1KeybindLabel
+@onready var grenade_2_keybind: Label = %Grenade2KeybindLabel
 
 @onready var action_hint_label: Label = $ActionHint
 
@@ -51,10 +60,14 @@ var health_tween: Tween
 
 
 func _ready() -> void:
+	slots = [primary_weapon, secondary_weapon, melee_weapon, grenade_1, grenade_2]
 	visible = true
 
 	equipped_weapons_container.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	equipped_weapons_container.offset_left = equipped_weapons_container.offset_right
+
+	for slot: TextureRect in slots:
+		slot.material = slot.material.duplicate()
 
 	# connect signals for cursor enter and exit
 	ammo_mag_container.mouse_entered.connect(
@@ -93,52 +106,9 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	# update ammo info
-	var ammo_text := "%s/%s"
-	ammo_label.text = ammo_text % [sm.ammo, sm.max_ammo]
-
-	# update mag info
-	mag_label.text = str(sm.mags)
-
-	# update health info
-	health_bar.value = sm.health
-	health_bar_text.text = "%.1f/%.1f" % [sm.health, sm.max_health]
-
-	# delay the health loss bar
-	if sm.lost_health:
-		sm.lost_health = false
-		health_timer.start(HEALTH_BAR_DELAY)
-
-	if sm.health >= displayed_health_loss:
-		displayed_health_loss = sm.health
-	elif health_timer.is_stopped():
-		displayed_health_loss = lerpf(displayed_health_loss, sm.health, 1.0 - exp(-10.0 * delta))
-
-		# snap to value if close enough
-		if absf(displayed_health_loss - sm.health) < 0.1:
-			displayed_health_loss = sm.health
-
-	health_loss_bar.value = displayed_health_loss
-
-	# update equipped weapon display
-	var primary_color: Color = EQUIPPED_WEAPON_COLOR if player_weapon.weapon_index == 0 \
-			else BASE_WEAPON_COLOR
-	var secondary_color: Color = EQUIPPED_WEAPON_COLOR if player_weapon.weapon_index == 1 \
-			else BASE_WEAPON_COLOR
-	primary_weapon.material.set("shader_parameter/shade_color", primary_color)
-	secondary_weapon.material.set("shader_parameter/shade_color", secondary_color)
-
-	primary_weapon.visible = true if im.equipped_weapons[0] else false
-	secondary_weapon.visible = true if im.equipped_weapons[1] else false
-
-	# hide ammo and mag label if no weapons equipped
-	ammo_mag_container.visible = (
-		(im.equipped_weapons[0] != null or im.equipped_weapons[1] != null) and im.weapon_index != -1
-	)
-
-	# update keybind
-	primary_weapon_keybind.text = om.get_option("weapon_primary")
-	secondary_weapon_keybind.text = om.get_option("weapon_secondary")
+	_update_ammo_mag_display()
+	_update_health_bar(delta)
+	_update_equipped_weapons_display()
 
 	# hide action hint label if in inventory
 	action_hint_label.visible = (
@@ -168,21 +138,74 @@ func update_hint_label(shown: bool, keybind_name: String = "", hint_text: String
 	action_hint_label.text = "[%s] %s" % [keybind, hint_text]
 
 
+func _update_ammo_mag_display() -> void:
+	# update ammo info
+	var ammo_text := "%s/%s"
+	ammo_label.text = ammo_text % [sm.ammo, sm.max_ammo]
+
+	# update mag info
+	mag_label.text = str(sm.mags)
+
+	# hide ammo and mag label if no weapons equipped
+	ammo_mag_container.visible = (
+		(im.equipped_weapons[0] != null or im.equipped_weapons[1] != null) and im.weapon_index != -1
+	)
+
+
+func _update_health_bar(delta: float) -> void:
+	# update health info
+	health_bar.value = sm.health
+	health_bar_text.text = "%.1f/%.1f" % [sm.health, sm.max_health]
+
+	# delay the health loss bar
+	if sm.lost_health:
+		sm.lost_health = false
+		health_timer.start(HEALTH_BAR_DELAY)
+
+	if sm.health >= displayed_health_loss:
+		displayed_health_loss = sm.health
+	elif health_timer.is_stopped():
+		displayed_health_loss = lerpf(displayed_health_loss, sm.health, 1.0 - exp(-10.0 * delta))
+
+		# snap to value if close enough
+		if absf(displayed_health_loss - sm.health) < 0.1:
+			displayed_health_loss = sm.health
+
+	health_loss_bar.value = displayed_health_loss
+
+
+func _update_equipped_weapons_display() -> void:
+	# update equipped weapon display
+	for i in slots.size():
+		var item_color: Color = EQUIPPED_WEAPON_COLOR if im.weapon_index == i else BASE_WEAPON_COLOR
+		slots[i].material.set("shader_parameter/shade_color", item_color)
+		slots[i].visible = im.equipped_weapons[i] != null
+
+	# update keybind
+	primary_weapon_keybind.text = om.get_option("weapon_primary")
+	secondary_weapon_keybind.text = om.get_option("weapon_secondary")
+	melee_keybind.text = om.get_option("weapon_melee")
+	grenade_1_keybind.text = om.get_option("weapon_grenade1")
+	grenade_2_keybind.text = om.get_option("weapon_grenade2")
+
+
 func _signal_update_textures(target_weapon: ItemData) -> void:
 	if target_weapon in im.equipped_weapons:
 		_update_weapon_textures()
 
 
 func _update_weapon_textures() -> void:
-	var weapons: Array[TextureRect] = [primary_weapon, secondary_weapon]
-	for i in weapons.size():
+	for i in slots.size():
 		var target_weapon: ItemData = im.equipped_weapons[i]
 		if target_weapon == null:
 			continue
 
-		var weapon_icon: TextureRect = weapons[i]
-		var mag_attached: bool = target_weapon.type_data.mag_attached
-		weapon_icon.texture = WeaponComposer.get_texture(target_weapon, mag_attached, false)
+		var weapon_icon: TextureRect = slots[i]
+		if i in [0, 1]:
+			var mag_attached: bool = target_weapon.type_data.mag_attached
+			weapon_icon.texture = WeaponComposer.get_texture(target_weapon, mag_attached, false)
+		else:
+			weapon_icon.texture = target_weapon.icon
 		weapon_icon.custom_minimum_size = weapon_icon.texture.get_size() * WEAPON_SCALE
 
 

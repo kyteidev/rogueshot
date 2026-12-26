@@ -29,6 +29,7 @@ outline_size = 8
 outline_color = Color(0.08235294, 0.039215688, 0.20392157, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jjjd2"]
+resource_local_to_scene = true
 shader = ExtResource("9_iioc1")
 shader_parameter/outline_color = Color(0, 0, 0, 1)
 shader_parameter/outline_size = 0.30000000447036
@@ -44,6 +45,7 @@ outline_size = 4
 outline_color = Color(0.08235294, 0.039215688, 0.20392157, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_8vblv"]
+resource_local_to_scene = true
 shader = ExtResource("9_iioc1")
 shader_parameter/outline_color = Color(0, 0, 0, 1)
 shader_parameter/outline_size = 0.30000000447036
@@ -236,7 +238,8 @@ texture = ExtResource("10_558d4")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="KeybindLabel" type="Label" parent="EquippedWeaponsContainer/EquippedContainer/Primary" unique_id=1572042044]
+[node name="PrimaryKeybindLabel" type="Label" parent="EquippedWeaponsContainer/EquippedContainer/Primary" unique_id=1572042044]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -262,7 +265,8 @@ texture = ExtResource("12_4m1a1")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="KeybindLabel" type="Label" parent="EquippedWeaponsContainer/EquippedContainer/Secondary" unique_id=565580446]
+[node name="SecondaryKeybindLabel" type="Label" parent="EquippedWeaponsContainer/EquippedContainer/Secondary" unique_id=565580446]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -274,6 +278,93 @@ offset_top = -5.0
 grow_horizontal = 0
 grow_vertical = 0
 text = "2"
+label_settings = SubResource("LabelSettings_5n1hp")
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="Melee" type="TextureRect" parent="EquippedWeaponsContainer/EquippedContainer" unique_id=1242224419]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_8vblv")
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+texture = ExtResource("12_4m1a1")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MeleeKeybindLabel" type="Label" parent="EquippedWeaponsContainer/EquippedContainer/Melee" unique_id=1938764753]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -6.0
+offset_top = -5.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "2"
+label_settings = SubResource("LabelSettings_5n1hp")
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="Grenades" type="HBoxContainer" parent="EquippedWeaponsContainer/EquippedContainer" unique_id=553238995]
+layout_mode = 2
+size_flags_horizontal = 8
+alignment = 2
+
+[node name="Grenade1" type="TextureRect" parent="EquippedWeaponsContainer/EquippedContainer/Grenades" unique_id=1989071277]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_jjjd2")
+custom_maximum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+texture = ExtResource("10_558d4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Grenade1KeybindLabel" type="Label" parent="EquippedWeaponsContainer/EquippedContainer/Grenades/Grenade1" unique_id=1581009341]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -6.0
+offset_top = -5.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "1"
+label_settings = SubResource("LabelSettings_5n1hp")
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="Grenade2" type="TextureRect" parent="EquippedWeaponsContainer/EquippedContainer/Grenades" unique_id=2020582067]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_jjjd2")
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+texture = ExtResource("10_558d4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Grenade2KeybindLabel" type="Label" parent="EquippedWeaponsContainer/EquippedContainer/Grenades/Grenade2" unique_id=648818867]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -6.0
+offset_top = -5.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "1"
 label_settings = SubResource("LabelSettings_5n1hp")
 horizontal_alignment = 2
 vertical_alignment = 2

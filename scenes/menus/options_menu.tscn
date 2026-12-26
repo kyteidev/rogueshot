@@ -621,6 +621,63 @@ text = "listening..."
 script = ExtResource("11_yxgvl")
 action_name = "weapon_secondary"
 
+[node name="OptionMelee" type="HBoxContainer" parent="TabsContainer/Controls/ScrollContainer/OptionsContainer" unique_id=674331937]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabsContainer/Controls/ScrollContainer/OptionsContainer/OptionMelee" unique_id=1925897700]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Melee Weapon"
+label_settings = ExtResource("9_gjmye")
+
+[node name="Button" type="Button" parent="TabsContainer/Controls/ScrollContainer/OptionsContainer/OptionMelee" unique_id=600304882]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_yxgvl")
+theme_override_font_sizes/font_size = 16
+toggle_mode = true
+text = "listening..."
+script = ExtResource("11_yxgvl")
+action_name = "weapon_melee"
+
+[node name="OptionGrenade1" type="HBoxContainer" parent="TabsContainer/Controls/ScrollContainer/OptionsContainer" unique_id=1475744437]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabsContainer/Controls/ScrollContainer/OptionsContainer/OptionGrenade1" unique_id=772596103]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Grenade 1"
+label_settings = ExtResource("9_gjmye")
+
+[node name="Button" type="Button" parent="TabsContainer/Controls/ScrollContainer/OptionsContainer/OptionGrenade1" unique_id=930987483]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_yxgvl")
+theme_override_font_sizes/font_size = 16
+toggle_mode = true
+text = "listening..."
+script = ExtResource("11_yxgvl")
+action_name = "weapon_grenade1"
+
+[node name="OptionGrenade2" type="HBoxContainer" parent="TabsContainer/Controls/ScrollContainer/OptionsContainer" unique_id=998130223]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabsContainer/Controls/ScrollContainer/OptionsContainer/OptionGrenade2" unique_id=855426168]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Grenade 2"
+label_settings = ExtResource("9_gjmye")
+
+[node name="Button" type="Button" parent="TabsContainer/Controls/ScrollContainer/OptionsContainer/OptionGrenade2" unique_id=1214094618]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_yxgvl")
+theme_override_font_sizes/font_size = 16
+toggle_mode = true
+text = "listening..."
+script = ExtResource("11_yxgvl")
+action_name = "weapon_grenade2"
+
 [node name="ButtonsContainer" type="HBoxContainer" parent="." unique_id=449056795]
 layout_mode = 0
 offset_left = 440.0

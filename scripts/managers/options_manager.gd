@@ -42,6 +42,9 @@ func _ready() -> void:
 			"weapon_cycle": "Q",
 			"weapon_primary": "1",
 			"weapon_secondary": "2",
+			"weapon_melee": "3",
+			"weapon_grenade1": "4",
+			"weapon_grenade2": "5",
 		},
 	]
 
