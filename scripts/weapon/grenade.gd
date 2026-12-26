@@ -46,6 +46,7 @@ func explode() -> void:
 
 	var particles: Node2D = PARTICLES.instantiate()
 	particles.radius = data.blast_radius
+	particles.shake_strength = data.camera_shake
 	particles.global_position = global_position
 	get_tree().root.add_child(particles)
 

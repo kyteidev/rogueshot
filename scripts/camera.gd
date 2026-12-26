@@ -29,6 +29,10 @@ func _physics_process(delta: float) -> void:
 	offset = shake + look_offset
 
 
+func apply_shake(amount: float) -> void:
+	shake_strength += amount
+
+
 func _get_random_offset() -> Vector2:
 	return Vector2(
 		rng.randf_range(-shake_strength, shake_strength),

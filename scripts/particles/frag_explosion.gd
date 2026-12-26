@@ -7,9 +7,7 @@ const FLASH_DURATION = 0.03
 const LIGHT_FADE_DURATION = 0.08
 
 var radius: float
-var shake_strength := 8.0
-
-var last_shake := Vector2.ZERO
+var shake_strength: float
 
 @onready var flash: Sprite2D = $Flash
 @onready var light: PointLight2D = $Light
@@ -31,11 +29,4 @@ func _ready() -> void:
 
 func _camera_shake() -> void:
 	var camera: Camera2D = get_tree().get_first_node_in_group("player_camera")
-	var tween := create_tween()
-	tween.tween_method(_apply_shake.bind(camera), shake_strength, 0.0, SHAKE_DURATION)
-
-
-func _apply_shake(strength: float, camera: Camera2D) -> void:
-	var shake: Vector2 = round(Vector2.ONE * randf_range(-1.0, 1.0) * strength)
-	camera.offset += shake - last_shake
-	last_shake = shake
+	camera.apply_shake(shake_strength)

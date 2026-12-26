@@ -14,6 +14,7 @@ damage = 150.0
 fuse_time = 3.4
 blast_radius = 80.0
 throw_speed = 400.0
+camera_shake = 10.0
 metadata/_custom_type_script = "uid://x1hvalsrvn2y"
 
 [resource]
