@@ -931,7 +931,7 @@ func _on_bullet_hearing_area_body_entered(body: Node2D) -> void:
 
 
 func _on_grenade_detection_area_body_entered(body: Node2D) -> void:
-	if body is Grenade and body.global_position.y <= global_position.y:
+	if body is Grenade and body.global_position.y <= global_position.y + GRENADE_Y_TOLERANCE:
 		threats.append(body)
 		_change_state(State.RETREAT)
 
