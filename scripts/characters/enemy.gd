@@ -268,6 +268,10 @@ func _physics_process(delta: float) -> void:
 			1.0 - exp(-SMOKE_FADE_SPEED * delta),
 		)
 
+	# make enemy retreat if threat enters detection area
+	if _get_nearest_threat():
+		_change_state(State.RETREAT)
+
 	match state:
 		State.IDLE:
 			_state_idle()
@@ -806,6 +810,9 @@ func _get_nearest_threat() -> Node2D:
 
 	var nearest: Node2D = null
 	for threat in threats:
+		if threat.global_position.y > global_position.y + GRENADE_Y_TOLERANCE:
+			continue
+
 		if (
 			nearest == null
 			or global_position.distance_to(threat.global_position)
@@ -960,9 +967,8 @@ func _on_bullet_hearing_area_body_entered(body: Node2D) -> void:
 
 
 func _on_grenade_detection_area_body_entered(body: Node2D) -> void:
-	if body is Grenade and body.global_position.y <= global_position.y + GRENADE_Y_TOLERANCE:
+	if body is Grenade:
 		threats.append(body)
-		_change_state(State.RETREAT)
 
 
 func _on_grenade_detection_area_body_exited(body: Node2D) -> void:
