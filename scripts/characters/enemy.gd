@@ -176,6 +176,7 @@ var rng := Random.rng
 @onready var weapon_rest_pos: Vector2 = weapon.position
 
 @onready var weapon_muzzle_orig_pos: Vector2 = weapon_muzzle.position
+@onready var weapon_ejection_orig_pos: Vector2 = weapon_ejection.position
 
 @onready var walk_particles: GPUParticles2D = %WalkParticles
 @onready var tilemap_ground: TileMapLayer = get_tree().get_first_node_in_group(
@@ -232,6 +233,7 @@ func _process(_delta: float) -> void:
 
 	weapon_sprite.flip_v = flipped
 	weapon_muzzle.position.y = -weapon_muzzle_orig_pos.y if flipped else weapon_muzzle_orig_pos.y
+	weapon_ejection.position.y = -weapon_ejection_orig_pos.y if flipped else weapon_ejection_orig_pos.y
 	weapon_mag.position.y = -mag_orig_pos.y if flipped else mag_orig_pos.y
 	weapon_mag.flip_v = flipped
 
