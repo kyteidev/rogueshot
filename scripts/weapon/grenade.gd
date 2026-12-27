@@ -36,8 +36,8 @@ func explode() -> void:
 			# also character origin is at bottom, so add a small upwards offset for ray
 			var ray := PhysicsRayQueryParameters2D.create(
 				global_position,
-				body.global_position + Vector2(0.0, 4.0),
-				5,
+				body.global_position + Vector2(0.0, -4.0),
+				1 << 5,
 			)
 			var hit: Dictionary = get_world_2d().direct_space_state.intersect_ray(ray)
 			if hit and hit.collider != body:
