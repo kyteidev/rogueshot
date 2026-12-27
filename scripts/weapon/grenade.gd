@@ -44,7 +44,7 @@ func explode() -> void:
 				continue
 
 			var falloff: float = lerpf(1.0, 0.15, distance / data.blast_radius)
-			body.take_damage(data.damage * falloff, global_position)
+			body.take_damage(data.damage * falloff, global_position, false)
 
 	var particles: Node2D = PARTICLES.instantiate()
 	particles.radius = data.blast_radius

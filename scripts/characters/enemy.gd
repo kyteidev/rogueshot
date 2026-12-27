@@ -319,7 +319,7 @@ func _physics_process(delta: float) -> void:
 	_walk_particles()
 
 
-func take_damage(damage: float, hit_pos: Vector2) -> void:
+func take_damage(damage: float, hit_pos: Vector2, check_cursor := true) -> void:
 	if state == State.DEAD:
 		return
 
@@ -336,9 +336,10 @@ func take_damage(damage: float, hit_pos: Vector2) -> void:
 	# check if bullet hits enemy head
 	if hit_pos.y <= global_position.y + HEAD_POS_Y:
 		# check if cursor is on enemy head
-		if HEAD_POS_X <= reticle_pos.x and reticle_pos.x <= HEAD_POS_X + HEAD_WIDTH:
-			if HEAD_POS_Y >= reticle_pos.y and reticle_pos.y >= HEAD_POS_Y + HEAD_HEIGHT:
-				multiplier *= HEADSHOT_MULTIPLIER
+		if check_cursor:
+			if HEAD_POS_X <= reticle_pos.x and reticle_pos.x <= HEAD_POS_X + HEAD_WIDTH:
+				if HEAD_POS_Y >= reticle_pos.y and reticle_pos.y >= HEAD_POS_Y + HEAD_HEIGHT:
+					multiplier *= HEADSHOT_MULTIPLIER
 
 	# check if reticle is not on body
 	# split into variables because otherwise the if statement is too long lol
@@ -349,7 +350,7 @@ func take_damage(damage: float, hit_pos: Vector2) -> void:
 		BODY_POS_Y <= reticle_pos.y or reticle_pos.y <= BODY_POS_Y + BODY_HEIGHT
 	)
 	var tween := create_tween()
-	if not_in_body_x or not_in_body_y:
+	if check_cursor and (not_in_body_x or not_in_body_y):
 		multiplier *= PARTIAL_DMG_MULTIPLIER
 
 		# flash white instead of red if only partial damage is applied

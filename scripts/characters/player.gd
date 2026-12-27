@@ -387,7 +387,7 @@ func apply_recoil_push(push_amount: float) -> void:
 	recoil_velocity += clamp(recoil_velocity + push_amount, -MAX_RECOIL_PUSH, MAX_RECOIL_PUSH)
 
 
-func take_damage(damage: float, _global_position: Vector2) -> void:
+func take_damage(damage: float, _global_position: Vector2, _check_cursor := true) -> void:
 	AudioManager.play("character_hurt", global_position, -5.0) # maybe change this sound later
 
 	# flash red when taking damage
