@@ -447,11 +447,12 @@ func _check_awareness() -> void:
 	# make sure enemy has line of sight to player
 	var ray_target: Object = los_ray.get_collider()
 	if ray_target and ray_target.is_in_group("player"):
-		if state != State.CHASE and state != State.ALERT and state != State.RETREAT:
-			_change_state(State.ATTACK if is_aggroing else State.INVESTIGATE)
 		# update known target position if still in line of sight
 		known_target_pos = target_pos
 		in_los = true
+
+		if state != State.CHASE and state != State.ALERT and state != State.RETREAT:
+			_change_state(State.ATTACK if is_aggroing else State.INVESTIGATE)
 	else:
 		in_los = false
 
