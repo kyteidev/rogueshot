@@ -592,8 +592,12 @@ func _state_attack(delta: float) -> void:
 
 		# fire weapon
 		if weapon_shoot_timer.is_stopped():
-			_shoot()
-			weapon_shoot_timer.start(ATTACK_FIRE_RATE)
+			weapon_los_ray.force_raycast_update()
+			var hit: Object = weapon_los_ray.get_collider()
+			# also run the code when ammo == 0 so enemy can reload
+			if in_los and hit and hit.is_in_group("player") or ammo == 0:
+				_shoot()
+				weapon_shoot_timer.start(ATTACK_FIRE_RATE)
 
 
 func _state_retreat() -> void:
