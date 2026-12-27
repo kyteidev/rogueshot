@@ -259,6 +259,10 @@ func _physics_process(delta: float) -> void:
 		1.0 - exp(-WEAPON_ROTATION_SPEED * delta),
 	)
 
+	# weapon kick
+	kick_offset = move_toward(kick_offset, 0.0, weapon_kick_recovery * delta)
+	weapon.position = weapon_rest_pos + kick_offset * Vector2.from_angle(weapon.rotation)
+
 	# muzzle smoke logic
 	heat = max(heat - weapon_cooling_rate * delta, 0.0)
 	if om.get_option("particles"):
@@ -572,9 +576,6 @@ func _state_attack(delta: float) -> void:
 
 	# after attack delay has passed
 	if state_timer.is_stopped():
-		kick_offset = move_toward(kick_offset, 0.0, weapon_kick_recovery * delta)
-		weapon.position = weapon_rest_pos + kick_offset * Vector2.from_angle(weapon.rotation)
-
 		# if target in aggro area and has line of sight, don't move
 		# if not, move until target is in aggro area and in line of sight.
 		var target_pos_diff: Vector2 = abs(global_position - known_target_pos)
