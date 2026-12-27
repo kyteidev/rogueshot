@@ -749,9 +749,8 @@ func _shoot() -> void:
 
 		# deplete durability
 		weapon_data.durability -= weapon_data.durability_rate
-	elif ammo == 0:
+	elif ammo == 0 and weapon_reload_timer.is_stopped():
 		weapon_reload_timer.start(weapon_reload_time)
-		ammo = MAX_AMMO
 
 		status_label.show_status_label("RELOADING")
 
@@ -871,6 +870,10 @@ func _walk_particles() -> void:
 # maybe theres a more efficient way of doing this
 # instead of copy pasting code from weapon.gd?
 func _load_mag_anim() -> void:
+	if state == State.DEAD:
+		return
+	ammo = MAX_AMMO
+
 	AudioManager.play("weapon_" + weapon_data.id + "_load", global_position)
 
 	var mag: Sprite2D = weapon_sprite.get_node("./Magazine")
