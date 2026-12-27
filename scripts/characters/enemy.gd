@@ -861,7 +861,7 @@ func _walk_particles() -> void:
 		target_amount = 1.0
 
 	if walk_particles.amount_ratio != target_amount:
-		walk_particles.amount_ratio = 1.0
+		walk_particles.amount_ratio = target_amount
 
 	walk_particles.emitting = true
 	walk_particles.process_material.direction = Vector3(-sign(velocity.x), -0.4, 0.0)
