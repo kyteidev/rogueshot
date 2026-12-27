@@ -39,7 +39,6 @@ const ANIM_MAX_SCALE = 2.0
 const ANIM_EXP = 0.34
 
 const MAX_HEALTH = 100.0
-const DAMAGE = 12.0
 
 const BASE_SPEED = 80.0
 const RUN_SPEED = BASE_SPEED * 1.5
@@ -68,13 +67,9 @@ const RETURN_DELAY_LONG = 8.0
 const TURN_DELAY = 0.4
 
 const ATTACK_DELAY = 0.7
-const ATTACK_FIRE_RATE = 0.12
 const ATTACK_MAX_POS_DIFF = 180.0
 
 const GRENADE_Y_TOLERANCE = 8.0
-
-# weapon
-const MAX_AMMO = 25
 
 const HEADSHOT_MULTIPLIER = 2.0
 const PARTIAL_DMG_MULTIPLIER = 0.5
@@ -102,7 +97,6 @@ var died := false
 var health: float = MAX_HEALTH
 var direction: int = 1
 var speed := 0.0
-var ammo: int = MAX_AMMO
 
 var is_detecting := false
 var is_aggroing := false
@@ -124,6 +118,10 @@ var smoke: CPUParticles2D
 var heat := 0.0
 
 # weapon stats
+var weapon_ammo: int
+var weapon_max_ammo: int
+var weapon_damage: float
+var weapon_fire_rate: float
 var weapon_spread: float
 var weapon_kick: float
 var weapon_kick_recovery: float
@@ -185,7 +183,14 @@ var rng := Random.rng
 
 
 func _ready() -> void:
-	sm.enemy_damage = DAMAGE
+	# retrieve weapon stats and set them to the variables
+	var stats: WeaponStats = weapon_data.type_data.weapon_stats
+	weapon_damage = stats.damage
+	weapon_max_ammo = stats.mag_size
+	weapon_ammo = weapon_max_ammo
+	weapon_fire_rate = stats.fire_rate
+
+	sm.enemy_damage = weapon_damage
 
 	# instantiate muzzle flash and smoke particles
 	muzzle_flash = muzzle_flash_scene.instantiate()
@@ -604,9 +609,9 @@ func _state_attack(delta: float) -> void:
 			weapon_los_ray.force_raycast_update()
 			var hit: Object = weapon_los_ray.get_collider()
 			# also run the code when ammo == 0 so enemy can reload
-			if in_los and hit and hit.is_in_group("player") or ammo == 0:
+			if in_los and hit and hit.is_in_group("player") or weapon_ammo == 0:
 				_shoot()
-				weapon_shoot_timer.start(ATTACK_FIRE_RATE)
+				weapon_shoot_timer.start(weapon_fire_rate)
 
 
 func _state_retreat() -> void:
@@ -657,7 +662,7 @@ func _state_retreat() -> void:
 		var ray_target: Object = weapon_los_ray.get_collider()
 		if ray_target and ray_target.is_in_group("player") and weapon_shoot_timer.is_stopped():
 			_shoot()
-			weapon_shoot_timer.start(ATTACK_FIRE_RATE)
+			weapon_shoot_timer.start(weapon_fire_rate)
 
 		return
 
@@ -679,8 +684,8 @@ func _state_dead(delta: float) -> void:
 			weapon.visible = false
 
 			# set correct data
-			ammo_data.count = ammo
-			if ammo != 0:
+			ammo_data.count = weapon_ammo
+			if weapon_ammo != 0:
 				mag_data.container_items.append(ammo_data)
 			weapon_data.container_items.append(mag_data)
 			weapon_data.type_data.mag_attached = true
@@ -694,7 +699,7 @@ func _state_dead(delta: float) -> void:
 
 
 func _shoot() -> void:
-	if ammo > 0 and weapon_reload_timer.is_stopped() and weapon_data.durability > 0.0:
+	if weapon_ammo > 0 and weapon_reload_timer.is_stopped() and weapon_data.durability > 0.0:
 		AudioManager.play(
 			"weapon_" + weapon_data.id + "_fire",
 			weapon_muzzle.global_position,
@@ -735,7 +740,7 @@ func _shoot() -> void:
 
 		kick_offset = min(kick_offset + weapon_kick, weapon_kick * 2.0)
 
-		ammo -= 1
+		weapon_ammo -= 1
 
 		# smoke
 		heat = min(heat + weapon_heat_per_shot, MAX_HEAT)
@@ -753,7 +758,7 @@ func _shoot() -> void:
 
 		# deplete durability
 		weapon_data.durability -= weapon_data.durability_rate
-	elif ammo == 0 and weapon_reload_timer.is_stopped():
+	elif weapon_ammo == 0 and weapon_reload_timer.is_stopped():
 		weapon_reload_timer.start(weapon_reload_time)
 
 		status_label.show_status_label("RELOADING")
@@ -876,7 +881,7 @@ func _walk_particles() -> void:
 func _load_mag_anim() -> void:
 	if state == State.DEAD:
 		return
-	ammo = MAX_AMMO
+	weapon_ammo = weapon_max_ammo
 
 	AudioManager.play("weapon_" + weapon_data.id + "_load", global_position)
 
