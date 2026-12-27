@@ -37,7 +37,7 @@ func explode() -> void:
 			var ray := PhysicsRayQueryParameters2D.create(
 				global_position,
 				body.global_position + Vector2(0.0, 4.0),
-				6,
+				5,
 			)
 			var hit: Dictionary = get_world_2d().direct_space_state.intersect_ray(ray)
 			if hit and hit.collider != body:
