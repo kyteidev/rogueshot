@@ -955,8 +955,8 @@ func _on_bullet_hearing_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("projectile") and body.global_position.y <= global_position.y:
 		if state != State.ATTACK and state != State.CHASE:
 			if body.type == body.Types.FRIENDLY:
-				_change_state(State.ALERT)
 				bullet_origin_pos = body.global_position
+				_change_state(State.ALERT)
 
 
 func _on_grenade_detection_area_body_entered(body: Node2D) -> void:
