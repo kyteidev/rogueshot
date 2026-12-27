@@ -320,10 +320,10 @@ func _physics_process(delta: float) -> void:
 
 
 func take_damage(damage: float, hit_pos: Vector2) -> void:
-	AudioManager.play("character_hurt", global_position) # maybe change this sound later
-
 	if state == State.DEAD:
 		return
+
+	AudioManager.play("character_hurt", global_position) # maybe change this sound later
 
 	if state != State.ATTACK and state != State.CHASE:
 		# delay changing state to end of frame so that bullet origin pos is correct
