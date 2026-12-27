@@ -65,6 +65,8 @@ const CHASE_DELAY = 3.5
 const RETURN_DELAY = 3.5
 const RETURN_DELAY_LONG = 8.0
 
+const TURN_DELAY = 0.4
+
 const ATTACK_DELAY = 0.7
 const ATTACK_FIRE_RATE = 0.12
 const ATTACK_MAX_POS_DIFF = 180.0
@@ -110,6 +112,10 @@ var known_target_pos: Vector2
 var bullet_origin_pos: Vector2
 var in_los := false
 
+# timers
+var turn_time := 0.0
+
+# weapon stuff
 var kick_offset := 0.0
 var desired_weapon_rotation: float = deg_to_rad(PATROL_WEAPON_TILT)
 
@@ -422,6 +428,8 @@ func _enter_state(new_state: State, long_delay: bool) -> void:
 
 
 func _check_awareness() -> void:
+	in_los = false
+
 	# make sure enemy is not dead and player is detected
 	if state == State.DEAD or not is_detecting or not target:
 		return
@@ -430,7 +438,7 @@ func _check_awareness() -> void:
 	# abs(poss_diff) > 3.0 prevents enemy losing sight if target jumps over enemy
 	var target_pos: Vector2 = target.get_node("LOSTarget").global_position
 	var pos_diff: float = global_position.x - target_pos.x
-	if sign(pos_diff) == sign(direction) and abs(pos_diff) > 3.0:
+	if state != State.ATTACK and sign(pos_diff) == sign(direction) and abs(pos_diff) > 3.0:
 		return
 
 	los_ray.look_at(target_pos)
@@ -535,6 +543,22 @@ func _state_attack(delta: float) -> void:
 	if not is_detecting:
 		_change_state(State.CHASE)
 		return
+
+	var side: float = signf(target.global_position.x - global_position.x)
+	if not in_los and side != direction:
+		speed = 0.0
+		anim.speed_scale = 1.0
+		anim.play("idle")
+
+		turn_time += delta
+		if turn_time >= TURN_DELAY:
+			turn_time = 0.0
+			direction *= -1
+			_point_toward(direction)
+			known_target_pos = target.get_node("LOSTarget").global_position
+		return
+
+	turn_time = 0.0
 
 	# rotate weapon towards target
 	desired_weapon_rotation = (known_target_pos - global_position).angle()
