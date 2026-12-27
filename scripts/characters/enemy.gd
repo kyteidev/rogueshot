@@ -686,6 +686,7 @@ func _state_dead(delta: float) -> void:
 			var tween := create_tween()
 			tween.tween_property(self, "modulate", Color("ffffff00"), 0.5)
 			tween.finished.connect(queue_free)
+			set_physics_process(false)
 
 
 func _shoot() -> void:
