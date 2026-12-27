@@ -12,6 +12,7 @@ radius = 4.0
 height = 14.0
 
 [node name="Fg8" type="RigidBody2D" unique_id=1271550927]
+collision_layer = 129
 physics_material_override = SubResource("PhysicsMaterial_2ohf6")
 continuous_cd = 1
 script = ExtResource("1_1k0wn")

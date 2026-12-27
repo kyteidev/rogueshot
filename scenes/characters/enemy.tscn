@@ -144,8 +144,8 @@ height = 14.0
 size = Vector2(22, 16)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4iqke"]
-radius = 26.0
-height = 76.0
+radius = 40.0
+height = 112.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3k4es"]
 size = Vector2(400, 160)
@@ -238,6 +238,14 @@ collision_mask = 2
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_4iqke")
 
+[node name="GrenadeDetectionArea" type="Area2D" parent="." unique_id=410186841]
+visible = false
+collision_mask = 128
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GrenadeDetectionArea" unique_id=136726163]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_4iqke")
+
 [node name="DetectionArea" type="Area2D" parent="." unique_id=1094551148]
 visible = false
 position = Vector2(0, -12)
@@ -300,6 +308,8 @@ one_shot = true
 
 [connection signal="body_entered" from="CloseRangeArea" to="." method="_on_close_range_area_body_entered"]
 [connection signal="body_entered" from="BulletHearingArea" to="." method="_on_bullet_hearing_area_body_entered"]
+[connection signal="body_entered" from="GrenadeDetectionArea" to="." method="_on_grenade_detection_area_body_entered"]
+[connection signal="body_exited" from="GrenadeDetectionArea" to="." method="_on_grenade_detection_area_body_exited"]
 [connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]
 [connection signal="body_exited" from="DetectionArea" to="." method="_on_detection_area_body_exited"]
 [connection signal="body_entered" from="AggroArea" to="." method="_on_aggro_area_body_entered"]

@@ -60,6 +60,8 @@ const INV_MIN_MOVE_DIST = 20.0
 
 const ALERT_DELAY = 0.3
 
+const CHASE_DELAY = 3.5
+
 const RETURN_DELAY = 3.5
 const RETURN_DELAY_LONG = 8.0
 
@@ -89,6 +91,7 @@ const PARTICLE_MAX_VEL = RUN_SPEED
 
 var state := State.PATROL
 var target: CharacterBody2D = null
+var retreat_target: Node2D = null
 var died := false
 
 var health: float = MAX_HEALTH
@@ -373,6 +376,7 @@ func _enter_state(new_state: State, long_delay: bool) -> void:
 	match new_state:
 		State.PATROL:
 			speed = PATROL_SPEED
+
 		State.INVESTIGATE, State.ALERT, State.ATTACK:
 			# stop for a while when entering these states
 			anim.play("idle")
@@ -396,6 +400,9 @@ func _enter_state(new_state: State, long_delay: bool) -> void:
 
 			direction = 1 if pos_diff < 0 else -1
 			_point_toward(direction)
+		State.CHASE:
+			state_timer.start(CHASE_DELAY if long_delay else 0.0)
+
 		State.RETURN:
 			speed = 0.0
 			state_timer.start(RETURN_DELAY if not long_delay else RETURN_DELAY_LONG)
@@ -423,7 +430,7 @@ func _check_awareness() -> void:
 	# make sure enemy has line of sight to player
 	var ray_target: Object = los_ray.get_collider()
 	if ray_target and ray_target.is_in_group("player"):
-		if state != State.CHASE and state != State.ALERT:
+		if state != State.CHASE and state != State.ALERT and state != State.RETREAT:
 			_change_state(State.ATTACK if is_aggroing else State.INVESTIGATE)
 		# update known target position if still in line of sight
 		known_target_pos = target_pos
@@ -459,7 +466,7 @@ func _state_investigate() -> void:
 	if state_timer.is_stopped():
 		# move towards known target position
 		# known target position only updates when it is in detection area
-		var pos_diff: float = _move_toward(known_target_pos, BASE_SPEED, true)
+		var pos_diff: float = _move_to(known_target_pos, BASE_SPEED, true)
 		if pos_diff == 0.0:
 			_change_state(State.RETURN)
 
@@ -468,7 +475,7 @@ func _state_alert() -> void:
 	# alert state is same as investigate, but enemy will aggro on detection area entered
 	if state_timer.is_stopped():
 		# enemy is cautious, so slower movement
-		var pos_diff: float = _move_toward(bullet_origin_pos, PATROL_SPEED, true)
+		var pos_diff: float = _move_to(bullet_origin_pos, PATROL_SPEED, true)
 		if pos_diff == 0.0:
 			_change_state(State.RETURN)
 			return
@@ -486,7 +493,7 @@ func _state_return() -> void:
 		)
 
 		# move toward patrol position
-		var pos_diff: float = _move_toward(patrol_pos, PATROL_SPEED)
+		var pos_diff: float = _move_to(patrol_pos, PATROL_SPEED)
 		if pos_diff == 0.0:
 			_change_state(State.PATROL)
 
@@ -496,7 +503,10 @@ func _state_return() -> void:
 
 
 func _state_chase() -> void:
-	var pos_diff: float = _move_toward(known_target_pos, RUN_SPEED, true)
+	if state_timer.time_left != 0.0:
+		return
+
+	var pos_diff: float = _move_to(known_target_pos, RUN_SPEED, true)
 
 	if is_detecting and in_los:
 		_change_state(State.ATTACK)
@@ -540,9 +550,9 @@ func _state_attack(delta: float) -> void:
 				anim.speed_scale = 1.0
 				anim.play("idle")
 			else:
-				_move_toward(known_target_pos, BASE_SPEED)
+				_move_to(known_target_pos, BASE_SPEED)
 		else:
-			var pos_diff: float = _move_toward(known_target_pos, BASE_SPEED)
+			var pos_diff: float = _move_to(known_target_pos, BASE_SPEED)
 
 			if pos_diff == 0.0 and not in_los:
 				_change_state(State.RETURN, true)
@@ -554,7 +564,13 @@ func _state_attack(delta: float) -> void:
 
 
 func _state_retreat() -> void:
-	pass
+	if retreat_target == null:
+		_change_state(State.CHASE, true)
+		return
+	var move_direction: float = signf(global_position.x - retreat_target.global_position.x)
+	var move_amount := Vector2.ONE * 10.0 * move_direction
+
+	_move_to(global_position + move_amount, RUN_SPEED)
 
 
 func _state_dead(delta: float) -> void:
@@ -656,7 +672,7 @@ func _shoot() -> void:
 		)
 
 
-func _move_toward(pos: Vector2, move_speed: float, raise_weapon := false) -> float:
+func _move_to(pos: Vector2, move_speed: float, raise_weapon := false) -> float:
 	var pos_diff: float = global_position.x - pos.x
 
 	if abs(pos_diff) < 1.0:
@@ -810,6 +826,10 @@ func _on_detection_area_body_exited(body: Node2D) -> void:
 
 		is_aggroing = false
 
+		# stop retreating if player leaves detection area
+		# state change handled in retreat state logic
+		retreat_target = null
+
 
 func _on_aggro_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
@@ -836,3 +856,15 @@ func _on_bullet_hearing_area_body_entered(body: Node2D) -> void:
 			if body.type == body.Types.FRIENDLY:
 				_change_state(State.ALERT)
 				bullet_origin_pos = body.global_position
+
+
+func _on_grenade_detection_area_body_entered(body: Node2D) -> void:
+	if body is Grenade and body.global_position.y <= global_position.y:
+		_change_state(State.RETREAT)
+		retreat_target = body
+
+
+func _on_grenade_detection_area_body_exited(body: Node2D) -> void:
+	# enemy shouldn't retreat super far away, just far away enough that the grenade wouldn't deal damage
+	if body is Grenade and retreat_target == body:
+		retreat_target = null
