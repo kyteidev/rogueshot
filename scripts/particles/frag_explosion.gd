@@ -31,4 +31,5 @@ func _ready() -> void:
 
 func _camera_shake() -> void:
 	var camera: Camera2D = get_tree().get_first_node_in_group("player_camera")
-	camera.apply_shake(shake_strength)
+	if camera:
+		camera.apply_shake(shake_strength)
