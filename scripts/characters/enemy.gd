@@ -69,6 +69,9 @@ const ATTACK_DELAY = 0.7
 const ATTACK_FIRE_RATE = 0.12
 const ATTACK_MAX_POS_DIFF = 180.0
 
+const GRENADE_Y_TOLERANCE = 8.0
+
+# weapon
 const MAX_AMMO = 25
 
 const HEADSHOT_MULTIPLIER = 2.0
@@ -91,7 +94,7 @@ const PARTICLE_MAX_VEL = RUN_SPEED
 
 var state := State.PATROL
 var target: CharacterBody2D = null
-var retreat_target: Node2D = null
+var threats: Array[Node2D] = []
 var died := false
 
 var health: float = MAX_HEALTH
@@ -368,6 +371,9 @@ func _change_state(new_state: State, long_delay := false) -> void:
 	if state == State.DEAD or state == new_state:
 		return
 
+	if state == State.RETREAT and new_state != State.DEAD and not threats.size() == 0:
+		return
+
 	state = new_state
 	_enter_state(new_state, long_delay)
 
@@ -401,7 +407,10 @@ func _enter_state(new_state: State, long_delay: bool) -> void:
 			direction = 1 if pos_diff < 0 else -1
 			_point_toward(direction)
 		State.CHASE:
-			state_timer.start(CHASE_DELAY if long_delay else 0.0)
+			if long_delay:
+				state_timer.start(CHASE_DELAY)
+			else:
+				state_timer.stop()
 
 		State.RETURN:
 			speed = 0.0
@@ -564,12 +573,58 @@ func _state_attack(delta: float) -> void:
 
 
 func _state_retreat() -> void:
-	if retreat_target == null:
-		_change_state(State.CHASE, true)
-		return
-	var move_direction: float = signf(global_position.x - retreat_target.global_position.x)
-	var move_amount := Vector2.ONE * 10.0 * move_direction
+	var threat: Node2D = _get_nearest_threat()
+	if threat == null:
+		speed = 0.0
+		anim.speed_scale = 1.0
+		anim.play("idle")
 
+		if known_target_pos == Vector2.ZERO:
+			_change_state(State.RETURN)
+		else:
+			_change_state(State.CHASE, true)
+		return
+
+	var move_direction: int = sign(global_position.x - threat.global_position.x)
+	if move_direction == 0:
+		move_direction = -direction
+	_point_toward(move_direction)
+	high_wall_ray.force_raycast_update()
+	ledge_ray.force_raycast_update()
+
+	if high_wall_ray.is_colliding() or (is_on_floor() and not ledge_ray.is_colliding()):
+		# hold position, can't move away
+		direction = -move_direction
+		_point_toward(direction)
+		desired_weapon_rotation = 0.0 if direction > 0 else PI
+
+		speed = 0.0
+		anim.speed_scale = 1.0
+		anim.play("idle")
+
+		# shoot at player if possible
+		var target_offset: float = known_target_pos.x - global_position.x
+
+		var can_shoot: bool = (
+			is_detecting and in_los and signf(target_offset) == direction
+			and absf(target_offset) < ATTACK_MAX_POS_DIFF
+		)
+
+		if not can_shoot:
+			desired_weapon_rotation = 0.0 if direction > 0 else PI
+			return
+
+		desired_weapon_rotation = (known_target_pos - global_position).angle()
+
+		weapon_los_ray.force_raycast_update()
+		var ray_target: Object = weapon_los_ray.get_collider()
+		if ray_target and ray_target.is_in_group("player") and weapon_shoot_timer.is_stopped():
+			_shoot()
+			weapon_shoot_timer.start(ATTACK_FIRE_RATE)
+
+		return
+
+	var move_amount := Vector2.ONE * 10.0 * move_direction
 	_move_to(global_position + move_amount, RUN_SPEED)
 
 
@@ -714,6 +769,23 @@ func _point_toward(point_direction: int) -> void:
 		status_container.position.x = STATUS_CONTAINER_CENTER_X - 1.0
 
 
+func _get_nearest_threat() -> Node2D:
+	threats = threats.filter(
+		func(node: Node2D) -> bool:
+			return is_instance_valid(node),
+	)
+
+	var nearest: Node2D = null
+	for threat in threats:
+		if (
+			nearest == null
+			or global_position.distance_to(threat.global_position)
+			< global_position.distance_to(nearest.global_position)
+		):
+			nearest = threat
+	return nearest
+
+
 func _walk_particles() -> void:
 	if not om.get_option("particles"):
 		return
@@ -828,7 +900,7 @@ func _on_detection_area_body_exited(body: Node2D) -> void:
 
 		# stop retreating if player leaves detection area
 		# state change handled in retreat state logic
-		retreat_target = null
+		threats.erase(body)
 
 
 func _on_aggro_area_body_entered(body: Node2D) -> void:
@@ -860,11 +932,10 @@ func _on_bullet_hearing_area_body_entered(body: Node2D) -> void:
 
 func _on_grenade_detection_area_body_entered(body: Node2D) -> void:
 	if body is Grenade and body.global_position.y <= global_position.y:
+		threats.append(body)
 		_change_state(State.RETREAT)
-		retreat_target = body
 
 
 func _on_grenade_detection_area_body_exited(body: Node2D) -> void:
 	# enemy shouldn't retreat super far away, just far away enough that the grenade wouldn't deal damage
-	if body is Grenade and retreat_target == body:
-		retreat_target = null
+	threats.erase(body)
