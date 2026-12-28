@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cmj2nach1cph5"]
 
 [ext_resource type="Script" uid="uid://dquoeoi786u7y" path="res://scripts/particles/frag_explosion.gd" id="1_av78w"]
-[ext_resource type="Texture2D" uid="uid://cjjukq8sc5u6e" path="res://resources/effects/frag_circle.tres" id="2_8pec0"]
+[ext_resource type="Texture2D" uid="uid://cjjukq8sc5u6e" path="res://resources/effects/circle.tres" id="2_8pec0"]
 
 [sub_resource type="Curve" id="Curve_ixem2"]
 _data = [Vector2(0, 0.4488637), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]

@@ -2,7 +2,8 @@ class_name Grenade
 extends RigidBody2D
 
 const SCALE = 0.5
-const PARTICLES = preload("res://scenes/particles/grenades/frag_explosion.tscn")
+const FRAG_PARTICLES = preload("res://scenes/particles/grenades/frag_explosion.tscn")
+const SMOKE_PARTICLES = preload("res://scenes/particles/grenades/smoke_particles.tscn")
 
 var data: GrenadeData
 
@@ -28,6 +29,16 @@ func throw(grenade_data: GrenadeData, velocity: Vector2, thrower: Character) -> 
 
 
 func explode() -> void:
+	if data.type == GrenadeData.Type.SMOKE:
+		var smoke_particles: Node2D = SMOKE_PARTICLES.instantiate()
+		smoke_particles.radius = data.blast_radius
+		smoke_particles.duration = data.duration
+		smoke_particles.global_position = global_position
+		get_tree().root.add_child(smoke_particles)
+		queue_free()
+		return
+
+	# frag grenade logic
 	for body in get_tree().get_nodes_in_group("damageable"):
 		var distance: float = global_position.distance_to(body.global_position)
 		if distance <= data.blast_radius:
@@ -46,7 +57,7 @@ func explode() -> void:
 			var falloff: float = lerpf(1.0, 0.15, distance / data.blast_radius)
 			body.take_damage(data.damage * falloff, global_position, false)
 
-	var particles: Node2D = PARTICLES.instantiate()
+	var particles: Node2D = FRAG_PARTICLES.instantiate()
 	particles.radius = data.blast_radius
 	particles.shake_strength = data.camera_shake
 	particles.global_position = global_position
