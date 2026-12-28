@@ -16,3 +16,4 @@ enum Type {
 @export var blast_radius: float
 @export var throw_speed: float
 @export var camera_shake: float
+@export var duration: float

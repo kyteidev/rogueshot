@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cta3agkoo38iv"]
+
+[ext_resource type="Script" uid="uid://coqypqa0006b" path="res://scripts/items/item_data.gd" id="1_6k3ju"]
+[ext_resource type="Texture2D" uid="uid://c1kkuu36x8x84" path="res://assets/sprites/items/grenades/smoke_grenade.png" id="2_8luek"]
+[ext_resource type="Script" uid="uid://x1hvalsrvn2y" path="res://scripts/items/type_data/grenade_data.gd" id="3_c0dao"]
+[ext_resource type="PackedScene" uid="uid://cbqnk08de7666" path="res://scenes/weapons/grenades/smoke_grenade.tscn" id="3_yqwd4"]
+
+[sub_resource type="Resource" id="Resource_6k3ju"]
+script = ExtResource("3_c0dao")
+icon = ExtResource("2_8luek")
+grenade_scene = ExtResource("3_yqwd4")
+type = 2
+fuse_time = 2.0
+blast_radius = 64.0
+throw_speed = 400.0
+duration = 15.0
+metadata/_custom_type_script = "uid://x1hvalsrvn2y"
+
+[resource]
+script = ExtResource("1_6k3ju")
+id = &"smoke_grenade"
+name = "Smoke"
+tooltip_name = "Smoke Grenade"
+description = "A handy tool to block enemy vision. It produces a large, thick cloud of smoke that can be useful in a quick getaway."
+type = 7
+type_data = SubResource("Resource_6k3ju")
+icon = ExtResource("2_8luek")
+weight = 0.5
+item_scale = 0.8
+scale = 0.5
+metadata/_custom_type_script = "uid://coqypqa0006b"

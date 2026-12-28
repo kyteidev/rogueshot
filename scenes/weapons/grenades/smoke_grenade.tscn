@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cbqnk08de7666"]
+
+[ext_resource type="Script" uid="uid://ejofd1hw6vme" path="res://scripts/weapon/grenade.gd" id="1_uwfh7"]
+[ext_resource type="Texture2D" uid="uid://b1aqo5vy154qe" path="res://assets/sprites/items/grenades/smoke_grenade_armed.png" id="2_uwfh7"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_2ohf6"]
+friction = 0.8
+bounce = 0.4
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1k0wn"]
+radius = 4.0
+height = 16.0
+
+[node name="SmokeGrenade" type="RigidBody2D" unique_id=1271550927]
+collision_layer = 129
+physics_material_override = SubResource("PhysicsMaterial_2ohf6")
+continuous_cd = 1
+script = ExtResource("1_uwfh7")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1460692407]
+texture = ExtResource("2_uwfh7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1429727427]
+shape = SubResource("CapsuleShape2D_1k0wn")
